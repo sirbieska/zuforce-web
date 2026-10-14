@@ -109,3 +109,82 @@
 .pricing-cta{display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;width:100%;min-height:50px}
 .pricing-disclaimer{max-width:980px;margin:24px auto 0;color:#91a9c4;font-size:12px;line-height:1.7;text-align:center}
 @media(max-width:950px){.pricing-grid{grid-template-columns:1fr;max-width:550px;margin:32px auto 0}.pricing-lead{min-height:0}.pricing-card{padding:30px 24px}}
+
+/* ZuForce interactive add-on — isolated from existing layout */
+.hero{isolation:isolate}.interactive-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.85}.hero-inner{position:relative;z-index:1}
+.playground{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 30%,rgba(29,100,185,.13),transparent 58%)}
+.playground-lead{max-width:680px;color:#9aacc4;line-height:1.8;margin:22px 0 38px}
+.playground-layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.35fr);gap:26px;align-items:stretch}
+.playground-controls,.playground-preview{border:1px solid rgba(110,166,222,.18);border-radius:24px;background:rgba(10,21,42,.78);padding:28px}
+.playground-controls fieldset{border:0;margin:0 0 27px;padding:0;min-width:0}
+.playground-controls legend{font-size:.8rem;letter-spacing:.11em;color:#9fb9d6;margin-bottom:13px;font-weight:700}
+.playground-options{display:flex;flex-wrap:wrap;gap:9px}
+.playground-options button{font:inherit;font-size:.84rem;border:1px solid rgba(126,172,224,.25);border-radius:11px;background:rgba(255,255,255,.035);color:#e5eefc;padding:11px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,transform .2s}
+.playground-options button:hover{transform:translateY(-2px);border-color:#55c6ff}.playground-options button[aria-pressed=true]{background:rgba(45,151,243,.17);border-color:#4bc5ff;box-shadow:inset 0 0 0 1px rgba(75,197,255,.15)}
+.playground-options button:focus-visible{outline:2px solid #8de4ff;outline-offset:3px}.playground-swatch{width:13px;height:13px;border-radius:50%;display:inline-block}
+.playground-send{margin-top:5px;display:inline-flex}.playground-note{font-size:.78rem;color:#94a5bd;margin:14px 0 0;line-height:1.6}
+.playground-preview{display:flex;flex-direction:column;gap:14px;background:linear-gradient(140deg,rgba(22,46,81,.75),rgba(5,13,30,.95))}
+.playground-window{border:1px solid rgba(255,255,255,.14);border-radius:15px;overflow:hidden;box-shadow:0 25px 65px rgba(0,0,0,.28);flex:1}
+.playground-window-top{background:#152239;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;color:#a8b5c9;font-size:.72rem}.playground-dots{color:#6189b2;letter-spacing:3px}
+.playground-demo{min-height:340px;background:radial-gradient(circle at 78% 63%,color-mix(in srgb,var(--demo-accent) 17%,transparent),transparent 38%),#0b1528;position:relative;overflow:hidden;padding:22px 26px;color:#f8faff;transition:background .35s}
+.playground-demo-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.72rem;position:relative;z-index:2}.playground-demo-nav strong{font-size:1rem;letter-spacing:-.03em}.playground-demo-nav span{color:#b5c0d0}
+.playground-demo-hero{position:relative;z-index:1;padding:53px 0 32px;max-width:77%}.playground-demo-tag{font-size:.67rem;letter-spacing:.18em;color:var(--demo-accent);font-weight:700}.playground-demo-hero h3{font-size:clamp(1.75rem,3.4vw,3.35rem);line-height:1.12;letter-spacing:-.045em;margin:15px 0 14px;animation:playground-appear .35s both}.playground-demo-hero p{font-size:.86rem;color:#b4c1d2;margin-bottom:25px}.playground-demo-button{background:var(--demo-accent);color:#071324;border-radius:8px;padding:11px 15px;display:inline-block;font-weight:700;font-size:.77rem}
+.playground-demo-shape{position:absolute;z-index:-1;right:-28%;top:30px;width:220px;height:220px;border:1px solid var(--demo-accent);border-radius:50%;box-shadow:0 0 75px color-mix(in srgb,var(--demo-accent) 25%,transparent),inset 0 0 45px color-mix(in srgb,var(--demo-accent) 13%,transparent);transform:rotate(-24deg)}
+.playground-demo-shape span{position:absolute;inset:28px;border:1px solid var(--demo-accent);border-radius:36% 64% 60% 40%;transform:rotate(38deg)}
+.playground-demo-bottom{display:flex;justify-content:space-between;color:#8fa2bc;font-size:.62rem;letter-spacing:.12em;position:relative;z-index:2}
+.playground-preview-label{display:flex;justify-content:space-between;align-items:center;color:#93b7d4;letter-spacing:.12em;font-size:.7rem}.playground-preview-label span{color:#56e8a5}
+.style-minimal .playground-demo{background:#f3f4f2;color:#162233}.style-minimal .playground-demo-nav span,.style-minimal .playground-demo-hero p,.style-minimal .playground-demo-bottom{color:#4f6170}.style-minimal .playground-demo-shape{opacity:.35}
+.style-bold .playground-demo-hero h3{text-transform:uppercase;font-weight:900}.style-bold .playground-demo-shape{border-radius:18%;transform:rotate(27deg)}
+.industry-food .playground-demo-shape{border-radius:38% 62% 40% 60%}.industry-build .playground-demo-shape{border-radius:15%;transform:rotate(20deg)}
+@keyframes playground-appear{from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.playground-layout{grid-template-columns:1fr}.playground-demo-hero{max-width:80%}}
+@media(max-width:520px){.playground-controls,.playground-preview{padding:17px;border-radius:17px}.playground-demo{padding:17px;min-height:315px}.playground-demo-hero{max-width:85%}.playground-demo-nav span{font-size:.58rem}.playground-demo-shape{width:165px;height:165px;right:-14%}.playground-options button{font-size:.79rem;padding:10px}}
+@media(prefers-reduced-motion:reduce){.interactive-particles{display:none}.playground-demo-hero h3{animation:none}.playground-options button{transition:none}}
+
+/* v14: sceny branżowe w konfiguratorze — wyłącznie dekoracyjne, bez zmian innych sekcji */
+.playground-demo-hero{isolation:isolate}.industry-scene{position:absolute;right:-31%;top:2px;width:235px;height:250px;pointer-events:none;z-index:-1;animation:scene-enter .55s ease-out both;filter:drop-shadow(0 15px 30px rgba(0,0,0,.22))}.playground-demo-shape{opacity:.22;right:-31%}
+.industry-scene>div{position:absolute}.scene-beauty-glow{inset:20px 7px 0;background:radial-gradient(circle,#dca6d655,transparent 65%);border-radius:50%}.scene-beauty-nails{font-size:108px;right:18px;top:62px;transform:rotate(-15deg);animation:scene-float 3.8s ease-in-out infinite}.scene-beauty-scissors{font-size:55px;right:140px;top:20px;transform:rotate(-25deg)}.scene-beauty-spark{font-size:65px;color:var(--demo-accent);right:10px;top:0;animation:scene-twinkle 2.5s ease-in-out infinite}
+.scene-gym-floor{bottom:14px;left:8px;width:225px;height:12px;border-radius:50%;background:var(--demo-accent);opacity:.28;filter:blur(9px)}.scene-gym-rack{left:45px;top:22px;width:155px;height:172px;border:6px solid #8294a8;border-bottom:0;border-radius:8px 8px 0 0;opacity:.6}.scene-gym-rack i{position:absolute;left:0;right:0;height:4px;background:#8294a8;top:42px}.scene-gym-rack i:nth-child(2){top:92px}.scene-gym-rack i:nth-child(3){top:142px}.scene-gym-dumbbell{font-size:112px;right:26px;top:65px;animation:scene-lift 3s ease-in-out infinite}.scene-gym-pulse{bottom:0;right:0;color:var(--demo-accent);font-size:11px;letter-spacing:.22em;font-weight:800}
+.scene-build-wall{top:10px;right:8px;width:177px;height:175px;border-radius:6px;background:linear-gradient(115deg,#b4b6ad 0 43%,#d7e3ed 43% 100%);opacity:.78;box-shadow:inset 0 0 0 5px #ffffff24}.scene-build-ladder{top:39px;right:65px;width:67px;height:187px;border-left:7px solid #d7a25e;border-right:7px solid #d7a25e;transform:skew(-10deg)}.scene-build-ladder i{display:block;height:7px;background:#d7a25e;margin-top:23px}.scene-build-roller{font-size:63px;top:1px;right:5px;animation:scene-paint 3.2s ease-in-out infinite}.scene-build-paint{font-size:56px;bottom:0;left:7px}
+.scene-food-plate{font-size:130px;top:35px;right:30px;animation:scene-float 4s ease-in-out infinite}.scene-food-leaf{font-size:57px;right:0;top:8px}.scene-food-spark{font-size:55px;color:var(--demo-accent);left:0;top:65px;animation:scene-twinkle 2.8s ease-in-out infinite}
+@keyframes scene-enter{from{opacity:0;transform:translateY(15px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes scene-float{50%{transform:translateY(-11px) rotate(-7deg)}}@keyframes scene-lift{50%{transform:translateY(-18px) rotate(-5deg)}}@keyframes scene-paint{50%{transform:translate(-13px,18px) rotate(-20deg)}}@keyframes scene-twinkle{50%{opacity:.4;transform:scale(.75)}}
+@media(max-width:520px){.industry-scene{width:165px;height:190px;right:-18%;top:35px;transform-origin:top right;scale:.75}.playground-demo-shape{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.industry-scene,.industry-scene>div{animation:none!important}}
+
+/* ZuForce v15 — bezpośredni kontakt telefoniczny */
+.nav-phone{display:inline-flex;align-items:center;gap:8px;color:#e9f6ff;text-decoration:none;font-weight:650;font-size:13px;white-space:nowrap;padding:10px 12px;border:1px solid rgba(80,190,255,.35);border-radius:999px;background:rgba(18,76,129,.22);transition:background .2s,border-color .2s}
+.nav-phone:hover,.nav-phone:focus-visible{background:rgba(31,126,201,.3);border-color:#55c9ff}
+.contact-note a{color:#7cddff;text-decoration:underline;text-underline-offset:3px}
+.floating-phone{position:fixed;z-index:80;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:13px 17px;border-radius:999px;background:linear-gradient(135deg,#0879c5,#00b4e8);color:#fff;text-decoration:none;box-shadow:0 10px 32px rgba(0,144,230,.35);font-weight:750;transition:transform .2s,box-shadow .2s}
+.floating-phone:hover,.floating-phone:focus-visible{transform:translateY(-3px);box-shadow:0 13px 40px rgba(0,144,230,.5)}
+.floating-phone-label{font-size:14px}
+@media(max-width:1100px){.nav-phone{font-size:0;padding:11px}.nav-phone span{display:none}}
+@media(max-width:640px){.floating-phone{right:14px;bottom:14px;padding:13px}.floating-phone-label{display:none}.nav-phone{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.floating-phone{transition:none}}
+
+/* ZuForce — kompaktowe menu */
+.navlinks a {
+  white-space: nowrap;
+}
+
+.navlinks {
+  flex-wrap: nowrap;
+}
+
+.nav-cta {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 0;
+}
+
+.nav-phone {
+  flex-shrink: 0;
+}
+
