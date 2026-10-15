@@ -27,5 +27,15 @@
   <link rel="manifest" href="/site.webmanifest" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ZuForce","url":"https://zuforce.pl/","description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Chełma i okolic oraz zdalnie w całej Polsce.","email":"sirbieska@gmail.com","areaServed":[{"@type":"City","name":"Chełm"},{"@type":"AdministrativeArea","name":"województwo lubelskie"},{"@type":"Country","name":"Polska"}],"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron WWW","Responsive Web Design","React","Techniczne SEO"]}</script>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script>
+  <!-- Netlify Forms: statyczna deklaracja potrzebna do wykrycia formularza podczas deployu -->
+  <form name="brief-projektowy" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field" />
+    <input name="firma" /><input name="branza" /><input name="imie" /><input name="email" /><input name="telefon" />
+    <input name="cel" /><input name="styl" /><input name="kolory" /><input name="inspiracje" />
+    <input name="uklad" /><input name="sekcje" /><input name="kontakt" /><input name="funkcje" />
+    <input name="materialy" /><input name="domena" /><input name="termin" /><input name="budzet" />
+    <input name="decyzje" /><input name="uwagi" />
+  </form>
+</body>
 </html>
