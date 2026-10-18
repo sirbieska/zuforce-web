@@ -297,3 +297,48 @@ textarea.brief-input{resize:vertical;min-height:92px}
 .case-art-ib .case-image-link::after{display:none!important}
 .case-art-ib .case-image-link:hover .case-real-screenshot{transform:scale(1.01);filter:none!important}
 @media(max-width:760px){.case-art-ib .case-image-link{padding:54px 12px 52px}}
+
+/* ZuForce v21 — interactive laptop portfolio */
+.case-art-laptop.case-art-studiok,
+.case-art-laptop.case-art-ib {
+  padding:68px 20px 22px!important;
+  min-width:0;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(ellipse at 50% 42%,#17395d 0%,#0c1d32 54%,#061321 100%)!important;
+}
+.case-art-laptop.case-art-ib {
+  background:radial-gradient(ellipse at 50% 42%,#1c4531 0%,#10291d 54%,#081811 100%)!important;
+}
+.case-art-laptop .case-art-label{left:22px;right:auto;top:21px;bottom:auto;z-index:2;background:#06111ecb;border:1px solid #ffffff2c;border-radius:999px;padding:8px 12px}
+.case-art-laptop.case-art-ib .case-art-label{background:#0d2317dd;color:#f2dfae;border-color:#d8ba7345}
+.laptop-preview{width:100%;max-width:740px;min-width:0;margin:auto}
+.laptop-device{width:100%;position:relative;padding-top:4px}
+.laptop-lid{width:92%;margin:auto;position:relative;overflow:hidden;padding:13px 12px 12px;border-radius:19px 19px 7px 7px;border:1px solid #606f7e;background:linear-gradient(145deg,#323942 0%,#090c12 14%,#1a222b 85%,#454e59 100%);box-shadow:0 22px 35px #0008,inset 0 0 0 1px #9fa4ad4d}
+.laptop-camera{height:4px;width:4px;border-radius:50%;background:#5b779a;box-shadow:0 0 0 2px #0009;position:absolute;top:5px;left:calc(50% - 2px)}
+.laptop-screen{position:relative;overflow:hidden;width:100%;aspect-ratio:16/10;background:#0d1117;isolation:isolate}
+.laptop-screen iframe{position:absolute;top:0;left:0;border:0;max-width:none;max-height:none;background:white;display:block}
+.laptop-screen img{width:100%;height:100%;object-fit:contain;background:#080e16;display:block}
+.laptop-base{width:100%;height:14px;margin-top:-1px;border:1px solid #8e979e;border-radius:2px 2px 48% 48% / 2px 2px 95% 95%;background:linear-gradient(#c6cad0 0%,#565e66 35%,#181e28 65%,#a6acb3 91%,#4b5158 100%);position:relative;box-shadow:0 6px 12px #0007}
+.laptop-indent{display:block;width:18%;height:6px;position:absolute;left:41%;top:0;background:linear-gradient(#646b75,#232a33);border-radius:0 0 11px 11px}
+.laptop-shadow{height:12px;width:86%;margin:-2px auto 0;border-radius:50%;background:#000b;filter:blur(8px)}
+.laptop-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.laptop-controls-label{font-size:9px;font-weight:700;letter-spacing:.1em;color:#a8cce7}
+.laptop-status-dot{display:inline-block;vertical-align:middle;width:7px;height:7px;background:#34d399;border-radius:50%;box-shadow:0 0 10px #34d39988;margin-right:7px}
+.laptop-controls-buttons{display:flex;gap:4px;padding:3px;border:1px solid #5f75916b;border-radius:999px;background:#0005}
+.laptop-controls-buttons button{display:flex;align-items:center;gap:5px;background:transparent;border:0;color:#c7d8e9;cursor:pointer;padding:7px 10px;border-radius:999px;font-size:11px}
+.laptop-controls-buttons button[aria-pressed="true"]{background:#22b8f8;color:#02182b;font-weight:700}
+.laptop-controls-buttons button:focus-visible{outline:2px solid #55d7ff;outline-offset:2px}
+.laptop-assist{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap;font-size:10px;color:#8faac2;line-height:1.5}
+.laptop-assist a{display:inline-flex;gap:5px;align-items:center;color:#8addff;text-decoration:underline;text-underline-offset:3px}
+.laptop-preview--beauty .laptop-controls-buttons button[aria-pressed="true"]{background:#dbc280;color:#152717}
+@media(max-width:680px){
+  .case-art-laptop.case-art-studiok,.case-art-laptop.case-art-ib{padding:60px 10px 22px!important;min-height:360px}
+  .laptop-lid{padding:8px 7px 8px;border-radius:12px 12px 5px 5px}
+  .laptop-camera{top:2px}
+  .laptop-base{height:10px}
+  .laptop-controls-label{font-size:9px}
+  .laptop-assist{font-size:10px}
+  .case-art-laptop .case-art-label{top:15px;left:14px}
+}
+@media(prefers-reduced-motion:reduce){.laptop-preview *{transition:none!important;animation:none!important}}
