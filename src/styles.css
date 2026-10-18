@@ -274,3 +274,18 @@ textarea.brief-input{resize:vertical;min-height:92px}
 .case-art-photo .case-art-label{position:absolute;z-index:4;top:20px;right:20px;bottom:auto;padding:8px 12px;background:#05070ab8;border-radius:3px}
 @media(max-width:760px){.motion-video-frame{transform:none;max-width:100%}.case-art-photo{min-height:310px}.case-real-screenshot{object-position:50% 10%}}
 @media(prefers-reduced-motion:reduce){.case-real-screenshot{transition:none}}
+
+/* ZuForce v20: complete Studio K screenshot, beauty portfolio, and accessibility */
+.showcase .case-study{margin-top:36px}
+.case-art-studiok{padding:0!important;background:linear-gradient(145deg,#101927,#142c45 55%,#071321)!important}
+.case-art-studiok .case-image-link{inset:0;display:flex;align-items:center;justify-content:center;padding:64px 18px 52px}
+.case-art-studiok .case-real-screenshot{position:relative;display:block;width:100%;height:auto;max-height:calc(100% - 10px);object-fit:contain!important;object-position:center;filter:none!important;border:1px solid #ffffff28;border-radius:8px;box-shadow:0 18px 45px #0009}
+.case-art-studiok .case-image-link:hover .case-real-screenshot{transform:scale(1.01);filter:none!important}
+.case-art-ib{padding:0!important;background:#092313!important}
+.case-art-ib .case-real-screenshot{object-fit:cover;object-position:center;filter:brightness(.7)}
+.case-art-ib .case-image-link::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#061c1399,transparent 90%);pointer-events:none}
+.case-brand-overlay{position:absolute;left:30px;top:42%;z-index:3;font:400 clamp(62px,8vw,110px)/.9 Georgia,serif;color:#f2dfa4;text-shadow:0 3px 25px #000a;pointer-events:none}
+.case-brand-overlay span{display:block;font:400 clamp(24px,3vw,41px)/1.1 Georgia,serif;color:#fff6e5;margin-top:16px}
+.case-art-ib .case-photo-cta{color:#f6e3b5;border-color:#dcc17a}
+@media(max-width:760px){.case-art-studiok .case-image-link{padding:58px 12px 55px}.case-brand-overlay{left:24px}}
+@media(prefers-reduced-motion:reduce){.motion-video{display:none}.motion-video-frame{background:radial-gradient(circle at center,#10548c,#061629)}.motion-video-frame::before{content:'ZuForce · Digital Experience';display:grid;place-items:center;position:absolute;inset:0;color:#eaf9ff;font:600 clamp(18px,3vw,32px)/1.2 'Space Grotesk',sans-serif}}
