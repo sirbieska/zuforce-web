@@ -131,24 +131,34 @@ export default function AuditPage() {
     setReport(null);
     setError('');
     try {
-      const endpoint = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+      // The public browser calls only our own Netlify function, never Google with a key.
+      const endpoint = new URL('/api/audyt', window.location.origin);
       endpoint.searchParams.set('url', target);
-      endpoint.searchParams.set('strategy', 'mobile');
-      endpoint.searchParams.set('locale', 'pl');
-      for (const category of ['performance', 'accessibility', 'best-practices', 'seo']) {
-        endpoint.searchParams.append('category', category);
-      }
       const response = await fetch(endpoint.toString(), { signal: abort.signal });
+      const payload: unknown = await response.json().catch(() => null);
       if (!response.ok) {
-        if (response.status === 429 || response.status === 403) {
-          throw new Error('Google tymczasowo ogranicza liczbę darmowych pomiarów. Spróbuj ponownie za chwilę.');
+        const serverError = payload && typeof payload === 'object' && 'error' in payload
+          ? (payload as { error?: { code?: string; message?: string } }).error : undefined;
+        const errorCode = serverError?.code;
+        if (errorCode === 'NOT_CONFIGURED') {
+          throw new Error('Skanowanie jest jeszcze konfigurowane. Administrator ZuForce musi dodać klucz API Google w Netlify.');
         }
-        if (response.status === 400 || response.status === 404) {
-          throw new Error('Nie udało się zmierzyć tej strony. Sprawdź, czy adres jest poprawny i dostępny publicznie.');
+        if (errorCode === 'GOOGLE_PERMISSION') {
+          throw new Error('Google odrzucił klucz API. Trzeba zweryfikować jego uprawnienia i ograniczenia w Google Cloud.');
         }
-        throw new Error('Serwis pomiarowy jest chwilowo niedostępny. Spróbuj później.');
+        if (errorCode === 'GOOGLE_QUOTA') {
+          throw new Error('Limit pomiarów Google został osiągnięty. Spróbuj ponownie później.');
+        }
+        if (response.status === 429) {
+          throw new Error('Zbyt wiele skanów z Twojego połączenia w krótkim czasie. Poczekaj minutę i spróbuj ponownie.');
+        }
+        if (serverError?.message) throw new Error(serverError.message);
+        if (response.status === 404) {
+          throw new Error('Usługa audytu nie została jeszcze wdrożona. Spróbuj ponownie po aktualizacji ZuForce.');
+        }
+        throw new Error('Nie udało się uruchomić pomiaru. Spróbuj ponownie później.');
       }
-      const json: unknown = await response.json();
+      const json = payload;
       const result = fromPageSpeed(json, target);
       setReport(result);
       setPricing('freelancer');
@@ -234,7 +244,7 @@ export default function AuditPage() {
                 <LoaderCircle className="audit-spin" size={19} aria-hidden="true"/>
                 <span>Google analizuje wersję mobilną strony. To może potrwać kilkadziesiąt sekund…</span>
               </div>}
-              <p className="audit-privacy-note">Pomiar korzysta z Google PageSpeed Insights — wpisany adres trafia do Google. Analizujemy tylko publiczne strony.</p>
+              <p className="audit-privacy-note">ZuForce przekazuje wyłącznie wpisany adres do Google PageSpeed Insights przez funkcję Netlify. Klucz API pozostaje na serwerze. Analizujemy tylko publiczne strony.</p>
             </div>
             <div className="audit-hero-preview" aria-label="Ilustracja przykładowego świadectwa strony">
               <div className="audit-paper-glow" aria-hidden="true"/>
