@@ -11,7 +11,7 @@ type Values=Record<string,string>;
 const Field=({title,children,hint}:{title:string,children:React.ReactNode,hint?:string})=><div className="brief-field"><h3>{title}</h3>{hint&&<p className="brief-hint">{hint}</p>}{children}</div>;
 
 export default function Brief(){
- const [v,setV]=useState<Values>({});
+ const [v,setV]=useState<Values>(()=>{const params=new URLSearchParams(window.location.search);const audited=params.get('audyt');const grade=params.get('wynik');if(!audited||audited.length>450)return {};let valid=false;try{const target=new URL(audited);valid=['https:','http:'].includes(target.protocol);}catch{}if(!valid)return {};const suffix=grade&&/^\d{1,3}$/.test(grade)?' (wynik techniczny: '+grade+'/100).':'';return {domena:audited,uwagi:'Proszę o niezobowiązującą wycenę modernizacji na podstawie audytu ZuForce'+suffix};});
  const [sending,setSending]=useState(false);
  const [status,setStatus]=useState<'idle'|'ok'|'error'>('idle');
  const set=(k:string,value:string)=>setV(p=>({...p,[k]:value}));
