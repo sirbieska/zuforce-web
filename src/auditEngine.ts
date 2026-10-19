@@ -199,8 +199,10 @@ export function fromPageSpeed(input: unknown, requestedUrl: string): AuditReport
 
   let resultUrl = requestedUrl;
   try {
-    const finalUrl = result.finalUrl && new URL(result.finalUrl);
-    if (finalUrl && (finalUrl.protocol === 'http:' || finalUrl.protocol === 'https:')) resultUrl = finalUrl.href;
+    if (result.finalUrl) {
+      const finalUrl = new URL(result.finalUrl);
+      if (finalUrl.protocol === 'http:' || finalUrl.protocol === 'https:') resultUrl = finalUrl.href;
+    }
   } catch { /* keep submitted URL */ }
 
   return {
