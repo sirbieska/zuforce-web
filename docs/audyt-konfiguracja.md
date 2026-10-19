@@ -33,3 +33,16 @@ Aplikacja działa pod `/audyt/`. Frontend wysyła adres WWW do endpointu Netlify
 - Warto monitorować logi Netlify Functions i alerty nadużyć. Rate limiting per IP nie daje twardego limitu całkowitego ruchu ani gwarancji braku kosztów.
 - Kosztorys ZuForce to autorski, orientacyjny model, nie wynik analizy średnich cen rynkowych. Nie zastępuje indywidualnej oferty.
 - Ocena wizualna, UX biznesowe i kwestie RODO wymagają osobnej oceny.
+
+## Test po dodaniu PAGESPEED_API_KEY
+
+Po zapisaniu zmiennej w Netlify trzeba uruchomić **nowy deploy preview**. Funkcja Netlify odczytuje sekret w swoim środowisku runtime; istniejący deploy nie zawsze otrzyma nową wartość automatycznie.
+
+1. Otwórz najnowszy podgląd PR #7 pod `/audyt/`.
+2. Wpisz `https://studiokfryzjer.pl/` i kliknij **Oceń stronę**.
+3. Oczekiwany wynik: cztery wyniki Google Lighthouse, lista realnie wykrytych problemów i orientacyjny koszt naprawy.
+4. Jeśli pojawi się komunikat o braku konfiguracji, skontroluj dokładną nazwę `PAGESPEED_API_KEY` oraz dostępność dla **Functions / Deploy previews**.
+5. Jeśli pojawi się komunikat o kluczu odrzuconym, sprawdź **Enabled APIs**, ograniczenia klucza i kwoty API w Google Cloud.
+6. Jeśli Google zwróci limit pomiarów, odczekaj i sprawdź kwoty lub konfigurację klucza. Nie wklejaj klucza do zgłoszeń ani logów.
+
+Sukces kompilacji na Netlify nie oznacza automatycznie sukcesu realnego pomiaru Google; należy zweryfikować to oddzielnie.
