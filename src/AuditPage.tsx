@@ -273,7 +273,7 @@ export default function AuditPage() {
                   </a>
                 </div>
                 <div className="audit-report-actions">
-                  <button type="button" onClick={() => window.print()}><FileText size={17} aria-hidden="true"/> Zapisz jako PDF</button>
+                  <button type="button" onClick={() => { setDetailsOpen(true); window.setTimeout(() => window.print(), 100); }}><FileText size={17} aria-hidden="true"/> Zapisz jako PDF</button>
                   <button type="button" onClick={resetReport}><RefreshCw size={17} aria-hidden="true"/> Nowy audyt</button>
                 </div>
               </div>
