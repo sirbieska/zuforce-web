@@ -1,3 +1,4 @@
+import './audit.css';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BarChart3, CheckCircle2,
