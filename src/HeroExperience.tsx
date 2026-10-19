@@ -5,7 +5,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 const LazyHeroScene = lazy(() => import('./HeroScene'));
 
 function StaticMark() {
-  return <img src="/mark.svg" alt="" className="experience-fallback" width={640} height={500}/>;
+  return <img src="/mark.svg" alt="" className="experience-fallback" width={640} height={500} loading="eager" fetchPriority="high"/>;
 }
 
 export default function HeroExperience() {
