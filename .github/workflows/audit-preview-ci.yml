@@ -1,5 +1,8 @@
 name: Verify audit preview build
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - feature/zuforce-v23-audyt-strony
