@@ -695,3 +695,10 @@ textarea.brief-input{resize:vertical;min-height:92px}
   .audit-human-check{break-inside:avoid}
   .audit-report-footer{margin-top:25px}
 }
+
+/* ZuForce homepage — new lead magnet for website owners */
+.hero-audit-link{display:inline-flex;align-items:center;gap:9px;margin-top:19px;color:#77dafc;font-size:13px;font-weight:750;letter-spacing:.005em;text-decoration:none;border-bottom:1px solid #3eadd76b;padding:8px 0;transition:color .2s,border-color .2s}
+.hero-audit-link:hover,.hero-audit-link:focus-visible{color:#e6faff;border-color:#71deff}
+.hero-audit-dot{width:8px;height:8px;border-radius:50%;background:#23d6ff;box-shadow:0 0 14px #10d4ffaa;flex-shrink:0}
+@media(max-width:520px){.hero-audit-link{font-size:12px;margin-top:18px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.hero-audit-link{transition:none}}
