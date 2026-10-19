@@ -55,7 +55,7 @@ export default function LaptopPreview({ name, url, screenshot, theme }: LaptopPr
                 }}
               />
             ) : (
-              <img src={screenshot} loading="lazy" alt={`Zrzut ekranu strony ${name}`} />
+              <img src={screenshot} loading="lazy" width={1600} height={900} alt={`Zrzut ekranu strony ${name}`} />
             )}
           </div>
         </div>
