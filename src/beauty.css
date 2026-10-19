@@ -1,0 +1,293 @@
+/* ZuForce — Metamorfoza WWW / salon beauty lead-generation landing */
+.beauty-page{
+ --beauty-bg:#071724;--beauty-ink:#112f40;--beauty-muted:#668091;
+ --beauty-blue:#17b5e4;--beauty-cream:#fbf9f5;--beauty-warm:#e7bca8;
+ background:var(--beauty-bg);color:#f5fafb;overflow-x:clip;font-family:'DM Sans',sans-serif
+}
+.beauty-page *{box-sizing:border-box}
+.beauty-page button,.beauty-page input,.beauty-page select,.beauty-page textarea{font:inherit}
+.beauty-page a{color:inherit;text-decoration:none}
+.beauty-page button{cursor:pointer}
+.beauty-page :focus-visible{outline:3px solid #49cef3;outline-offset:3px}
+.beauty-container{width:min(100%,1312px);padding:0 44px;margin:0 auto}
+.beauty-header{height:88px;position:relative;z-index:30;border-bottom:1px solid #ffffff20;background:rgba(6,20,31,.94);backdrop-filter:blur(18px)}
+.beauty-header-layout{height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.beauty-logo{display:flex;align-items:center;flex:0 0 auto}
+.beauty-logo img{display:block;width:156px;height:auto;aspect-ratio:4/1}
+.beauty-nav{display:flex;align-items:center;gap:clamp(15px,2.2vw,32px);margin-left:auto}
+.beauty-nav a{font-size:12px;font-weight:650;color:#bdd0df;transition:color .2s;white-space:nowrap}
+.beauty-nav a:hover{color:white}
+.beauty-header-cta{display:inline-flex;align-items:center;gap:10px;background:#f3d2bf;color:#102d3b!important;font-weight:800;font-size:12px;padding:13px 17px;border-radius:7px;white-space:nowrap;transition:background .2s,transform .2s}
+.beauty-header-cta:hover{background:#fff0df;transform:translateY(-2px)}
+.beauty-menu-toggle{display:none;align-items:center;justify-content:center;background:transparent;border:1px solid #45687d;color:white;width:44px;height:44px;border-radius:8px}
+.beauty-hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 69% 42%,#0f42606e,transparent 52%),linear-gradient(128deg,#061722 0%,#0b2635 57%,#061a2a 100%)}
+.beauty-hero-texture{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent 95px,#79ccf408 96px),repeating-linear-gradient(0deg,transparent 0,transparent 95px,#79ccf408 96px);mask-image:linear-gradient(100deg,transparent,#000 52%,transparent)}
+.beauty-hero-layout{min-height:730px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(40px,5vw,84px);padding-top:90px;padding-bottom:105px}
+.beauty-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:850;letter-spacing:.18em;color:#7addf5;line-height:1.5;text-transform:uppercase}
+.beauty-sparkle{color:var(--beauty-warm);font-size:18px;line-height:1}
+.beauty-hero-copy h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(45px,4.5vw,74px);line-height:1.1;letter-spacing:-.065em;font-weight:650;margin:26px 0;max-width:730px}
+.beauty-hero-copy h1 em,.beauty-section h2 em,.beauty-audit-band h2 em,.beauty-contact-copy h2 em,
+.beauty-form-heading h3 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em;color:#f2c9b5}
+.beauty-hero-copy h1 span{color:#77d9f5}
+.beauty-hero-copy>p{font-size:16px;line-height:1.9;color:#bfd1dd;max-width:600px;margin:0}
+.beauty-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:35px}
+.beauty-btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;font-weight:800;font-size:12px;padding:16px 20px;border-radius:8px;min-height:53px;transition:background .2s,transform .2s,border .2s;text-align:center}
+.beauty-btn:hover{transform:translateY(-2px)}
+.beauty-btn-primary{background:#f2d1be;color:#092a3c!important;box-shadow:0 10px 35px #13070725}
+.beauty-btn-primary:hover{background:#ffeadc}
+.beauty-btn-ghost{border:1px solid #59819691;color:#d7f2ff!important;background:#ffffff06}
+.beauty-btn-ghost:hover{border-color:#8fe1f6;background:#ffffff11}
+.beauty-hero-footnotes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:35px}
+.beauty-hero-footnotes span{display:inline-flex;align-items:center;gap:6px;color:#a2c5d5;font-size:11px;font-weight:600}
+.beauty-hero-footnotes svg{color:#56d8ee}
+.beauty-hero-visual{position:relative;min-width:0;padding:45px 0 28px}
+.beauty-hero-orbit{position:absolute;z-index:-1;border:1px solid #1aa8d52b;border-radius:50%;pointer-events:none}
+.beauty-hero-orbit-one{width:620px;height:620px;left:4%;top:-16%}
+.beauty-hero-orbit-two{width:760px;height:760px;left:-8%;top:-30%;border-style:dashed;opacity:.6}
+.beauty-hero-browser-wrap{position:relative;transform:rotate(-3deg) translateZ(0);filter:drop-shadow(0 30px 48px #00101bc5);transition:transform .45s;max-width:610px;margin:0 auto}
+.beauty-hero-browser-wrap:hover{transform:rotate(-1deg) translateY(-7px)}
+.beauty-browser{background:#fbfdff;border:1px solid #a1bbcc65;border-radius:13px;overflow:hidden;box-shadow:0 22px 60px #00122135}
+.beauty-browser-bar{min-height:42px;display:flex;align-items:center;gap:16px;padding:9px 16px;background:#f0f5f7;color:#527185;font-size:10px;font-weight:800;letter-spacing:.04em}
+.beauty-browser-bar>span{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.beauty-browser-bar>svg{color:#236a89}
+.beauty-browser-dots{display:flex;gap:5px;align-items:center}
+.beauty-browser-dots i{width:8px;height:8px;border-radius:50%;display:block;background:#b5cbd8}
+.beauty-browser-dots i:first-child{background:#e9a5a1}
+.beauty-browser-dots i:nth-child(2){background:#eac98b}
+.beauty-browser-dots i:nth-child(3){background:#a4d8c1}
+.beauty-browser-window{aspect-ratio:16/10;position:relative;overflow:hidden;background:#d8dee3}
+.beauty-browser-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.beauty-hero-visual .beauty-browser-window{aspect-ratio:1.3}
+.beauty-hero-visual .beauty-browser-window img{object-fit:cover;object-position:top}
+.beauty-hero-floating{position:absolute;right:-25px;bottom:-34px;display:flex;align-items:center;gap:14px;padding:17px 22px;background:#f9e7db;color:#0b3041;box-shadow:0 20px 36px #0007;border-radius:10px;font-size:12px;line-height:1.55;transform:rotate(6deg)}
+.beauty-hero-floating strong{font-weight:850;font-size:14px}
+.beauty-floating-asterisk{font-size:37px;color:#c28e72}
+.beauty-project-picker{display:flex;justify-content:center;gap:7px;margin-top:48px}
+.beauty-project-tab{display:inline-flex;align-items:center;gap:11px;border:1px solid #527f9863;background:#061e31af;border-radius:100px;padding:11px 18px;color:#afc8da;font-size:11px;font-weight:750;transition:background .2s,border .2s}
+.beauty-project-tab>span{font-size:9px;color:#6995a8}
+.beauty-project-tab.active{color:#0b3045;background:#edf9fc;border-color:#edf9fc}
+.beauty-project-tab.active>span{color:#4b8196}
+.beauty-real-work-note{display:flex;align-items:center;justify-content:center;gap:7px;color:#8fb2c3;font-size:10px;margin-top:17px;letter-spacing:.025em}
+.beauty-live-dot{background:#4ddcca;border-radius:50%;width:6px;height:6px;box-shadow:0 0 11px #4ddcca70}
+.beauty-hero-bottom{border-top:1px solid #ffffff1c;border-bottom:1px solid #ffffff1c;background:#081b2ac9}
+.beauty-hero-bottom-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.beauty-hero-bottom span{color:#84abbf;font-size:10px;font-weight:850;letter-spacing:.16em;white-space:nowrap}
+.beauty-section{padding:115px 0}
+.beauty-section-top{display:flex;align-items:end;justify-content:space-between;gap:24px 50px;margin-bottom:47px}
+.beauty-section-top>div{max-width:750px}
+.beauty-section h2,.beauty-audit-band h2,.beauty-contact-copy h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(35px,4.3vw,57px);line-height:1.12;font-weight:650;letter-spacing:-.064em;margin:18px 0 0}
+.beauty-section h2 em{color:#8a6957}
+.beauty-section-top>p{max-width:370px;line-height:1.85;font-size:14px;margin:0 0 5px;color:#627b89}
+.beauty-benefits{background:#faf9f5;color:#0c2d3d}
+.beauty-benefits .beauty-eyebrow,.beauty-faq .beauty-eyebrow{color:#0f799f}
+.beauty-benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.beauty-benefit{position:relative;border:1px solid #e7e7df;background:white;padding:28px 24px 35px;min-height:310px;border-radius:9px;box-shadow:0 12px 26px #143a4408;overflow:hidden}
+.beauty-benefit:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#eac1a9,#71c8e2);opacity:0;transition:opacity .3s}
+.beauty-benefit:hover:before{opacity:1}
+.beauty-benefit-head{display:flex;justify-content:space-between;align-items:center;color:#7893a0;font-size:10px;font-weight:850;letter-spacing:.1em;margin-bottom:34px}
+.beauty-benefit-head svg{color:#267992}
+.beauty-benefit h3{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.28;letter-spacing:-.045em;margin:0 0 14px}
+.beauty-benefit>p{color:#657d8a;font-size:13px;line-height:1.8;margin:0}
+.beauty-benefit-corner{position:absolute;bottom:17px;right:23px;color:#bbd0d9;font-size:20px}
+.beauty-portfolio{background:radial-gradient(ellipse at 70% 12%,#0c45605e,transparent 40%),#0a2130;color:#f5fbff}
+.beauty-portfolio .beauty-section h2 em,.beauty-portfolio h2 em{color:#f1c7ae}
+.beauty-portfolio .beauty-section-top>p{color:#a2c1d1}
+.beauty-projects{display:grid;gap:32px}
+.beauty-case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,70px);align-items:center;border:1px solid #28506b78;padding:clamp(18px,3.7vw,45px);border-radius:16px;background:linear-gradient(135deg,#0b293a,#0b2030);overflow:hidden}
+.beauty-case-ib{background:linear-gradient(135deg,#193735,#0d2932)}
+.beauty-case-preview{padding:15px;border-radius:12px;background:linear-gradient(140deg,#173c53,#194c68);min-width:0}
+.beauty-case-ib .beauty-case-preview{background:linear-gradient(135deg,#45635c,#173d45)}
+.beauty-case-preview-head{display:flex;justify-content:space-between;align-items:center;color:#c2e2ef;font-size:10px;letter-spacing:.1em;font-weight:800;padding:0 4px 15px}
+.beauty-case-preview .beauty-browser{box-shadow:0 14px 25px #08202c66}
+.beauty-case-info{padding:15px 0}
+.beauty-case-kicker{font-size:10px;color:#73cae5;letter-spacing:.16em;font-weight:850}
+.beauty-case-info h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(33px,3.6vw,49px);line-height:1.08;letter-spacing:-.06em;margin:17px 0 12px}
+.beauty-case-descriptor{font-size:15px!important;color:#f4cbb6!important;font-weight:750!important}
+.beauty-case-info>p{font-size:13px;color:#a1bdce;line-height:1.85;max-width:360px}
+.beauty-case-tags{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.beauty-case-tags span{font-size:10px;color:#b4d0dc;border:1px solid #40748b77;border-radius:99px;padding:8px 10px}
+.beauty-case-link{display:inline-flex;align-items:center;gap:9px;border-bottom:1px solid #87d7e4;color:#d6faff!important;font-size:13px;font-weight:800;padding-bottom:7px;transition:color .2s}
+.beauty-case-link:hover{color:#6eeaff!important}
+.beauty-case-truth{margin:26px 0 0;color:#819faf;font-size:11px;line-height:1.7}
+.beauty-audit-band{position:relative;overflow:hidden;background:linear-gradient(105deg,#e5f2f2,#e9eef0 55%,#f3e2d9);color:#123442;padding:75px 0}
+.beauty-audit-band:before{content:'✦';position:absolute;left:-100px;bottom:-230px;color:#a5c7d03c;font-size:600px;pointer-events:none;line-height:1}
+.beauty-audit-layout{display:grid;grid-template-columns:minmax(240px,.65fr) minmax(0,1.35fr);align-items:center;gap:clamp(45px,7vw,95px)}
+.beauty-audit-graphic{position:relative;display:flex;justify-content:center;padding:20px}
+.beauty-audit-score{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,290px);min-height:280px;background:#102f43;color:white;border-radius:8px;box-shadow:17px 17px 0 #90b8bd2d,0 20px 35px #16425130;transform:rotate(-6deg);padding:20px;text-align:center}
+.beauty-audit-score>span{font-size:10px;letter-spacing:.19em;font-weight:850;color:#96cce0}
+.beauty-audit-score>strong{font-family:Georgia,serif;font-style:italic;font-size:135px;font-weight:400;line-height:1;color:#f9d3bd;margin:10px 0}
+.beauty-audit-score>small{font-size:10px;letter-spacing:.13em;color:#98c4d6}
+.beauty-audit-stars{position:absolute;color:#d7a184;right:2%;top:8%;font-size:22px;transform:rotate(12deg)}
+.beauty-audit-band .beauty-eyebrow{color:#087e9b}
+.beauty-audit-band h2{font-size:clamp(34px,4vw,56px)}
+.beauty-audit-band h2 em{color:#ad7258}
+.beauty-audit-layout>div:last-child>p{font-size:15px;line-height:1.8;color:#536d78;max-width:640px;margin:20px 0 25px}
+.beauty-btn-light{background:#123d51;color:#fff!important;box-shadow:0 9px 24px #174b603a}
+.beauty-btn-light:hover{background:#0b6683}
+.beauty-audit-layout small{display:block;max-width:520px;font-size:11px;line-height:1.65;margin-top:16px;color:#6c858d}
+.beauty-process{background:#f9f7f3;color:#113142}
+.beauty-process .beauty-eyebrow{color:#0783a8}
+.beauty-process-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,130px)}
+.beauty-process-intro>p{max-width:490px;font-size:15px;line-height:1.9;color:#5f7783;margin:25px 0}
+.beauty-text-link{color:#127c99!important;display:inline-flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #7daeba;font-weight:800;font-size:13px}
+.beauty-step{display:grid;grid-template-columns:48px 1fr 24px;gap:16px;align-items:start;border-bottom:1px solid #d7e0e1;padding:22px 0 29px}
+.beauty-step:first-child{padding-top:0}
+.beauty-step-no{font-size:12px;color:#1587a8;font-weight:850;letter-spacing:.09em;padding-top:7px}
+.beauty-step>svg{color:#83a9ba;margin-top:5px}
+.beauty-step h3{font-family:'Space Grotesk',sans-serif;font-size:23px;letter-spacing:-.05em;margin:0 0 10px}
+.beauty-step p{font-size:13px;color:#647e8b;line-height:1.8;margin:0}
+.beauty-faq{background:#eef1ef;color:#113142}
+.beauty-faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(40px,8vw,120px)}
+.beauty-faq-layout>div:first-child>p{line-height:1.8;font-size:14px;color:#5b7480;max-width:350px}
+.beauty-faq-items{border-top:1px solid #cdd8d8}
+.beauty-faq-item{border-bottom:1px solid #cdd8d8}
+.beauty-faq-item>summary{display:flex;align-items:center;justify-content:space-between;gap:15px;list-style:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:650;letter-spacing:-.02em;padding:23px 0;transition:color .2s}
+.beauty-faq-item>summary::-webkit-details-marker{display:none}
+.beauty-faq-item>summary:hover{color:#0b7f9f}
+.beauty-faq-item>summary svg{color:#187e9a;flex-shrink:0;transition:transform .2s}
+.beauty-faq-item[open]>summary svg{transform:rotate(180deg)}
+.beauty-faq-item>p{max-width:660px;line-height:1.85;font-size:13px;color:#5e7784;margin:-4px 20px 25px 0}
+.beauty-contact-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 20%,#0e4d6066,transparent 58%),#071d2c;padding:110px 0 125px}
+.beauty-contact-section:after{content:'';position:absolute;z-index:-1;pointer-events:none;border:1px solid #379abb32;border-radius:50%;width:700px;height:700px;left:-400px;bottom:-330px}
+.beauty-contact-layout{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(45px,6vw,90px);align-items:start}
+.beauty-contact-copy{padding:45px 0}
+.beauty-contact-copy h2{font-size:clamp(41px,4.2vw,59px)}
+.beauty-contact-copy h2 em{color:#eac0a8}
+.beauty-contact-copy>p{max-width:520px;line-height:1.9;color:#bad0dd;font-size:15px;margin:25px 0 35px}
+.beauty-contact-points{display:grid;gap:17px}
+.beauty-contact-points span{display:flex;align-items:center;gap:12px;color:#d2e4ed;font-size:13px;font-weight:650}
+.beauty-contact-points svg{color:#8bd6eb}
+.beauty-contact-alt{border-top:1px solid #ffffff2b;margin-top:50px;padding-top:27px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.beauty-contact-alt>span{font-size:11px;color:#9cbccd}
+.beauty-contact-alt a{display:inline-flex;align-items:center;gap:9px;color:#f4d1bd!important;font-size:21px;font-family:'Space Grotesk',sans-serif;font-weight:750}
+.beauty-lead-panel{min-width:0;background:#f7f9f7;color:#123242;padding:clamp(22px,3.4vw,44px);border-radius:15px;box-shadow:0 24px 75px #03132067}
+.beauty-form-heading>.beauty-eyebrow{color:#087fa1}
+.beauty-form-heading h3{font-size:clamp(29px,3vw,42px);line-height:1.12;font-family:'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:14px 0}
+.beauty-form-heading h3 em{color:#a46d53}
+.beauty-form-heading>p{margin:0 0 27px;font-size:12px;line-height:1.75;color:#6b8590}
+.beauty-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.beauty-field{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:800;color:#335463;min-width:0}
+.beauty-field-wide{grid-column:1/-1}
+.beauty-field input,.beauty-field select,.beauty-field textarea{width:100%;min-width:0;border:1px solid #d2dfdf;border-radius:7px;background:#fff;color:#163445;outline:none;padding:13px 13px;font-size:12px;font-weight:500;min-height:46px;transition:border-color .2s,box-shadow .2s}
+.beauty-field textarea{resize:vertical;min-height:100px}
+.beauty-field input::placeholder,.beauty-field textarea::placeholder{color:#8aa0a9}
+.beauty-field input:focus,.beauty-field textarea:focus,.beauty-field select:focus{border-color:#1688a6;box-shadow:0 0 0 3px #0cb4d51f}
+.beauty-form-consent{display:flex;align-items:flex-start;gap:10px;margin:22px 0 18px;font-size:11px;line-height:1.7;color:#536e7b;cursor:pointer}
+.beauty-form-consent>input{width:16px;height:16px;flex-shrink:0;accent-color:#096b8e;margin-top:2px}
+.beauty-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#0f647f;color:#fff;border:0;border-radius:8px;padding:16px 14px;min-height:53px;font-size:12px;font-weight:850;transition:background .2s}
+.beauty-submit:hover:not(:disabled){background:#0781a4}
+.beauty-submit:disabled{opacity:.65;cursor:wait}
+.beauty-form-legal{font-size:10px;color:#78919b;line-height:1.65;margin:14px 0 0;text-align:center}
+.beauty-form-error{font-size:12px;line-height:1.7;color:#b62f34;background:#fff0ed;border-radius:8px;padding:12px}
+.beauty-form-error a{text-decoration:underline}
+.beauty-lead-success{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;min-height:420px;gap:16px}
+.beauty-lead-success>svg{color:#008a8b}
+.beauty-lead-success h3{font-family:'Space Grotesk',sans-serif;font-size:34px;letter-spacing:-.05em;margin:0}
+.beauty-lead-success p{color:#637b88;line-height:1.85;margin:0}
+.beauty-link{display:inline-flex;align-items:center;gap:8px;color:#0787a5!important;font-size:13px;font-weight:800;border-bottom:1px solid #0787a5;padding:8px 0}
+.beauty-footer{background:#04141f;border-top:1px solid #355d7042}
+.beauty-footer-top{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:42px;padding-bottom:39px}
+.beauty-footer-top>a:first-child{flex:0 0 auto}
+.beauty-footer-top img{display:block;width:150px;height:auto}
+.beauty-footer-top>p{color:#8eafc1;font-size:12px;line-height:1.7;margin:0}
+.beauty-footer-toplink{font-size:12px;font-weight:800;color:#aee4f2!important;white-space:nowrap}
+.beauty-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #ffffff1b;padding-top:25px;padding-bottom:30px;color:#7597a7;font-size:11px}
+.beauty-footer-bottom>div{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.beauty-footer-bottom a:hover{color:#c9f5ff}
+.beauty-floating-back{display:none}
+@media(max-width:1200px){
+ .beauty-container{padding-left:30px;padding-right:30px}
+ .beauty-header-layout{gap:18px}.beauty-nav{gap:14px}.beauty-nav a{font-size:11px}
+ .beauty-hero-layout{gap:36px}.beauty-hero-copy h1{font-size:clamp(42px,4.5vw,64px)}
+ .beauty-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .beauty-benefit{min-height:250px}
+}
+@media(max-width:900px){
+ .beauty-header-cta{margin-left:auto}
+ .beauty-menu-toggle{display:inline-flex}
+ .beauty-nav{display:none;position:absolute;top:87px;left:0;right:0;background:#092538;border-top:1px solid #426879;padding:20px 30px 27px;box-shadow:0 20px 26px #001019a8;flex-direction:column;align-items:stretch;gap:0}
+ .beauty-nav-open{display:flex}
+ .beauty-nav a{font-size:13px;padding:13px 3px;border-bottom:1px solid #ffffff13}
+ .beauty-hero-layout{grid-template-columns:1fr;gap:28px;min-height:auto;padding-top:75px;padding-bottom:70px}
+ .beauty-hero-copy{max-width:690px}
+ .beauty-hero-copy h1{font-size:clamp(52px,8vw,78px)}
+ .beauty-hero-visual{width:min(100%,600px);margin:0 auto;padding-top:40px}
+ .beauty-hero-bottom-inner{justify-content:center;gap:18px 27px;padding-top:22px;padding-bottom:22px}
+ .beauty-section-top{flex-direction:column;align-items:flex-start}
+ .beauty-section-top>p{max-width:610px}
+ .beauty-case{grid-template-columns:1fr;gap:26px}
+ .beauty-case-info{padding:6px}
+ .beauty-audit-layout{grid-template-columns:minmax(190px,.6fr) minmax(0,1.4fr);gap:35px}
+ .beauty-audit-score{min-height:230px}
+ .beauty-audit-score>strong{font-size:105px}
+ .beauty-process-layout{gap:37px}
+ .beauty-contact-layout{grid-template-columns:1fr}
+ .beauty-contact-copy{padding:0}
+ .beauty-contact-copy h2{max-width:700px}
+ .beauty-contact-copy>p{max-width:700px}
+ .beauty-contact-alt{margin-top:26px}
+ .beauty-lead-panel{max-width:750px;width:100%;margin:0 auto}
+}
+@media(max-width:650px){
+ .beauty-container{padding-left:22px;padding-right:22px}
+ .beauty-header{height:75px}
+ .beauty-header-layout{gap:11px}
+ .beauty-logo img{width:133px}
+ .beauty-header-cta{padding:11px 12px;font-size:11px}
+ .beauty-header-cta svg{display:none}
+ .beauty-nav{top:74px}
+ .beauty-hero-layout{padding-top:68px;padding-bottom:67px}
+ .beauty-eyebrow{font-size:9px;letter-spacing:.13em}
+ .beauty-hero-copy h1{font-size:clamp(44px,10.4vw,65px);margin:19px 0 21px}
+ .beauty-hero-copy>p{font-size:14px;line-height:1.85}
+ .beauty-hero-actions{gap:9px;margin-top:28px}
+ .beauty-btn{width:100%;font-size:12px;min-height:52px}
+ .beauty-hero-footnotes{gap:12px;margin-top:24px}
+ .beauty-hero-footnotes span{font-size:10px}
+ .beauty-hero-visual{padding-top:45px}
+ .beauty-hero-browser-wrap{width:94%;transform:rotate(-2deg)}
+ .beauty-hero-floating{right:-11px;bottom:-23px;font-size:10px;padding:11px 13px}
+ .beauty-hero-floating strong{font-size:11px}
+ .beauty-floating-asterisk{font-size:29px}
+ .beauty-project-picker{margin-top:48px}
+ .beauty-project-tab{font-size:11px;padding:10px 14px}
+ .beauty-hero-bottom span{font-size:9px;letter-spacing:.06em}
+ .beauty-section{padding:76px 0}
+ .beauty-section h2,.beauty-audit-band h2,.beauty-contact-copy h2{font-size:clamp(34px,7.7vw,44px)}
+ .beauty-section-top{margin-bottom:30px}
+ .beauty-section-top>p{font-size:13px}
+ .beauty-benefit-grid{grid-template-columns:1fr;gap:11px}
+ .beauty-benefit{min-height:0;padding:24px}
+ .beauty-benefit-head{margin-bottom:22px}
+ .beauty-benefit h3{font-size:21px}
+ .beauty-benefit>p{font-size:13px;max-width:500px}
+ .beauty-case{padding:15px;border-radius:12px}
+ .beauty-case-preview{padding:10px}
+ .beauty-case-info{padding:8px 5px 15px}
+ .beauty-case-info h3{font-size:34px}
+ .beauty-audit-band{padding:65px 0 70px}
+ .beauty-audit-layout{grid-template-columns:1fr;gap:36px}
+ .beauty-audit-graphic{padding:10px 10px 25px}
+ .beauty-audit-score{min-height:215px;max-width:240px}
+ .beauty-audit-score>strong{font-size:100px}
+ .beauty-audit-band h2{margin-top:15px}
+ .beauty-audit-layout>div:last-child>p{font-size:14px}
+ .beauty-process-layout,.beauty-faq-layout{grid-template-columns:1fr;gap:35px}
+ .beauty-step{grid-template-columns:36px 1fr 22px;gap:10px}
+ .beauty-step h3{font-size:21px}
+ .beauty-contact-section{padding:75px 0 80px}
+ .beauty-contact-copy>p{font-size:14px}
+ .beauty-contact-points span{font-size:12px}
+ .beauty-lead-panel{padding:25px 18px}
+ .beauty-form-grid{gap:12px}
+ .beauty-field{grid-column:1/-1}
+ .beauty-footer-top{display:grid;grid-template-columns:1fr auto;gap:22px;padding-top:36px}
+ .beauty-footer-top>a:first-child{grid-column:1}
+ .beauty-footer-top>p{grid-column:1/-1;grid-row:2}
+ .beauty-footer-toplink{grid-column:2;grid-row:1}
+ .beauty-footer-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ .beauty-page *,.beauty-page *::before,.beauty-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .beauty-hero-browser-wrap{transform:none!important}
+}

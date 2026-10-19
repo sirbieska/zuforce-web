@@ -702,3 +702,28 @@ textarea.brief-input{resize:vertical;min-height:92px}
 .hero-audit-dot{width:8px;height:8px;border-radius:50%;background:#23d6ff;box-shadow:0 0 14px #10d4ffaa;flex-shrink:0}
 @media(max-width:520px){.hero-audit-link{font-size:12px;margin-top:18px;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.hero-audit-link{transition:none}}
+
+/* v26 / ZuForce x Beauty — homepage campaign teaser */
+.beauty-home-callout{position:relative;overflow:hidden;background:linear-gradient(110deg,#0d2a3e,#0c1b30 55%,#142d42);border-top:1px solid #5aa4c930;border-bottom:1px solid #5aa4c930}
+.beauty-home-callout:before{content:'';position:absolute;width:550px;height:550px;right:-180px;top:-190px;border-radius:50%;border:1px solid #67cbdd25;box-shadow:0 0 0 65px #9bd9e907,0 0 0 130px #9bd9e905;pointer-events:none}
+.beauty-home-callout-layout{min-height:370px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 55px;align-items:center;padding-top:58px;padding-bottom:58px}
+.beauty-home-copy{position:relative;z-index:2}
+.beauty-home-kicker{display:inline-flex;align-items:center;gap:9px;font-size:10px;color:#75d9ed;letter-spacing:.17em;font-weight:850}
+.beauty-home-kicker span{font-size:19px;color:#eec8ae}
+.beauty-home-copy h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(33px,3.9vw,52px);line-height:1.12;letter-spacing:-.06em;font-weight:650;margin:18px 0}
+.beauty-home-copy h2 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f3cdb7;letter-spacing:-.05em}
+.beauty-home-copy p{max-width:600px;font-size:14px;line-height:1.75;color:#acc7d7;margin:0 0 23px}
+.beauty-home-link{display:inline-flex;align-items:center;gap:10px;background:#f1d2c1;border-radius:8px;padding:15px 20px;color:#102a3a;font-size:12px;font-weight:850;transition:transform .2s,background .2s}
+.beauty-home-link:hover{background:#ffe9da;transform:translateY(-2px)}
+.beauty-home-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.beauty-home-art-glow{position:absolute;inset:15%;background:radial-gradient(circle,#2ec7e34a,transparent 70%);filter:blur(28px)}
+.beauty-home-art-card{position:absolute;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;border-radius:10px;min-height:190px;width:245px;border:1px solid #bdd9e085;box-shadow:0 25px 44px #0006}
+.beauty-home-art-card small{font-size:9px;letter-spacing:.16em;font-weight:850;opacity:.68}
+.beauty-home-art-card strong{font-family:'Space Grotesk',sans-serif;font-size:33px;letter-spacing:-.07em;line-height:1;margin-top:auto}
+.beauty-home-art-card>span{font-family:Georgia,serif;font-style:italic;font-size:25px;line-height:1.1}
+.beauty-home-art-studio{left:6%;top:13%;transform:rotate(-11deg);background:linear-gradient(140deg,#f6eee8,#ceb39e);color:#302b2a}
+.beauty-home-art-ib{right:5%;bottom:10%;transform:rotate(9deg);background:linear-gradient(145deg,#1d3b36,#41655a);color:#f4e9d8;border-color:#b8d8ca55}
+.beauty-home-art-caption{position:absolute;bottom:0;left:28%;color:#91b4c4;font-size:10px;letter-spacing:.16em;font-weight:750}
+@media(max-width:900px){.beauty-home-callout-layout{gap:22px;grid-template-columns:1fr}.beauty-home-art{min-height:265px;max-width:510px;width:100%;margin:auto}.beauty-home-art-studio{left:10%;top:4%}.beauty-home-art-ib{right:10%;bottom:8%}}
+@media(max-width:540px){.beauty-home-callout-layout{padding-top:58px;padding-bottom:46px}.beauty-home-copy h2{font-size:clamp(33px,9vw,45px)}.beauty-home-copy p{font-size:13px}.beauty-home-link{font-size:11px}.beauty-home-art{min-height:237px}.beauty-home-art-card{width:55%;min-height:157px;padding:15px}.beauty-home-art-card strong{font-size:26px}.beauty-home-art-card>span{font-size:21px}.beauty-home-art-studio{left:3%}.beauty-home-art-ib{right:2%}.beauty-home-art-caption{font-size:9px;left:15%}}
+@media(prefers-reduced-motion:reduce){.beauty-home-link{transition:none}}
