@@ -373,3 +373,91 @@ textarea.brief-input{resize:vertical;min-height:92px}
  .motion-showcase-trust{margin-top:28px}
 }
 @media(prefers-reduced-motion:reduce){.motion-showcase-brief{transition:none}}
+
+/* ZuForce v22 / Interactive Lab: brand value section + transferable spotlight demo */
+.signature-value{
+  position:relative;overflow:hidden;background:linear-gradient(160deg,#f7fafe 0%,#edf4fd 58%,#eaf5ff 100%);
+  padding:120px 0 134px;
+}
+.signature-value::before{
+  content:'';position:absolute;pointer-events:none;width:540px;height:540px;top:-250px;right:-170px;
+  border:1px solid rgba(20,112,201,.11);border-radius:50%;box-shadow:0 0 0 90px rgba(16,117,219,.027),0 0 0 180px rgba(16,117,219,.02)
+}
+.signature-value .section-kicker{color:#0077ba}
+.signature-intro{position:relative;z-index:1;max-width:1120px}
+.signature-value h2{font-size:clamp(42px,5.5vw,76px);letter-spacing:-.06em;line-height:1.07;margin:24px 0 23px}
+.signature-value .muted{color:#76889d}
+.signature-value .signature-intro-lead{font-size:clamp(16px,1.6vw,20px);line-height:1.8;max-width:780px;color:#4b627b;margin:0}
+.signature-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,4vw,62px);align-items:center;margin-top:69px}
+.signature-reasons{min-width:0}
+.signature-reasons-label{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:#087ab9;font-size:11px;font-weight:800;letter-spacing:.17em}
+.signature-cross{font-size:23px;line-height:1;color:#007adf}
+.signature-reason{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;gap:14px;align-items:start;padding:24px 0 28px;border-top:1px solid #ccdae8}
+.signature-reason:last-of-type{border-bottom:1px solid #ccdae8}
+.signature-reason-number{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;font-weight:700;color:#0d8fcc;margin-top:6px}
+.signature-reason h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(19px,2vw,24px);line-height:1.16;letter-spacing:-.035em;font-weight:650;color:#092039;margin:0 0 10px}
+.signature-reason p{font-size:14px;line-height:1.8;color:#607388;margin:0;max-width:400px}
+.signature-reason>svg{margin-top:4px;color:#0a87c4}
+.signature-text-link{display:inline-flex;align-items:center;gap:10px;margin-top:27px;font-size:13px;font-weight:800;color:#0069aa;border-bottom:1px solid #78b7d6;padding-bottom:8px;transition:color .2s,gap .2s}
+.signature-text-link:hover,.signature-text-link:focus-visible{color:#028ed5;gap:16px}
+.signature-demo{position:relative;min-width:0;background:linear-gradient(145deg,#081c34,#061324);color:#eef9ff;padding:23px;border:1px solid #2c5379;border-radius:24px;box-shadow:0 30px 85px #03264b2b,0 9px 24px #06142616}
+.signature-demo-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:5px 5px 19px}
+.signature-demo-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#51d1fc}
+.signature-demo-top h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em;font-size:clamp(20px,2vw,26px);line-height:1.16;font-weight:600;margin:9px 0 0;color:white}
+.signature-demo-live{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid #29709b;border-radius:99px;padding:9px 11px;font-size:9px;letter-spacing:.11em;font-weight:800;color:#a9ddfc}
+.signature-demo-live>span{width:7px;height:7px;border-radius:50%;background:#35d8ff;box-shadow:0 0 12px #35d8ff}
+.signature-stage{
+  --signature-x:55%;--signature-y:44%;--signature-rotate-x:0deg;--signature-rotate-y:0deg;
+  position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:18px;display:flex;align-items:center;justify-content:center;
+  border-radius:16px;border:1px solid #256092;background:radial-gradient(ellipse at 77% 15%,#124a81 0%,#071c35 55%,#041126 100%);
+  perspective:1050px
+}
+.signature-stage-grid{position:absolute;inset:0;opacity:.36;pointer-events:none;background-image:linear-gradient(#6acbff13 1px,transparent 1px),linear-gradient(90deg,#6acbff13 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.signature-spotlight{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:1;mix-blend-mode:screen;
+  background:radial-gradient(circle 230px at var(--signature-x) var(--signature-y),rgba(0,213,255,.34) 0%,rgba(0,111,255,.14) 42%,transparent 85%);transition:opacity .3s
+}
+.signature-browser{position:relative;z-index:2;display:flex;flex-direction:column;width:100%;min-width:0;height:348px;overflow:hidden;border-radius:11px;
+  background:#071529;border:1px solid rgba(100,204,255,.43);box-shadow:0 24px 50px #0009,inset 0 0 0 1px #66baff0b;
+  transform:perspective(900px) rotateX(var(--signature-rotate-x)) rotateY(var(--signature-rotate-y));
+  transition:transform .22s ease-out
+}
+.signature-browser-bar{height:35px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:9px;background:#102640;border-bottom:1px solid #2c4b6d;padding:0 12px;font-size:10px;color:#8fa9c9}
+.signature-dots{display:inline-flex;gap:5px}
+.signature-dots i{height:6px;width:6px;border-radius:50%;background:#5989b4}
+.signature-dots i:first-child{background:#14c3e7}
+.signature-bar-mark{color:#5cd7ff;font-size:18px}
+.signature-browser-body{flex:1;min-height:0;position:relative;overflow:hidden;padding:20px 24px 14px;background:radial-gradient(ellipse at 82% 55%,#0e4b8a 0%,#061d3a 50%,#061426 93%)}
+.signature-browser-nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:9px;letter-spacing:.11em;color:#a1d7f3}
+.signature-browser-nav strong{font-family:'Space Grotesk',sans-serif;color:#e9f9ff;font-size:19px;letter-spacing:-.065em}
+.signature-browser-nav strong span{color:#35d5ff;margin-left:2px}
+.signature-browser-copy{position:relative;z-index:3;margin-top:39px;max-width:270px}
+.signature-browser-eyebrow{font-size:9px;letter-spacing:.11em;color:#78ddff;font-weight:750}
+.signature-browser-copy h4{font-family:'Space Grotesk',sans-serif;font-size:clamp(37px,3.7vw,55px);line-height:1.02;letter-spacing:-.07em;font-weight:600;margin:13px 0}
+.signature-browser-copy h4 em{font-style:normal;background:linear-gradient(100deg,#5d95ff,#35e9ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.signature-browser-copy p{font-size:11px;line-height:1.55;color:#b1c8db;margin:0 0 17px;max-width:225px}
+.signature-browser-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;background:linear-gradient(125deg,#0c81ec,#20d1ef);border-radius:6px;color:#03172b;font-size:11px;font-weight:800;box-shadow:0 8px 28px #047dd653;transition:transform .2s,box-shadow .2s}
+.signature-browser-cta:hover,.signature-browser-cta:focus-visible{transform:translateY(-3px);box-shadow:0 10px 30px #05bfff75}
+.signature-orb{position:absolute;right:-72px;top:60px;width:248px;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 29%,#aaf7ff 0%,#28c8f6 12%,#1377f2 38%,#082d79 66%,#07132a 79%);
+  box-shadow:inset -19px -21px 42px #0008,0 0 72px #008cff88;animation:signature-orb-float 8s ease-in-out infinite
+}
+.signature-orb>span{position:absolute;inset:-20%;border-radius:50%;border:1px solid #9cdbff5a;transform:rotate(-29deg) scaleY(.58)}
+.signature-orb>span:nth-child(2){inset:-35%;border-style:dashed;border-color:#a1d9ff4a;transform:rotate(34deg) scaleY(.67);animation:signature-orb-orbit 22s linear infinite}
+.signature-orb>i{position:absolute;left:14%;top:19%;width:15px;height:15px;border-radius:50%;background:#a5f6ff;box-shadow:0 0 22px #85edff}
+.signature-browser-bottom{position:absolute;z-index:3;bottom:14px;left:24px;right:22px;display:flex;justify-content:space-between;color:#7db4d2;font-size:8px;letter-spacing:.11em}
+.signature-stage-static .signature-spotlight{opacity:0}
+.signature-stage-static .signature-browser{transform:none}
+.signature-stage-static .signature-orb,.signature-stage-static .signature-orb>span:nth-child(2){animation:none!important}
+.signature-demo-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 5px 0}
+.signature-demo-hint{display:inline-flex;align-items:center;gap:7px;color:#9fc6df;font-size:12px}
+.signature-demo-hint svg{color:#5fd9ff}
+.signature-demo-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#123451;border:1px solid #376891;color:#dbf2ff;padding:10px 13px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:750;cursor:pointer;transition:border .2s,background .2s}
+.signature-demo-toggle:hover:not(:disabled),.signature-demo-toggle:focus-visible{background:#164b75;border-color:#46cef9}
+.signature-demo-toggle:disabled{cursor:default;opacity:.62}
+.signature-demo-note{font-size:11px!important;line-height:1.65!important;color:#8daec6!important;max-width:none!important;margin:18px 5px 3px}
+@keyframes signature-orb-float{50%{transform:translate(-8px,-9px) scale(1.04)}}
+@keyframes signature-orb-orbit{to{transform:rotate(394deg) scaleY(.67)}}
+@media(max-width:1100px){.signature-layout{grid-template-columns:1fr;gap:42px}.signature-reasons{max-width:850px}.signature-demo{max-width:760px;width:100%;margin:auto}.signature-browser-copy h4{font-size:clamp(44px,5vw,58px)}}
+@media(max-width:720px){.signature-value{padding:76px 0 90px}.signature-value h2{font-size:clamp(37px,8vw,60px)}.signature-layout{margin-top:44px}.signature-reason{grid-template-columns:40px minmax(0,1fr) 17px;padding:20px 0;gap:10px}.signature-demo{padding:13px;border-radius:17px}.signature-stage{min-height:338px;padding:10px}.signature-browser{height:312px}.signature-browser-body{padding:16px 17px 10px}.signature-browser-copy{margin-top:29px}.signature-browser-copy h4{font-size:clamp(35px,7vw,53px)}.signature-orb{width:205px;right:-84px;top:75px}.signature-browser-bottom{left:17px;right:17px}.signature-demo-hint{font-size:10px}.signature-demo-top{padding:8px 6px 15px}.signature-demo-top h3{font-size:20px}.signature-demo-live{font-size:8px;padding:8px}.signature-demo-footer{gap:9px}}
+@media(max-width:410px){.signature-demo-top{align-items:flex-start}.signature-demo-live{margin-top:3px}.signature-stage{min-height:312px}.signature-browser{height:289px}.signature-browser-copy{margin-top:25px;max-width:198px}.signature-browser-copy h4{font-size:36px}.signature-browser-copy p{font-size:10px}.signature-orb{width:170px;right:-87px;top:88px}.signature-browser-nav>span{font-size:8px}.signature-demo-footer{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.signature-value *, .signature-value *::before,.signature-value *::after{animation:none!important;transition:none!important}.signature-spotlight{display:none}.signature-browser{transform:none!important}}
