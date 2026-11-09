@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071724">
+<title>Tabliczka mnożenia dla dzieci | ZuForce</title>
+<meta name="description" content="Ćwicz tabliczkę mnożenia z ZuForce. Krótkie rundy, podpowiedzi i powtórka trudniejszych działań. Bez logowania.">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#e9f6fb;background:#071724;--blue:#40c7ff;--muted:#aac1d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 5%,#12364b 0,transparent 50%);min-height:100svh}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}a{color:var(--blue)}header,main,footer{width:min(100% - 32px,700px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0}header img{width:136px;height:34px;object-fit:contain}header a:last-child{font-size:14px;text-decoration:none}main{padding:28px 0}h1{font-size:clamp(30px,7vw,46px);letter-spacing:-.045em;margin:8px 0 12px;line-height:1.1}h1 span{color:var(--blue)}.kicker{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:700}.intro{color:var(--muted);line-height:1.6;margin:0 0 24px}.panel{background:#0c2232;border:1px solid #254354;border-radius:24px;padding:clamp(20px,5vw,36px)}.settings{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:block;font-size:14px;color:var(--muted)}select{display:block;margin-top:8px;width:100%;background:#071724;color:#e9f6fb;border:1px solid #426071;border-radius:12px;padding:12px;min-height:48px}.settings label{flex:1;min-width:180px}button{border:1px solid #426071;border-radius:12px;min-height:48px;padding:12px 18px;background:transparent;color:#e9f6fb;cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:#071724;border-color:var(--blue)}button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f4cd73;outline-offset:4px}[hidden]{display:none!important}.stats{display:flex;justify-content:space-between;gap:12px;margin:26px 0 12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}progress{display:block;width:100%;height:8px;border:0;border-radius:20px;overflow:hidden;background:#203c4d;accent-color:var(--blue)}progress::-webkit-progress-bar{background:#203c4d}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}#question{text-align:center;font-size:clamp(40px,10vw,64px);font-weight:750;letter-spacing:-.04em;margin:30px 0 24px;font-variant-numeric:tabular-nums}form>label{text-align:center;margin-bottom:10px}.answer-row{display:flex;gap:10px;justify-content:center}input{min-width:0;width:150px;text-align:center;font-size:26px;padding:10px;border:1px solid #426071;border-radius:12px;background:#071724;color:#e9f6fb}#feedback{min-height:48px;text-align:center;line-height:1.5;margin:20px 0 12px}#feedback[data-kind=success]{color:#87e6bd}#feedback[data-kind=error]{color:#ffd297}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#hint-text{color:var(--muted);text-align:center;line-height:1.6;overflow-wrap:anywhere}.note{font-size:13px;color:var(--muted);line-height:1.6}#review{padding-left:22px;line-height:1.9}#summary h2{margin:24px 0 8px;font-size:28px}#summary p{line-height:1.6}.share{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.share p{margin:0}.install{margin-top:22px;color:var(--muted);font-size:14px;line-height:1.6}summary{cursor:pointer;padding:8px 0}footer{padding:12px 0 32px;color:var(--muted);font-size:12px;line-height:1.6}@media(max-width:380px){header a:last-child{max-width:105px;text-align:right}.answer-row{flex-wrap:wrap}.answer-row input{width:100%}.answer-row button{width:100%}}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="ZuForce — strona główna"><img src="/logo.svg" alt="ZuForce" width="136" height="34"></a><a href="/">← Strona główna</a></header>
+<main>
+<div class="kicker">ZUFORCE · STREFA NAUKI</div>
+<h1>Małe kroki.<br><span>Wielkie mnożenie.</span></h1>
+<p class="intro">10 działań, żadnego pośpiechu. Ćwicz we własnym tempie i odkrywaj, ile już potrafisz!</p>
+<section class="panel" aria-label="Gra w tabliczkę mnożenia">
+<div class="settings"><label for="level">Co dziś ćwiczymy?<select id="level"><option value="5">Rozgrzewka: liczby od 1 do 5</option><option value="10" selected>Cała tabliczka: od 1 do 10</option><optgroup label="Mnożenie przez wybraną liczbę"><option value="x2">Przez 2</option><option value="x3">Przez 3</option><option value="x4">Przez 4</option><option value="x5">Przez 5</option><option value="x6">Przez 6</option><option value="x7">Przez 7</option><option value="x8">Przez 8</option><option value="x9">Przez 9</option><option value="x10">Przez 10</option></optgroup></select></label><button id="start" type="button">Nowa runda</button></div>
+<p class="note">Wybierz zakres i naciśnij „Nowa runda”. Rozpocznie to grę od początku.</p>
+<div class="stats"><span id="counter"></span><span id="score"></span></div>
+<progress id="progress" value="0" max="10" aria-label="Ukończone działania"></progress>
+<div id="play">
+<div id="question" aria-live="polite"></div>
+<form id="answer-form" novalidate><label for="answer">Jaki jest wynik?</label><div class="answer-row"><input id="answer" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="3" aria-describedby="feedback"><button class="primary" id="check" type="submit">Sprawdź →</button></div></form>
+<p id="feedback" role="status" aria-live="polite"></p>
+<div class="actions"><button id="hint" type="button">💡 Podpowiedź</button><button id="next" class="primary" type="button" hidden>Następne →</button></div>
+<p id="hint-text" aria-live="polite"></p>
+</div>
+<div id="summary" hidden aria-live="polite"><h2>Świetnie, runda ukończona! 🎉</h2><p id="result"></p><ul id="review"></ul><div class="actions"><button id="again" class="primary" type="button">Zagraj ponownie</button><button id="retry" type="button" hidden>Poćwicz trudniejsze</button></div></div>
+<p class="note">Punkt zdobywasz za poprawną odpowiedź za pierwszym razem, bez podpowiedzi. Po pomyłce możesz próbować dalej — tak właśnie się uczymy.</p>
+</section>
+<div class="share"><button id="share" type="button">Udostępnij klasie ↗</button><p class="note" id="share-status" role="status"></p></div>
+<details class="install"><summary>Jak dodać grę na ekran telefonu?</summary><p><strong>iPhone:</strong> otwórz tę stronę w Safari, wybierz Udostępnij, a następnie „Do ekranu początkowego”.<br><strong>Android:</strong> otwórz stronę w Chrome, wejdź w menu ⋮ i wybierz „Dodaj do ekranu głównego”. Nazwy opcji mogą się różnić. Do gry potrzebne jest połączenie z internetem.</p></details>
+<noscript><p>Włącz JavaScript w przeglądarce, aby uruchomić grę.</p></noscript>
+</main>
+<footer>Stworzone przez ZuForce dla małych odkrywców. Bez kont, reklam i zbierania wyników. Wynik rundy znika po odświeżeniu strony.</footer>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+let questions=[], index=0, points=0, solved=false, assisted=false, mistakes=[], roundMode='10';
+function shuffled(items){const result=items.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+function pool(mode){const list=[];if(mode.startsWith('x')){for(let b=1;b<=10;b++)list.push([Number(mode.slice(1)),b]);}else{const max=Number(mode);for(let a=1;a<=max;a++)for(let b=a;b<=max;b++)list.push([a,b]);}return list;}
+function message(text,kind=''){ $('feedback').textContent=text;$('feedback').dataset.kind=kind;}
+function stats(){ $('counter').textContent='Działanie '+Math.min(index+1,questions.length)+' / '+questions.length;$('score').textContent='Punkty: '+points;$('progress').max=questions.length;$('progress').value=index;}
+function show(){solved=false;assisted=false;const [a,b]=questions[index];$('question').textContent=a+' × '+b+' = ?';$('answer').value='';$('answer').disabled=false;$('check').disabled=false;$('hint').hidden=false;$('next').hidden=true;$('hint-text').textContent='';message('Dasz radę! Wpisz wynik.');stats();}
+function start(items){if(!items)roundMode=$('level').value;questions=shuffled(items||pool(roundMode)).slice(0,10);index=0;points=0;mistakes=[];$('summary').hidden=true;$('play').hidden=false;show();}
+$('answer-form').addEventListener('submit',event=>{event.preventDefault();if(solved)return;const raw=$('answer').value.trim();if(!/^\d+$/.test(raw)){message('Wpisz wynik jako liczbę.','error');return;}const [a,b]=questions[index];if(Number(raw)!==a*b){assisted=true;message('Jeszcze nie. Spróbuj ponownie — możesz użyć podpowiedzi.','error');$('answer').select();return;}solved=true;if(!assisted)points++;else mistakes.push(questions[index]);message('Brawo! '+a+' × '+b+' = '+a*b+(!assisted?' · +1 punkt ⭐':' · Udało się!'),'success');$('answer').disabled=true;$('check').disabled=true;$('hint').hidden=true;$('next').hidden=false;$('next').textContent=index===questions.length-1?'Zobacz wynik →':'Następne →';$('score').textContent='Punkty: '+points;$('progress').value=index+1;$('next').focus();});
+$('hint').addEventListener('click',()=>{if(solved)return;assisted=true;const [a,b]=questions[index];$('hint-text').textContent='Dodaj '+a+' razy liczbę '+b+': '+Array(a).fill(b).join(' + ')+' = ?';});
+$('next').addEventListener('click',()=>{if(!solved)return;index++;if(index<questions.length){show();$('answer').focus();return;}$('play').hidden=true;$('summary').hidden=false;$('result').textContent='Wszystkie działania rozwiązane! Samodzielnie za pierwszym razem: '+points+' z '+questions.length+'. '+(mistakes.length?'Możesz teraz powtórzyć działania, przy których była potrzebna pomoc.':'Brawo! Spróbuj kolejnej rundy.');$('review').replaceChildren();mistakes.forEach(([a,b])=>{const li=document.createElement('li');li.textContent=a+' × '+b+' = '+a*b;$('review').append(li);});$('retry').hidden=mistakes.length===0;$('again').focus();});
+$('start').addEventListener('click',()=>start());$('again').addEventListener('click',()=>start());$('retry').addEventListener('click',()=>start(mistakes));
+$('share').addEventListener('click',async()=>{const url=new URL('/tabliczka-mnozenia/',location.origin).href;try{if(navigator.share){await navigator.share({title:'Tabliczka mnożenia · ZuForce',text:'Poćwiczmy razem tabliczkę mnożenia!',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);$('share-status').textContent='Link skopiowany. Wklej go na grupie klasy.';}else{$('share-status').textContent='Skopiuj adres: '+url;}}catch(error){if(error.name!=='AbortError')$('share-status').textContent='Skopiuj adres: '+url;}});
+start();
+})();
+</script>
+</body>
+</html>
