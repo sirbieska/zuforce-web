@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071724">
 <title>Tabliczka mnożenia dla dzieci | ZuForce</title>
-<meta name="description" content="Ćwicz tabliczkę mnożenia z ZuForce. Krótkie rundy, podpowiedzi i powtórka trudniejszych działań. Bez logowania.">
+<meta name="description" content="Ćwicz tabliczkę mnożenia z ZuForce. Zdobywaj 10 punktów za dobrą odpowiedź i rywalizuj we wspólnym rankingu.">
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#e9f6fb;background:#071724;--blue:#40c7ff;--muted:#aac1d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 5%,#12364b 0,transparent 50%);min-height:100svh}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}a{color:var(--blue)}header,main,footer{width:min(100% - 32px,700px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0}header img{width:136px;height:34px;object-fit:contain}header a:last-child{font-size:14px;text-decoration:none}main{padding:28px 0}h1{font-size:clamp(30px,7vw,46px);letter-spacing:-.045em;margin:8px 0 12px;line-height:1.1}h1 span{color:var(--blue)}.kicker{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:700}.intro{color:var(--muted);line-height:1.6;margin:0 0 24px}.panel{background:#0c2232;border:1px solid #254354;border-radius:24px;padding:clamp(20px,5vw,36px)}.settings{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:block;font-size:14px;color:var(--muted)}select{display:block;margin-top:8px;width:100%;background:#071724;color:#e9f6fb;border:1px solid #426071;border-radius:12px;padding:12px;min-height:48px}.settings label{flex:1;min-width:180px}button{border:1px solid #426071;border-radius:12px;min-height:48px;padding:12px 18px;background:transparent;color:#e9f6fb;cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:#071724;border-color:var(--blue)}button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f4cd73;outline-offset:4px}[hidden]{display:none!important}.stats{display:flex;justify-content:space-between;gap:12px;margin:26px 0 12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}progress{display:block;width:100%;height:8px;border:0;border-radius:20px;overflow:hidden;background:#203c4d;accent-color:var(--blue)}progress::-webkit-progress-bar{background:#203c4d}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}#question{text-align:center;font-size:clamp(40px,10vw,64px);font-weight:750;letter-spacing:-.04em;margin:30px 0 24px;font-variant-numeric:tabular-nums}form>label{text-align:center;margin-bottom:10px}.answer-row{display:flex;gap:10px;justify-content:center}input{min-width:0;width:150px;text-align:center;font-size:26px;padding:10px;border:1px solid #426071;border-radius:12px;background:#071724;color:#e9f6fb}#feedback{min-height:48px;text-align:center;line-height:1.5;margin:20px 0 12px}#feedback[data-kind=success]{color:#87e6bd}#feedback[data-kind=error]{color:#ffd297}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#hint-text{color:var(--muted);text-align:center;line-height:1.6;overflow-wrap:anywhere}.note{font-size:13px;color:var(--muted);line-height:1.6}#review{padding-left:22px;line-height:1.9}#summary h2{margin:24px 0 8px;font-size:28px}#summary p{line-height:1.6}.share{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.share p{margin:0}.install{margin-top:22px;color:var(--muted);font-size:14px;line-height:1.6}summary{cursor:pointer;padding:8px 0}footer{padding:12px 0 32px;color:var(--muted);font-size:12px;line-height:1.6}@media(max-width:380px){header a:last-child{max-width:105px;text-align:right}.answer-row{flex-wrap:wrap}.answer-row input{width:100%}.answer-row button{width:100%}}
+
+header,main,footer{width:min(100% - 32px,1080px)}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}.ranking{padding:24px}.ranking h2{margin:0 0 8px;font-size:23px}.ranking ol{list-style:none;padding:0;margin:16px 0;max-height:540px;overflow:auto}.ranking li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 8px;border-bottom:1px solid #254354}.ranking li.mine{background:#173f51;border-radius:10px}.rank-name{overflow-wrap:anywhere}.rank-score{color:#40c7ff;font-variant-numeric:tabular-nums;font-weight:700}.profile-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.profile-row strong{color:#87e6bd}.profile-row button{font-size:13px;padding:8px 12px}.xp{margin-bottom:20px}.xp-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:8px;color:#aac1d0}#join-form{display:grid;gap:12px;padding:20px 0}#join-form label{text-align:left}#join-form input{width:100%;font-size:20px;text-align:left}#join-form h2{margin:0}#join-error{margin:0;color:#ffd297;line-height:1.5}.rank-status{font-size:13px;color:#aac1d0;line-height:1.5}.rank-help{font-size:12px;color:#aac1d0}.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.badge{background:#17394c;border-radius:20px;padding:8px 12px;font-size:13px}.connection-error{color:#ffd297}.rank-actions{display:flex;gap:8px;flex-wrap:wrap}.rank-actions button{font-size:13px}#delete-profile{margin-top:10px;font-size:12px}.score-pop{animation:pop .3s ease-out}@keyframes pop{50%{transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){.score-pop{animation:none}}@media(max-width:800px){.game-layout{grid-template-columns:1fr}.ranking ol{max-height:350px}}
 </style>
 </head>
 <body>
@@ -13,8 +16,18 @@
 <main>
 <div class="kicker">ZUFORCE · STREFA NAUKI</div>
 <h1>Małe kroki.<br><span>Wielkie mnożenie.</span></h1>
-<p class="intro">10 działań, żadnego pośpiechu. Ćwicz we własnym tempie i odkrywaj, ile już potrafisz!</p>
+<p class="intro">Dołącz do gry, zdobywaj gwiazdki i wspinaj się w rankingu. Każda dobra odpowiedź to <strong>+10 punktów!</strong></p>
+<div class="game-layout">
 <section class="panel" aria-label="Gra w tabliczkę mnożenia">
+<form id="join-form">
+<h2>Jak masz na imię? 👋</h2>
+<label for="player-name">Imię lub pseudonim</label><input id="player-name" maxlength="20" minlength="2" required autocomplete="off" placeholder="Np. Zosia lub Kuba7" aria-describedby="name-note join-error">
+<p class="note" id="name-note">Wybierz imię lub pseudonim bez nazwiska. Nazwa i punkty będą widoczne dla wszystkich odwiedzających ranking. Profil zapamiętamy w tej przeglądarce.</p>
+<button class="primary" id="join" type="submit">Dołącz do gry →</button><p id="join-error" role="status"></p>
+</form>
+<div id="member" hidden>
+<div class="profile-row"><strong id="player-label"></strong><button id="switch-player" type="button">Zmień gracza</button></div>
+<div class="xp"><div class="xp-label"><span id="badge-title">🌱 Odkrywca</span><span id="next-badge"></span></div><progress id="xp-progress" max="100" value="0" aria-label="Postęp do kolejnej odznaki"></progress></div>
 <div class="settings"><label for="level">Co dziś ćwiczymy?<select id="level"><option value="5">Rozgrzewka: liczby od 1 do 5</option><option value="10" selected>Cała tabliczka: od 1 do 10</option><optgroup label="Mnożenie przez wybraną liczbę"><option value="x2">Przez 2</option><option value="x3">Przez 3</option><option value="x4">Przez 4</option><option value="x5">Przez 5</option><option value="x6">Przez 6</option><option value="x7">Przez 7</option><option value="x8">Przez 8</option><option value="x9">Przez 9</option><option value="x10">Przez 10</option></optgroup></select></label><button id="start" type="button">Nowa runda</button></div>
 <p class="note">Wybierz zakres i naciśnij „Nowa runda”. Rozpocznie to grę od początku.</p>
 <div class="stats"><span id="counter"></span><span id="score"></span></div>
@@ -27,31 +40,86 @@
 <p id="hint-text" aria-live="polite"></p>
 </div>
 <div id="summary" hidden aria-live="polite"><h2>Świetnie, runda ukończona! 🎉</h2><p id="result"></p><ul id="review"></ul><div class="actions"><button id="again" class="primary" type="button">Zagraj ponownie</button><button id="retry" type="button" hidden>Poćwicz trudniejsze</button></div></div>
-<p class="note">Punkt zdobywasz za poprawną odpowiedź za pierwszym razem, bez podpowiedzi. Po pomyłce możesz próbować dalej — tak właśnie się uczymy.</p>
+<p class="note">Każde poprawnie rozwiązane działanie daje 10 punktów, również po podpowiedzi lub poprawieniu błędu. Punkty z kolejnych rund sumują się w rankingu.</p>
+</div>
 </section>
+<aside class="panel ranking" aria-label="Wspólny ranking graczy"><div class="kicker">GRAJMY RAZEM</div><h2>🏆 Ranking graczy</h2><p class="note">Suma punktów ze wszystkich rund i zakresów. Remis = wspólne miejsce.</p><p id="rank-status" class="rank-status" role="status">Ładowanie rankingu…</p><ol id="leaderboard" aria-label="Gracze według liczby punktów"></ol><p id="my-rank" class="rank-help"></p><div class="rank-actions"><button id="refresh-ranking" type="button">Odśwież ranking</button></div><p class="rank-help">Aktualizacja co 30 sekund i po zdobyciu punktów.</p><button id="delete-profile" type="button" hidden>Usuń mój profil i punkty</button></aside>
+</div>
 <div class="share"><button id="share" type="button">Udostępnij klasie ↗</button><p class="note" id="share-status" role="status"></p></div>
 <details class="install"><summary>Jak dodać grę na ekran telefonu?</summary><p><strong>iPhone:</strong> otwórz tę stronę w Safari, wybierz Udostępnij, a następnie „Do ekranu początkowego”.<br><strong>Android:</strong> otwórz stronę w Chrome, wejdź w menu ⋮ i wybierz „Dodaj do ekranu głównego”. Nazwy opcji mogą się różnić. Do gry potrzebne jest połączenie z internetem.</p></details>
 <noscript><p>Włącz JavaScript w przeglądarce, aby uruchomić grę.</p></noscript>
 </main>
-<footer>Stworzone przez ZuForce dla małych odkrywców. Bez kont, reklam i zbierania wyników. Wynik rundy znika po odświeżeniu strony.</footer>
+<footer>Stworzone przez ZuForce dla małych odkrywców. Bez reklam. Ranking przechowuje wybraną nazwę i punkty. Profil jest przypisany do tej przeglądarki; wyczyszczenie jej danych oznacza utratę dostępu do profilu. Możesz usunąć swój profil i punkty przyciskiem pod rankingiem.</footer>
 <script>
 (() => {
 'use strict';
-const $ = id => document.getElementById(id);
-let questions=[], index=0, points=0, solved=false, assisted=false, mistakes=[], roundMode='10';
-function shuffled(items){const result=items.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
-function pool(mode){const list=[];if(mode.startsWith('x')){for(let b=1;b<=10;b++)list.push([Number(mode.slice(1)),b]);}else{const max=Number(mode);for(let a=1;a<=max;a++)for(let b=a;b<=max;b++)list.push([a,b]);}return list;}
-function message(text,kind=''){ $('feedback').textContent=text;$('feedback').dataset.kind=kind;}
-function stats(){ $('counter').textContent='Działanie '+Math.min(index+1,questions.length)+' / '+questions.length;$('score').textContent='Punkty: '+points;$('progress').max=questions.length;$('progress').value=index;}
-function show(){solved=false;assisted=false;const [a,b]=questions[index];$('question').textContent=a+' × '+b+' = ?';$('answer').value='';$('answer').disabled=false;$('check').disabled=false;$('hint').hidden=false;$('next').hidden=true;$('hint-text').textContent='';message('Dasz radę! Wpisz wynik.');stats();}
-function start(items){if(!items)roundMode=$('level').value;questions=shuffled(items||pool(roundMode)).slice(0,10);index=0;points=0;mistakes=[];$('summary').hidden=true;$('play').hidden=false;show();}
-$('answer-form').addEventListener('submit',event=>{event.preventDefault();if(solved)return;const raw=$('answer').value.trim();if(!/^\d+$/.test(raw)){message('Wpisz wynik jako liczbę.','error');return;}const [a,b]=questions[index];if(Number(raw)!==a*b){assisted=true;message('Jeszcze nie. Spróbuj ponownie — możesz użyć podpowiedzi.','error');$('answer').select();return;}solved=true;if(!assisted)points++;else mistakes.push(questions[index]);message('Brawo! '+a+' × '+b+' = '+a*b+(!assisted?' · +1 punkt ⭐':' · Udało się!'),'success');$('answer').disabled=true;$('check').disabled=true;$('hint').hidden=true;$('next').hidden=false;$('next').textContent=index===questions.length-1?'Zobacz wynik →':'Następne →';$('score').textContent='Punkty: '+points;$('progress').value=index+1;$('next').focus();});
-$('hint').addEventListener('click',()=>{if(solved)return;assisted=true;const [a,b]=questions[index];$('hint-text').textContent='Dodaj '+a+' razy liczbę '+b+': '+Array(a).fill(b).join(' + ')+' = ?';});
-$('next').addEventListener('click',()=>{if(!solved)return;index++;if(index<questions.length){show();$('answer').focus();return;}$('play').hidden=true;$('summary').hidden=false;$('result').textContent='Wszystkie działania rozwiązane! Samodzielnie za pierwszym razem: '+points+' z '+questions.length+'. '+(mistakes.length?'Możesz teraz powtórzyć działania, przy których była potrzebna pomoc.':'Brawo! Spróbuj kolejnej rundy.');$('review').replaceChildren();mistakes.forEach(([a,b])=>{const li=document.createElement('li');li.textContent=a+' × '+b+' = '+a*b;$('review').append(li);});$('retry').hidden=mistakes.length===0;$('again').focus();});
-$('start').addEventListener('click',()=>start());$('again').addEventListener('click',()=>start());$('retry').addEventListener('click',()=>start(mistakes));
-$('share').addEventListener('click',async()=>{const url=new URL('/tabliczka-mnozenia/',location.origin).href;try{if(navigator.share){await navigator.share({title:'Tabliczka mnożenia · ZuForce',text:'Poćwiczmy razem tabliczkę mnożenia!',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);$('share-status').textContent='Link skopiowany. Wklej go na grupie klasy.';}else{$('share-status').textContent='Skopiuj adres: '+url;}}catch(error){if(error.name!=='AbortError')$('share-status').textContent='Skopiuj adres: '+url;}});
-start();
+const $ = id => document.getElementById(id), endpoint = '/.netlify/functions/multiplication';
+const storageKey = 'zuforce-multiplication-profiles-v1';
+let profiles = {}, current = null, state = null, solved = false, busy = false, startRequest = null, rankBusy = false;
+try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}'); if(saved&&typeof saved==='object'&&!Array.isArray(saved)) profiles=saved; } catch {}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(profiles));}catch{$('join-error').textContent='Przeglądarka nie zapisuje profilu. Po zamknięciu strony możesz stracić dostęp do punktów.';}}
+const key = name => name.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pl');
+function message(text,kind=''){ $('feedback').textContent=text;$('feedback').dataset.kind=kind; }
+async function api(body){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{const response=await fetch(endpoint,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:controller.signal});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Ranking jest chwilowo niedostępny. Spróbuj ponownie.');return data;
+ }catch(error){if(error.name==='AbortError'||error instanceof TypeError||error instanceof SyntaxError)throw new Error('Brak połączenia z rankingiem. Spróbuj ponownie — nie przyznamy punktów dwa razy.');throw error;}finally{clearTimeout(timer);}
+}
+function controls(disabled){busy=disabled;for(const id of ['check','start','again','join','switch-player','delete-profile','next'])$(id).disabled=disabled;}
+function renderRanking(rows){
+ $('leaderboard').replaceChildren();
+ rows.slice(0,100).forEach(p=>{const li=document.createElement('li');li.className=p.id===state?.player.id?'mine':'';
+ const rank=document.createElement('span');rank.textContent=({1:'🥇',2:'🥈',3:'🥉'})[p.rank]||String(p.rank)+'.';rank.setAttribute('aria-label','Miejsce '+p.rank);
+ const name=document.createElement('span');name.className='rank-name';name.textContent=p.name+(p.id===state?.player.id?' · Ty':'');
+ const score=document.createElement('span');score.className='rank-score';score.textContent=p.points+' pkt';li.append(rank,name,score);$('leaderboard').append(li);});
+ $('rank-status').textContent=rows.length?'Graczy: '+rows.length+' · Aktualizacja: '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):'Ranking czeka na pierwszego gracza. Dołącz!';
+ const mine=rows.find(p=>p.id===state?.player.id);$('my-rank').textContent=mine?'Twoje miejsce: '+mine.rank+' · '+mine.points+' pkt':'';
+}
+async function refreshRanking(){if(rankBusy)return;rankBusy=true;try{const data=await api();renderRanking(data.leaderboard);}catch(error){$('rank-status').textContent=error.message;}finally{rankBusy=false;}}
+function profile(){
+ const p=state.player;$('player-label').textContent='Grasz jako '+p.name+' · '+p.points+' pkt';
+ const badge=p.points<100?'🌱 Odkrywca':p.points<500?'⭐ Zdobywca gwiazd':p.points<1000?'🚀 Mistrz mnożenia':'🏆 Legenda tabliczki';
+ const ceiling=p.points<100?100:p.points<500?500:p.points<1000?1000:(Math.floor(p.points/1000)+1)*1000;
+ const floor=p.points<100?0:p.points<500?100:p.points<1000?500:Math.floor(p.points/1000)*1000;
+ $('badge-title').textContent=badge;$('next-badge').textContent='Cel: '+ceiling+' pkt';$('xp-progress').max=ceiling-floor;$('xp-progress').value=p.points-floor;
+ renderRanking(state.leaderboard);
+}
+function render(){
+ profile();solved=false;$('check').disabled=false;$('hint-text').textContent='';$('next').hidden=true;$('hint').hidden=false;
+ const r=state.round;$('summary').hidden=true;$('play').hidden=true;
+ $('counter').textContent=r?'Działanie '+Math.min(r.index+1,r.length)+' / '+r.length:'Gotowy na pierwszą rundę?';
+ $('score').textContent='Ta runda: '+(r?.points||0)+' pkt';$('progress').max=r?.length||10;$('progress').value=r?.index||0;
+ if(!r){$('summary').hidden=false;$('summary').querySelector('h2').textContent='Gotowi? Start! 🚀';$('result').textContent='Wybierz zakres i rozpocznij rundę. Każda poprawna odpowiedź to 10 punktów.';$('again').textContent='Rozpocznij rundę →';$('review').replaceChildren();$('retry').hidden=true;return;}
+ $('level').value=r.mode;
+ if(r.complete){$('summary').hidden=false;$('summary').querySelector('h2').textContent='Runda ukończona! 🎉';$('result').textContent='Zdobyte punkty: '+r.points+'. Twój wynik łączny: '+state.player.points+' pkt. Kolejna runda to kolejna szansa na awans!';$('again').textContent='Zagraj ponownie';$('review').replaceChildren();$('retry').hidden=true;return;}
+ $('play').hidden=false;$('question').textContent=r.question[0]+' × '+r.question[1]+' = ?';$('answer').value='';$('answer').disabled=false;message('Dobra odpowiedź = +10 punktów. Powodzenia!');
+}
+$('join-form').addEventListener('submit',async event=>{event.preventDefault();if(busy)return;const name=$('player-name').value.trim();if(!name){$('join-error').textContent='Wpisz imię lub pseudonim.';return;}controls(true);$('join-error').textContent='Dołączanie…';
+ const credential=(Object.hasOwn(profiles,key(name))?profiles[key(name)]:null)||{token:crypto.randomUUID(),name};
+ // Keep the same credential even when a response is lost after registration.
+ profiles[key(name)]=credential;persist();
+ try{const data=await api({action:'join',...credential});current=credential;state=data;$('join-form').hidden=true;$('member').hidden=false;$('delete-profile').hidden=false;render();}catch(error){$('join-error').textContent=error.message;}finally{controls(false);}});
+async function start(){if(busy||!current)return;controls(true);const mode=$('level').value;if(!startRequest||startRequest.mode!==mode)startRequest={requestId:crypto.randomUUID(),mode};
+ message('Przygotowuję rundę…');try{state=await api({action:'start',token:current.token,...startRequest});startRequest=null;render();$('answer').focus();}catch(error){message(error.message,'error');$('rank-status').textContent=error.message;}finally{controls(false);}}
+$('start').addEventListener('click',start);$('again').addEventListener('click',start);
+$('answer-form').addEventListener('submit',async event=>{event.preventDefault();if(busy||solved||!state?.round?.question)return;const raw=$('answer').value.trim();if(!/^\d{1,3}$/.test(raw)||Number(raw)>100){message('Wpisz liczbę od 0 do 100.','error');return;}
+ controls(true);const r=state.round;message('Sprawdzam odpowiedź…');
+ try{const data=await api({action:'answer',token:current.token,roundId:r.id,index:r.index,answer:Number(raw)});state=data;profile();
+ if(!data.correct){message('Jeszcze nie. Spróbuj ponownie — punkty nadal czekają!','error');$('answer').select();return;}
+ solved=true;message('Brawo! '+r.question[0]+' × '+r.question[1]+' = '+Number(raw)+' · +10 punktów ⭐','success');$('answer').disabled=true;$('hint').hidden=true;$('next').hidden=false;$('next').textContent=data.round.complete?'Zobacz wynik →':'Następne →';$('progress').value=data.round.index;$('score').textContent='Ta runda: '+data.round.points+' pkt';$('question').classList.remove('score-pop');void $('question').offsetWidth;$('question').classList.add('score-pop');
+ }catch(error){message(error.message,'error');}finally{controls(false);$('check').disabled=solved;if(solved)$('next').focus();}});
+$('next').addEventListener('click',()=>{if(!solved||busy)return;render();if(!state.round.complete)$('answer').focus();});
+$('hint').addEventListener('click',()=>{if(solved||!state?.round?.question)return;const [a,b]=state.round.question;$('hint-text').textContent='Dodaj '+a+' razy liczbę '+b+': '+Array(a).fill(b).join(' + ')+' = ?';});
+function logout(){current=null;state=null;startRequest=null;solved=false;$('member').hidden=true;$('join-form').hidden=false;$('delete-profile').hidden=true;$('player-name').value='';$('join-error').textContent='';$('my-rank').textContent='';refreshRanking();$('player-name').focus();}
+$('switch-player').addEventListener('click',logout);
+$('delete-profile').addEventListener('click',async()=>{if(busy||!current||!confirm('Usunąć Twój profil i wszystkie zdobyte punkty? Tej operacji nie można cofnąć.'))return;controls(true);try{await api({action:'leave',token:current.token});delete profiles[key(current.name)];persist();logout();}catch(error){$('rank-status').textContent=error.message;}finally{controls(false);}});
+$('refresh-ranking').addEventListener('click',refreshRanking);
+setInterval(()=>{if(!document.hidden&&!busy)refreshRanking();},30000);
+$('share').addEventListener('click',async()=>{const url=new URL('/tabliczka-mnozenia/',location.origin).href;try{if(navigator.share)await navigator.share({title:'Ranking mnożenia · ZuForce',text:'Dołącz do naszej gry! Każda dobra odpowiedź to 10 punktów.',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);$('share-status').textContent='Link skopiowany. Wyślij go klasie!';}else $('share-status').textContent='Skopiuj adres: '+url;}catch(error){if(error.name!=='AbortError')$('share-status').textContent='Skopiuj adres: '+url;}});
+refreshRanking();
 })();
+
 </script>
 </body>
 </html>
