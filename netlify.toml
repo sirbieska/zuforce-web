@@ -6,8 +6,8 @@
 # These are rewrites: pupils stay on zuforce.pl, using first-party session cookies.
 [[redirects]]
   from = "/nauka"
-  to = "/nauka/"
-  status = 301
+  to = "https://zuforce-strefa-nauki.sirbieska.chatgpt.site/nauka/"
+  status = 200
   force = true
 
 [[redirects]]
