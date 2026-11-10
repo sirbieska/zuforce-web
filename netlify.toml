@@ -1,6 +1,27 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# The learning app keeps its existing account/record database.
+# These are rewrites: pupils stay on zuforce.pl, using first-party session cookies.
+[[redirects]]
+  from = "/nauka"
+  to = "/nauka/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nauka/*"
+  to = "https://zuforce-strefa-nauki.sirbieska.chatgpt.site/nauka/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/nauka"
+  to = "https://zuforce-strefa-nauki.sirbieska.chatgpt.site/api/nauka"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
