@@ -47,3 +47,10 @@ create policy fit_schedule_insert on public.fit_schedule for insert to authentic
  with check ((select auth.uid())=user_id);
 create policy fit_schedule_delete on public.fit_schedule for delete to authenticated
  using ((select auth.uid())=user_id);
+
+-- Upserting an existing calendar day needs UPDATE permission and owner checks.
+grant update on public.fit_schedule to authenticated;
+drop policy if exists fit_schedule_update on public.fit_schedule;
+create policy fit_schedule_update on public.fit_schedule for update to authenticated
+ using ((select auth.uid())=user_id)
+ with check ((select auth.uid())=user_id);
