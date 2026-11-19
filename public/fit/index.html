@@ -13,7 +13,7 @@
 <nav class="tabs tabbar" aria-label="Sekcje"><button class="active" data-tab="food">Posiłki</button><button data-tab="training">Trening</button><button data-tab="weight">Waga</button></nav>
 <section id="food" class="panel split"><div class="card"><h2>Dodaj posiłek</h2><form id="foodForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Nazwa<input name="name" placeholder="np. Zupa z kurczakiem" required maxlength="100"/></label><div class="fields"><label>Kalorie (kcal)<input name="kcal" type="number" min="0" max="10000" step="1" required/></label><label>Białko (g)<input name="protein" type="number" min="0" max="1000" step=".1" required/></label><label>Tłuszcze (g)<input name="fat" type="number" min="0" max="1000" step=".1" required/></label><label>Węglowodany (g)<input name="carbs" type="number" min="0" max="1000" step=".1" required/></label></div><button id="foodSave" type="submit">Zapisz posiłek</button><button id="foodCancel" type="button" class="secondary hidden">Anuluj edycję</button><div id="foodEditStatus" class="edit-status"></div></form><h2 style="margin-top:24px">Twoje szybkie posiłki</h2><div id="quickMeals" class="stack"></div><p class="note">Wartości startowe są orientacyjne. Dostosuj gramatury do etykiet produktów.</p></div><div class="card"><div class="inline"><h2>Historia jedzenia</h2><input id="foodDate" type="date" style="max-width:170px"/></div><div id="foodEntries"></div><div id="macroSummary" class="muted"></div></div></section>
 <section id="training" class="panel hidden">
-<div class="card"><h2>Kalendarz treningów</h2><div class="calendar-nav"><button id="prevMonth" class="secondary" type="button" aria-label="Poprzedni miesiąc">←</button><strong id="calendarTitle"></strong><button id="nextMonth" class="secondary" type="button" aria-label="Następny miesiąc">→</button></div><div id="calendar" class="calendar-grid"></div><p id="calendarStatus" class="note"></p><form id="scheduleForm" class="fields"><label>Zaplanuj na dzień<input name="day" type="date" required /></label><label>Rodzaj treningu<select name="kind"><option value="A">FBW A</option><option value="B">FBW B</option><option value="C">Aeroby</option></select></label><button type="submit">Zaplanuj trening</button><button type="button" id="removePlan" class="secondary">Usuń plan z wybranej daty</button></form></div>
+<div class="card"><h2>Kalendarz treningów</h2><div class="calendar-nav"><button id="prevMonth" class="secondary" type="button" aria-label="Poprzedni miesiąc">←</button><strong id="calendarTitle"></strong><button id="nextMonth" class="secondary" type="button" aria-label="Następny miesiąc">→</button></div><div id="calendar" class="calendar-grid"></div><p id="calendarStatus" class="note"></p><form id="scheduleForm" class="stack"><div class="fields"><label>Zaplanuj na dzień<input name="day" type="date" required /></label><label>Rodzaj treningu<select name="kind" id="plannedKind"><option value="A">FBW A</option><option value="B">FBW B</option><option value="C">Aeroby</option></select></label></div><div id="plannedCardioFields" class="exercise-card stack hidden"><strong>Szczegóły planowanych aerobów</strong><label>Aktywność<select name="cardio_activity" id="plannedCardioActivity"></select></label><div class="fields"><label>Czas (minuty)<input name="cardio_minutes" type="number" min="1" max="300" value="30" /></label><label>Nachylenie bieżni (%) – opcjonalnie<input name="cardio_incline" type="number" min="0" max="30" step=".5" placeholder="np. 5"/></label></div><p class="note">Wybierasz rodzaj, czas i nachylenie już podczas planowania. Po kliknięciu daty możesz te szczegóły sprawdzić i poprawić.</p></div><div class="action-row"><button type="submit">Zapisz plan</button><button type="button" id="removePlan" class="secondary">Usuń plan z wybranej daty</button></div></form><div id="selectedPlanDetails" class="exercise-card stack hidden" aria-live="polite"></div></div>
 <div class="split training-card">
 <div class="card"><h2>Dziennik siłowy · FBW</h2><p class="note">3 serie na ćwiczenie z bicepsem i tricepsem. W początkowych treningach możesz wykonać mniej serii, stopniowo zwiększając obciążenie. Plank wpisujesz wyłącznie w sekundach.</p><form id="trainingForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Trening<select id="trainingType" name="kind"><option value="A">FBW A</option><option value="B">FBW B</option></select></label><div id="exerciseList" class="stack"></div><div class="exercise-card stack"><strong>Cardio po FBW · opcjonalnie 15–20 minut</strong><label><input id="finishEnabled" type="checkbox" style="width:auto"/> Dodaj aeroby po siłowni</label><div id="finishFields" class="stack hidden"><label>Rodzaj<select id="finishActivity"></select></label><div class="fields"><label>Minuty<input id="finishMinutes" type="number" min="1" max="300" value="20"/></label><label>Nachylenie bieżni % (opcjonalnie)<input id="finishIncline" type="number" min="0" max="30" step=".5"/></label></div></div></div><label>Notatki<input name="notes" placeholder="np. odczucie wysiłku, technika" maxlength="500"/></label><button type="submit">Zapisz trening i serie</button></form></div>
 <div class="card"><h2>Historia treningów</h2><div id="trainingEntries"></div><p class="note">Starsze treningi pozostają w historii. Dla nich dane poszczególnych serii mogą być niedostępne.</p></div>
@@ -76,15 +76,45 @@ function renderHistory(){
  $('trainingEntries').innerHTML=rows.join('')||'<p class="muted">Brak wpisów</p>';
 }
 function dayString(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
-function selectCalendarDay(day){selectedCalendarDay=day;$('scheduleForm').elements.namedItem('day').value=day;$('trainingForm').elements.namedItem('day').value=day;const item=schedule.find(x=>x.day===day);$('cardioForm').elements.namedItem('day').value=day;if(item){$('scheduleForm').elements.namedItem('kind').value=item.kind;if(item.kind!=='C'){$('trainingType').value=item.kind;renderExerciseEditor()}}renderCalendar()}
+function togglePlannedCardio(){
+ const on=$('plannedKind').value==='C';display('plannedCardioFields',on);
+ const incline=$('scheduleForm').elements.namedItem('cardio_incline');
+ incline.disabled=!on||!['treadmill_run','treadmill_walk'].includes($('plannedCardioActivity').value);
+ if(incline.disabled)incline.value='';
+}
+function renderSelectedPlan(){
+ const p=schedule.find(x=>x.day===selectedCalendarDay);
+ const node=$('selectedPlanDetails');
+ if(!p){display('selectedPlanDetails',false);return}
+ display('selectedPlanDetails',true);
+ if(p.kind!=='C'){node.innerHTML='<strong>'+safe(selectedCalendarDay)+' · FBW '+safe(p.kind)+'</strong><span class="muted">Zaplanowany trening siłowy</span>';return}
+ const detail=p.cardio_activity?cardioTypes[p.cardio_activity]+' · '+p.cardio_minutes+' min'+(p.cardio_incline_percent!=null?' · nachylenie '+p.cardio_incline_percent+'%':''):'Brak szczegółów — uzupełnij formularz planowania';
+ node.innerHTML='<strong>📅 '+safe(selectedCalendarDay)+' · Aeroby</strong><div>'+safe(detail)+'</div><button type="button" id="editSelectedPlan" class="secondary">Edytuj szczegóły</button>';
+ $('editSelectedPlan').onclick=()=>$('scheduleForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function selectCalendarDay(day,scroll=false){
+ selectedCalendarDay=day;
+ const form=$('scheduleForm'),item=schedule.find(x=>x.day===day);
+ form.elements.namedItem('day').value=day;
+ $('trainingForm').elements.namedItem('day').value=day;
+ $('cardioForm').elements.namedItem('day').value=day;
+ form.elements.namedItem('kind').value=item?.kind||'A';
+ form.elements.namedItem('cardio_activity').value=item?.cardio_activity||'treadmill_walk';
+ form.elements.namedItem('cardio_minutes').value=item?.cardio_minutes||30;
+ form.elements.namedItem('cardio_incline').value=item?.cardio_incline_percent??'';
+ if(item?.kind==='A'||item?.kind==='B'){$('trainingType').value=item.kind;renderExerciseEditor()}
+ togglePlannedCardio();renderCalendar();renderSelectedPlan();
+ if(scroll&&(item?.kind==='C'))$('selectedPlanDetails').scrollIntoView({behavior:'smooth',block:'center'});
+}
 function renderCalendar(){
  const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),start=(new Date(y,m,1).getDay()+6)%7,count=new Date(y,m+1,0).getDate(),month=new Intl.DateTimeFormat('pl-PL',{month:'long',year:'numeric'}).format(calendarMonth);
  $('calendarTitle').textContent=month[0].toUpperCase()+month.slice(1);
  let cells=['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(d=>'<div class="head">'+d+'</div>').join('');
  cells+=Array.from({length:start},()=>'<div class="blank"></div>').join('');
- for(let d=1;d<=count;d++){const day=dayString(y,m+1,d),p=schedule.find(x=>x.day===day),done=trainings.filter(x=>x.day===day),c=cardio.some(x=>x.day===day),cls=(done.length||c)?'done':p?'planned':'',label=(done.length?'✓ FBW '+done.map(x=>x.kind).join('/'):'')+(c?' + cardio':(!done.length&&p?(p.kind==='C'?'Aeroby':'FBW '+p.kind):''));cells+='<button type="button" class="day '+cls+(selectedCalendarDay===day?' selected':'')+'" data-day="'+day+'" aria-label="'+day+' '+safe(label)+'">'+d+'<small>'+safe(label)+'</small></button>'}
+ for(let d=1;d<=count;d++){const day=dayString(y,m+1,d),p=schedule.find(x=>x.day===day),done=trainings.filter(x=>x.day===day),c=cardio.some(x=>x.day===day),cls=(done.length||c)?'done':p?'planned':'',label=(done.length?'✓ FBW '+done.map(x=>x.kind).join('/'):'')+(c?' + cardio':(!done.length&&p?(p.kind==='C'?'Aeroby'+(p.cardio_minutes?' '+p.cardio_minutes+'min':''):'FBW '+p.kind):''));cells+='<button type="button" class="day '+cls+(selectedCalendarDay===day?' selected':'')+'" data-day="'+day+'" aria-label="'+day+' '+safe(label)+'">'+d+'<small>'+safe(label)+'</small></button>'}
  $('calendar').innerHTML=cells;
  $('calendarStatus').textContent=selectedCalendarDay+': '+((trainings.some(x=>x.day===selectedCalendarDay)||cardio.some(x=>x.day===selectedCalendarDay))?'✓ trening wykonany':schedule.some(x=>x.day===selectedCalendarDay)?'trening zaplanowany':'brak treningu w planie');
+ renderSelectedPlan();
 }
 function renderStrength(){
  const names=[...new Set(sets.filter(x=>x.duration_seconds==null).map(x=>x.exercise))].sort((a,b)=>a.localeCompare(b,'pl')),sel=$('strengthExercise'),before=sel.value;
@@ -132,12 +162,15 @@ function resetWeight(){editingWeightId=null;const form=$('weightForm');form.rese
 function editFood(id){const r=foods.find(x=>x.id===id);if(!r)return;editingFoodId=id;const form=$('foodForm');for(const key of ['day','name','kcal','protein','fat','carbs'])form.elements.namedItem(key).value=r[key];$('foodSave').textContent='Zapisz zmiany';display('foodCancel',true);$('foodEditStatus').textContent='Edytujesz: '+r.name;form.scrollIntoView({behavior:'smooth',block:'start'})}
 function editWeight(id){const r=weights.find(x=>x.id===id);if(!r)return;editingWeightId=id;const form=$('weightForm');for(const key of ['day','kg','waist','thigh','biceps'])form.elements.namedItem(key).value=r[key]??'';$('weightSave').textContent='Zapisz zmiany';display('weightCancel',true);$('weightEditStatus').textContent='Edytujesz pomiar z '+r.day;form.scrollIntoView({behavior:'smooth',block:'start'})}
 
-for(const id of ['foodForm','trainingForm','weightForm','scheduleForm','cardioForm'])$(id).querySelector('[name=day]').value=today();$('foodDate').value=today();$('finishActivity').innerHTML=cardioOptions;$('cardioActivity').innerHTML=cardioOptions;$('finishActivity').value='treadmill_walk';renderExerciseEditor();$('finishEnabled').onchange=()=>display('finishFields',$('finishEnabled').checked);
+for(const id of ['foodForm','trainingForm','weightForm','scheduleForm','cardioForm'])$(id).querySelector('[name=day]').value=today();$('foodDate').value=today();$('finishActivity').innerHTML=cardioOptions;$('cardioActivity').innerHTML=cardioOptions;$('plannedCardioActivity').innerHTML=cardioOptions;$('finishActivity').value='treadmill_walk';renderExerciseEditor();$('finishEnabled').onchange=()=>display('finishFields',$('finishEnabled').checked);
 for(const [selection,incline] of [['finishActivity','finishIncline'],['cardioActivity','cardioForm']])$(selection).onchange=()=>{
  const inp=incline==='cardioForm'?$('cardioForm').elements.namedItem('incline'):$(incline);
  if(!['treadmill_run','treadmill_walk'].includes($(selection).value)){inp.value='';inp.disabled=true;}else inp.disabled=false;
 };
 $('cardioActivity').dispatchEvent(new Event('change'));$('finishActivity').dispatchEvent(new Event('change'));
+$('plannedKind').onchange=togglePlannedCardio;
+$('plannedCardioActivity').onchange=togglePlannedCardio;
+togglePlannedCardio();
 $('quickMeals').innerHTML=quick.map((x,i)=>'<button type="button" class="secondary" data-quick="'+i+'">'+safe(x[0])+'</button>').join('');
 $('quickMeals').onclick=e=>{let i=e.target.closest('[data-quick]')?.dataset.quick;if(i===undefined)return;let x=quick[Number(i)],f=$('foodForm');['name','kcal','protein','fat','carbs'].forEach((key,j)=>f.elements.namedItem(key).value=x[j]);f.elements.namedItem('day').value=today()};
 $('loginForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:String(f.get('email')),password:String(f.get('password'))});if(error)throw error})};
@@ -175,11 +208,23 @@ $('cardioForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new For
 $('cardioEntries').onclick=e=>{const id=e.target.closest('[data-cardio-edit],[data-cardio-delete]')?.dataset.cardioEdit||e.target.closest('[data-cardio-delete]')?.dataset.cardioDelete;if(!id)return;const r=cardio.find(c=>c.id===id);if(!r)return;
 if(e.target.closest('[data-cardio-delete]')){if(!confirm('Usunąć wpis aerobów?'))return;action(async()=>{const {error}=await db.from('fit_cardio').delete().eq('id',id).eq('user_id',user.id);if(error)throw error;await refresh()});return}
 const minutes=prompt('Czas aerobów (minuty)',r.minutes);if(minutes===null)return;const n=Number(minutes);if(!Number.isInteger(n)||n<1||n>300){show('error','Podaj czas 1–300 minut.');return}action(()=>update('fit_cardio',id,{minutes:n}))};
-$('scheduleForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new FormData(e.target),day=String(f.get('day')),kind=String(f.get('kind'));const {error}=await db.from('fit_schedule').upsert({user_id:user.id,day,kind},{onConflict:'user_id,day'});if(error)throw error;selectedCalendarDay=day;calendarMonth=new Date(day+'T12:00:00');calendarMonth.setDate(1);await refresh();show('success','Trening zaplanowany.')})};
+$('scheduleForm').onsubmit=e=>{e.preventDefault();action(async()=>{
+ const f=new FormData(e.target),day=String(f.get('day')),kind=String(f.get('kind'));
+ const row={user_id:user.id,day,kind,cardio_activity:null,cardio_minutes:null,cardio_incline_percent:null};
+ if(kind==='C'){
+  row.cardio_activity=String(f.get('cardio_activity'));
+  row.cardio_minutes=Number(f.get('cardio_minutes'));
+  row.cardio_incline_percent=readIncline(row.cardio_activity,f.get('cardio_incline'));
+  if(!Number.isInteger(row.cardio_minutes)||row.cardio_minutes<1||row.cardio_minutes>300)throw Error('Podaj czas aerobów w zakresie 1–300 minut.');
+ }
+ const {error}=await db.from('fit_schedule').upsert(row,{onConflict:'user_id,day'});if(error)throw error;
+ selectedCalendarDay=day;calendarMonth=new Date(day+'T12:00:00');calendarMonth.setDate(1);
+ await refresh();selectCalendarDay(day);show('success','Plan zapisany ze szczegółami.')
+})};
 $('removePlan').onclick=()=>action(async()=>{const day=$('scheduleForm').elements.namedItem('day').value;const {error}=await db.from('fit_schedule').delete().eq('user_id',user.id).eq('day',day);if(error)throw error;await refresh();show('success','Plan usunięty; wykonane treningi pozostają w historii.')});
 $('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};
 $('nextMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()};
-$('calendar').onclick=e=>{const day=e.target.closest('[data-day]')?.dataset.day;if(day)selectCalendarDay(day)};
+$('calendar').onclick=e=>{const day=e.target.closest('[data-day]')?.dataset.day;if(day)selectCalendarDay(day,true)};
 $('strengthExercise').onchange=renderStrength;
 $('foodDate').onchange=renderFood;$('trainingType').onchange=renderExerciseEditor;
 document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{chartPeriod=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));renderWeight()});
