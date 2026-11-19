@@ -144,19 +144,32 @@ $('weightCancel').onclick=resetWeight;
 $('trainingForm').onsubmit=e=>{e.preventDefault();action(async()=>{
  const form=e.target,f=new FormData(form),type=$('trainingType').value,rows=[];
  for(const [i,card] of [...$('exerciseList').querySelectorAll('[data-exercise]')].entries()){
-  for(const n of [1,2]){const wt=card.querySelector('[data-weight="'+n+'"]').value,rep=card.querySelector('[data-reps="'+n+'"]').value;
-   if(wt===''&&rep==='')continue;
-   if(wt===''||rep==='')throw Error('Uzupełnij ciężar i powtórzenia: '+exerciseName(exercises[type][i])+', seria '+n+'. Dla ćwiczeń bez obciążenia wpisz 0 kg.');
-   rows.push({exercise:exerciseName(exercises[type][i]),set_number:n,weight_kg:Number(wt),repetitions:Number(rep)});
-  }
+  for(const n of [1,2,3]){
+  const name=exerciseName(exercises[type][i]),sec=card.querySelector('[data-seconds="'+n+'"]');
+  if(sec){if(sec.value==='')continue;const duration=Number(sec.value);if(!Number.isInteger(duration)||duration<1||duration>3600)throw Error('Plank: podaj czas od 1 do 3600 sekund.');rows.push({exercise:name,set_number:n,weight_kg:0,repetitions:0,duration_seconds:duration});continue}
+  const wt=card.querySelector('[data-weight="'+n+'"]').value,reps=card.querySelector('[data-reps="'+n+'"]').value;
+  if(wt===''&&reps==='')continue;
+  if(wt===''||reps==='')throw Error('Uzupełnij ciężar i powtórzenia: '+name+', seria '+n+'.');
+  const kg=Number(wt),nr=Number(reps);if(!Number.isFinite(kg)||kg<0||kg>1000||!Number.isInteger(nr)||nr<0||nr>200)throw Error('Nieprawidłowa seria: '+name);
+  rows.push({exercise:name,set_number:n,weight_kg:kg,repetitions:nr});
+ }
  }
  if(!rows.length)throw Error('Wpisz przynajmniej jedną serię, aby zapisać trening.');
+ const finish=$('finishEnabled').checked;let fin=null;
+ if(finish){fin={day:f.get('day'),activity:$('finishActivity').value,minutes:Number($('finishMinutes').value),incline_percent:readIncline($('finishActivity').value,$('finishIncline').value),notes:'Cardio po FBW'};
+ if(!Number.isInteger(fin.minutes)||fin.minutes<1||fin.minutes>300)throw Error('Cardio: czas musi wynosić 1–300 minut.')}
  const {data:session,error}=await db.from('fit_training').insert({user_id:user.id,day:f.get('day'),kind:type,notes:String(f.get('notes')||'')}).select('id').single();
  if(error)throw error;
  const {error:setsError}=await db.from('fit_exercise_sets').insert(rows.map(r=>({...r,user_id:user.id,training_id:session.id})));
  if(setsError){const {error:cleanup}=await db.from('fit_training').delete().eq('id',session.id).eq('user_id',user.id);throw Error('Nie udało się zapisać serii: '+setsError.message+(cleanup?' (nie udało się cofnąć sesji)':''))}
- await refresh();show('success','Zapisano trening i '+rows.length+' serii.');form.reset();form.elements.namedItem('day').value=today();renderExerciseEditor();
+ if(fin){const {error:cardioError}=await db.from('fit_cardio').insert({user_id:user.id,training_id:session.id,...fin});if(cardioError){const {error:cleanup}=await db.from('fit_training').delete().eq('id',session.id).eq('user_id',user.id);throw Error('Nie udało się zapisać cardio po FBW: '+cardioError.message+(cleanup?' (nie udało się cofnąć treningu)':''))}}
+ await refresh();show('success','Zapisano trening: '+rows.length+' serii'+(fin?' i '+fin.minutes+' min aerobów':'')+'.');form.reset();form.elements.namedItem('day').value=today();display('finishFields',false);renderExerciseEditor();
  })};
+function readIncline(activity,value){if(value===''||value==null)return null;if(!['treadmill_run','treadmill_walk'].includes(activity))throw Error('Nachylenie można ustawić tylko dla bieżni.');const x=Number(value);if(!Number.isFinite(x)||x<0||x>30)throw Error('Nachylenie musi mieścić się w zakresie 0–30%.');return x}
+$('cardioForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new FormData(e.target),minutes=Number(f.get('minutes')),activity=String(f.get('activity'));if(!Number.isInteger(minutes)||minutes<1||minutes>300)throw Error('Podaj czas 1–300 minut.');const row={day:f.get('day'),activity,minutes,incline_percent:readIncline(activity,f.get('incline')),notes:String(f.get('notes')||'')};await insert('fit_cardio',row);e.target.reset();e.target.elements.namedItem('day').value=today();e.target.elements.namedItem('minutes').value=30})};
+$('cardioEntries').onclick=e=>{const id=e.target.closest('[data-cardio-edit],[data-cardio-delete]')?.dataset.cardioEdit||e.target.closest('[data-cardio-delete]')?.dataset.cardioDelete;if(!id)return;const r=cardio.find(c=>c.id===id);if(!r)return;
+if(e.target.closest('[data-cardio-delete]')){if(!confirm('Usunąć wpis aerobów?'))return;action(async()=>{const {error}=await db.from('fit_cardio').delete().eq('id',id).eq('user_id',user.id);if(error)throw error;await refresh()});return}
+const minutes=prompt('Czas aerobów (minuty)',r.minutes);if(minutes===null)return;const n=Number(minutes);if(!Number.isInteger(n)||n<1||n>300){show('error','Podaj czas 1–300 minut.');return}action(()=>update('fit_cardio',id,{minutes:n}))};
 $('scheduleForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new FormData(e.target),day=String(f.get('day')),kind=String(f.get('kind'));const {error}=await db.from('fit_schedule').upsert({user_id:user.id,day,kind},{onConflict:'user_id,day'});if(error)throw error;selectedCalendarDay=day;calendarMonth=new Date(day+'T12:00:00');calendarMonth.setDate(1);await refresh();show('success','Trening zaplanowany.')})};
 $('removePlan').onclick=()=>action(async()=>{const day=$('scheduleForm').elements.namedItem('day').value;const {error}=await db.from('fit_schedule').delete().eq('user_id',user.id).eq('day',day);if(error)throw error;await refresh();show('success','Plan usunięty; wykonane treningi pozostają w historii.')});
 $('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};
@@ -170,6 +183,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.query
 for(const [container,table] of [['foodEntries','fit_food'],['trainingEntries','fit_training'],['weightEntries','fit_weight']])$(container).onclick=e=>{
  const setId=e.target.closest('[data-editset]')?.dataset.editset;
  if(setId){const r=sets.find(x=>x.id===setId);if(!r)return;
+  if(r.duration_seconds!=null){const seconds=prompt('Plank – czas trwania w sekundach, seria '+r.set_number,r.duration_seconds);if(seconds===null)return;const n=Number(seconds);if(!Number.isInteger(n)||n<1||n>3600){show('error','Podaj 1–3600 sekund.');return}action(()=>update('fit_exercise_sets',setId,{duration_seconds:n}));return}
   const w=prompt('Popraw ciężar w kg: '+r.exercise+', seria '+r.set_number,r.weight_kg);
   if(w===null)return;const rep=prompt('Popraw liczbę powtórzeń',r.repetitions);
   if(rep===null)return;const kg=Number(w),n=Number(rep);
