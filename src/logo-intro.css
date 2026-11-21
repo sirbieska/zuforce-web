@@ -1,0 +1,26 @@
+.zf-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 52%, #102c53, #071426 58%, #040c18);
+  animation: zf-curtain 1.8s both;
+}
+.zf-intro-logo { position: relative; width: min(80vw, 48rem); }
+.zf-intro-logo img { display: block; width: 100%; height: auto; animation: zf-whole 680ms step-end both; }
+.zf-intro-logo span {
+  position: absolute;
+  inset: 0;
+  background: url('/logo.svg') center / contain no-repeat;
+  animation: zf-shard 850ms cubic-bezier(.4, 0, .82, .62) var(--delay) both;
+}
+@keyframes zf-whole { to { opacity: 0; } }
+@keyframes zf-shard {
+  from { transform: translate(0) rotate(0); }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; }
+}
+@keyframes zf-curtain { 0%, 54% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zf-intro { display: none; } }

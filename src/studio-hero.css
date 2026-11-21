@@ -1,0 +1,99 @@
+.studio-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b0f17;
+  color: #f5f7fb;
+  border-bottom: 1px solid #303b4c;
+}
+.container.studio-hero-layout {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(9rem, 15vh, 13rem);
+  padding-bottom: clamp(4rem, 12vh, 9rem);
+}
+.studio-location {
+  margin: 0 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  font-size: .875rem;
+  color: #c1c9d6;
+}
+.studio-location::before { content: ''; width: 2.75rem; height: 2px; background: #1677ff; }
+.studio-hero h1 {
+  margin: 0;
+  font: 600 clamp(3rem, 5.9vw, 6.2rem)/1.04 'Space Grotesk', sans-serif;
+  letter-spacing: -.065em;
+}
+.studio-line { display: block; }
+.studio-line:last-child { color: #1677ff; }
+.studio-line .split-parent { vertical-align: top; padding-bottom: .075em; margin-bottom: -.075em; }
+.studio-lead { max-width: 46ch; margin: 1.8rem 0; font-size: 1.075rem; line-height: 1.6; color: #c1c9d6; }
+.studio-actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.studio-contact, .studio-work { display: inline-flex; align-items: center; min-height: 46px; font-weight: 650; }
+.studio-contact { background: #1677ff; color: #07101f; padding: .8rem 1.3rem; border-radius: 4px; }
+.studio-contact:hover { background: #559aff; }
+.studio-work, .studio-audit { text-underline-offset: .35em; text-decoration: underline; text-decoration-color: #748194; }
+.studio-audit { display: inline-block; margin-top: 1.4rem; font-size: .875rem; color: #c1c9d6; }
+@media (max-width: 760px) {
+  .container.studio-hero-layout { padding: 7.3rem 1.4rem 0; }
+  .studio-location { margin-bottom: 1.35rem; }
+  .studio-location::before { width: 1.4rem; }
+  .studio-hero h1 { font-size: clamp(2.15rem, 10.1vw, 4rem); }
+  .studio-lead { font-size: 1rem; margin: 1.1rem 0 1.3rem; }
+  .studio-actions { gap: .4rem 1rem; }
+  .studio-contact { padding-inline: .85rem; }
+  .studio-work, .studio-contact { font-size: .93rem; }
+  .studio-audit { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-line .split-parent { visibility: visible !important; }
+}
+.site:has(.studio-hero) .header :is(.nav-phone,.nav-email) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.brand-runway {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  --logo-width: min(86vw, 84rem);
+  --dock: 62%;
+}
+.brand-traveller {
+  position: absolute; top: 50%; left: var(--dock);
+  width: var(--logo-width); aspect-ratio: 4; transform: translateY(-50%);
+  transform-origin: 19% 50%;
+}
+.brand-emblem, .brand-wordmark {
+  position: absolute; inset: 0;
+  background: url('/logo.svg') center / 100% 100% no-repeat;
+}
+.brand-emblem {
+  clip-path: inset(0 63% 0 0);
+  transform-origin: 19% 50%;
+}
+.brand-wordmark { clip-path: inset(0 0 0 37%); opacity: 0; }
+.studio-hero[data-stage="intro"] .brand-runway,
+.studio-hero:not([data-stage="ready"]) .studio-hero-layout { visibility: hidden; }
+[data-stage="travel"] .brand-traveller { animation: brand-arrival 1s cubic-bezier(.25,.75,.3,1) both; }
+[data-stage="travel"] .brand-wordmark { animation: brand-letters 1s both; }
+[data-stage="ready"] .brand-emblem { animation: brand-turn 9s ease-in-out infinite; }
+@keyframes brand-arrival {
+  0% { left: -85%; transform: translateY(-50%) scale(.67); }
+  48% { left: 18%; transform: translateY(-50%) scale(.67); }
+  100% { left: var(--dock); transform: translateY(-50%) scale(1); }
+}
+@keyframes brand-letters { 0%,55% { opacity: 1; } 90%,100% { opacity: 0; } }
+@keyframes brand-turn {
+  0%, 100% { transform: perspective(900px) rotateY(-14deg) rotateZ(-3deg); }
+  50% { transform: perspective(900px) rotateY(20deg) rotateZ(3deg); }
+}
+@media (max-width: 760px) {
+  .brand-runway { top: 5rem; height: clamp(9rem, 40vw, 14rem); --logo-width: 110vw; --dock: 52%; }
+  .container.studio-hero-layout { padding-top: calc(6rem + clamp(9rem, 40vw, 14rem)); padding-bottom: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-traveller, .brand-emblem, .brand-wordmark { animation: none !important; }
+}

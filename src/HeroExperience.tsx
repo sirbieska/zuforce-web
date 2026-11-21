@@ -20,7 +20,13 @@ export default function HeroExperience() {
       window.clearTimeout(timer);
       if (desktop.matches && !reduced.matches) {
         // Leave the initial painting and text loading undisturbed.
-        timer = window.setTimeout(() => setCanRender(true), 1200);
+        timer = window.setTimeout(() => {
+          const probe = document.createElement('canvas').getContext('webgl2');
+          if (probe) {
+            probe.getExtension('WEBGL_lose_context')?.loseContext();
+            setCanRender(true);
+          }
+        }, 1200);
       } else {
         setCanRender(false);
       }

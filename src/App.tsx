@@ -1,12 +1,15 @@
+import './studio-hero.css';
+import LogoIntro from './LogoIntro';
+import SplitText from './components/SplitText';
 import AuditPage from './AuditPage';
 import SignatureValueSection from './SignatureValueSection';
 import LaptopPreview from './LaptopPreview';
 import Brief from './Brief';
-import {lazy, Suspense, useEffect, useRef, useState} from 'react';
-import HeroExperience from './HeroExperience';
+import {lazy, useCallback, Suspense, useRef, useState} from 'react';
 import {motion, useReducedMotion, useScroll, useSpring, useTransform} from 'framer-motion';
 import {ArrowUpRight, ArrowRight, Code2, Gauge, Smartphone, Layers3, Menu, X, Check, Phone, Mail} from 'lucide-react';
 
+const HomeMotion = lazy(() => import('./HomeMotion'));
 const BeautyLanding = lazy(() => import('./BeautyLanding'));
 
 const services=[{icon:Code2,n:'01',title:'Strony internetowe',desc:'Autorskie strony, które wyróżniają markę i prowadzą użytkownika do kontaktu.'},{icon:Smartphone,n:'02',title:'Responsive by design',desc:'Perfekcyjne doświadczenie na telefonie, tablecie i dużym ekranie.'},{icon:Gauge,n:'03',title:'Szybkość i jakość',desc:'Przemyślana architektura, wydajność i dbałość o każdy detal.'},{icon:Layers3,n:'04',title:'Rozwój i opieka',desc:'Projekt gotowy na kolejne funkcje i rozwój Twojego biznesu.'}];
@@ -27,29 +30,6 @@ function Reveal({children,className='',delay=0}:{children:React.ReactNode,classN
 
 function ScrollJourney(){const ref=useRef<HTMLElement>(null);const {scrollYProgress}=useScroll({target:ref,offset:['start 75%','end 65%']});const progress=useSpring(scrollYProgress,{stiffness:90,damping:24});const scaleY=useTransform(progress,[0,1],[0,1]);return <section id="proces" className="section journey" ref={ref}><div className="container"><div className="section-kicker">OD POMYSŁU DO EFEKTU</div><h2>Każdy detal<br/><span className="gradient-text">ma znaczenie.</span></h2><p className="journey-lead">Prowadzimy Cię za rękę — od pierwszej rozmowy aż po uruchomienie i dalszą opiekę nad stroną. Wyjaśniamy każdy etap, doradzamy i dbamy o to, żebyś wiedział, co dzieje się z Twoim projektem.</p><div className="journey-layout"><div className="journey-track" aria-hidden="true"><motion.div style={{scaleY}} className="journey-fill"/></div><div className="journey-steps">{process.map((step,i)=><motion.article key={step.n} className="journey-step" initial={{opacity:.35,y:28}} whileInView={{opacity:1,y:0}} viewport={{amount:.6}} transition={{duration:.5}}><span className="journey-number">{step.n} / 06</span><div><h3>{step.title}</h3><p>{step.desc}</p></div><span className="journey-glyph">{['✦','◈','⌘','◇','◎','↗'][i]}</span></motion.article>)}</div></div></div></section>}
 
-
-// Lekki efekt Canvas 2D: uruchamiany tylko na urządzeniach z precyzyjnym wskaźnikiem.
-function InteractiveParticles(){
- const ref=useRef<HTMLCanvasElement>(null);
- useEffect(()=>{
-  const canvas=ref.current;
-  if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(pointer: fine)').matches)return;
-  const ctx=canvas.getContext('2d');if(!ctx)return;
-  let width=0,height=0,frame=0,raf=0,active=true;
-  const pointer={x:-1000,y:-1000};
-  const particles=Array.from({length:42},(_,i)=>({x:(i*79%101)/101,y:(i*43%97)/97,phase:i*.72,r:1+(i%3)*.45}));
-  const resize=()=>{const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
-  const move=(e:PointerEvent)=>{const rect=canvas.getBoundingClientRect();pointer.x=e.clientX-rect.left;pointer.y=e.clientY-rect.top};
-  const leave=()=>{pointer.x=-1000;pointer.y=-1000};
-  const draw=()=>{if(!active)return;frame++;ctx.clearRect(0,0,width,height);
-   const dots=particles.map(p=>{const x=p.x*width+Math.sin(frame*.005+p.phase)*17,y=p.y*height+Math.cos(frame*.006+p.phase)*15;const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);const push=Math.max(0,1-dist/145)*25;return {x:x+(dist?dx/dist*push:0),y:y+(dist?dy/dist*push:0),r:p.r}});
-   for(let i=0;i<dots.length;i++){const d=dots[i];for(let j=i+1;j<dots.length;j++){const e=dots[j],dist=Math.hypot(d.x-e.x,d.y-e.y);if(dist<145){ctx.strokeStyle=`rgba(45,187,255,${(1-dist/145)*.12})`;ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(e.x,e.y);ctx.stroke()}}ctx.fillStyle='rgba(72,204,255,.62)';ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill()}
-   raf=requestAnimationFrame(draw)};
-  const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}else cancelAnimationFrame(raf)});
-  resize();observer.observe(canvas);window.addEventListener('resize',resize);window.addEventListener('pointermove',move,{passive:true});window.addEventListener('pointerleave',leave);return()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);window.removeEventListener('pointerleave',leave)};
- },[]);
- return <canvas ref={ref} className="interactive-particles" aria-hidden="true"/>;
-}
 
 const demoIndustries=[{id:'beauty',label:'Salon beauty',name:'Atelier Piękna',headline:'Piękno w każdym detalu.',tag:'STUDIO URODY',detail:'Zarezerwuj chwilę tylko dla siebie'},{id:'food',label:'Restauracja',name:'Bistro Nova',headline:'Smak, który zostaje.',tag:'BISTRO & KUCHNIA',detail:'Odkryj nasze menu'},{id:'build',label:'Usługi / remonty',name:'Forma Dom',headline:'Tworzymy lepszą przestrzeń.',tag:'USŁUGI DLA DOMU',detail:'Zobacz nasze realizacje'},{id:'trainer',label:'Trener personalny',name:'FORMA LAB',headline:'Silniejszy każdego dnia.',tag:'TRENING PERSONALNY',detail:'Umów swój pierwszy trening'}] as const;
 const demoStyles=[{id:'elegant',label:'Elegancki'},{id:'bold',label:'Nowoczesny'},{id:'minimal',label:'Minimalistyczny'}] as const;
@@ -99,13 +79,47 @@ function MotionShowcase(){
 }
 function ScrollProgress(){const {scrollYProgress}=useScroll();const reduce=useReducedMotion();return <motion.div className="site-scroll-progress" style={{scaleX:scrollYProgress}} transition={reduce?{duration:0}:undefined} aria-hidden="true"/>}
 
-function App(){const [menu,setMenu]=useState(false);if(window.location.pathname === "/brief" || window.location.pathname === "/brief/")return <Brief/>;if(window.location.pathname === "/audyt" || window.location.pathname === "/audyt/")return <AuditPage/>;if(window.location.pathname === "/dla-salonow-beauty" || window.location.pathname === "/dla-salonow-beauty/")return <Suspense fallback={<div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#071724",color:"#e9f6fb"}} role="status">Ładowanie oferty dla salonów…</div>}><BeautyLanding/></Suspense>;return <div className="site">
+function App(){
+ const reducedMotion = useReducedMotion();
+ const [phase, setPhase] = useState<'intro' | 'travel' | 'ready'>(() =>
+   window.location.pathname === '/' && !window.location.hash &&
+   !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'intro' : 'ready');
+ const startTravel = useCallback(() => setPhase('travel'), []);
+ const stage = reducedMotion ? 'ready' : phase;
+ const [menu,setMenu]=useState(false);if(window.location.pathname === "/brief" || window.location.pathname === "/brief/")return <Brief/>;if(window.location.pathname === "/audyt" || window.location.pathname === "/audyt/")return <AuditPage/>;if(window.location.pathname === "/dla-salonow-beauty" || window.location.pathname === "/dla-salonow-beauty/")return <Suspense fallback={<div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#071724",color:"#e9f6fb"}} role="status">Ładowanie oferty dla salonów…</div>}><BeautyLanding/></Suspense>;return <div className="site vice-studio">{stage === 'intro' && <LogoIntro onFinish={startTravel}/>}
 <header className="header"><div className="container nav"><a href="#top" aria-label="ZuForce — strona główna"><img src="/logo.svg" className="logo" alt="ZuForce" width={1000} height={250}/></a><nav className={menu?'navlinks open':'navlinks'} aria-label="Menu główne"><a onClick={()=>setMenu(false)} href="#uslugi">Usługi</a><a onClick={()=>setMenu(false)} href="#studio-w-akcji">Studio w akcji</a><a onClick={()=>setMenu(false)} href="/audyt">Darmowy audyt</a><a onClick={()=>setMenu(false)} href="#realizacje">Realizacje</a><a onClick={()=>setMenu(false)} href="#proces">Proces</a><a onClick={()=>setMenu(false)} href="#pakiety">Pakiety</a><a onClick={()=>setMenu(false)} href="#o-mnie">O mnie</a><a onClick={()=>setMenu(false)} href="/brief">Brief</a></nav><a className="nav-phone" href="tel:+48724666366" aria-label="Zadzwoń do ZuForce pod numer +48 724 666 366"><Phone size={17}/> <span>+48 724 666 366</span></a><a className="nav-cta nav-email" href="mailto:sirbieska@gmail.com?subject=Zapytanie%20o%20stron%C4%99%20WWW" aria-label="Napisz e-mail do ZuForce" title="Napisz e-mail"><Mail size={20}/></a><button className="mobile-menu" aria-label={menu?'Zamknij menu':'Otwórz menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
-<ScrollProgress/><main id="top"><section className="hero"><div className="hero-grid" aria-hidden="true"/><InteractiveParticles/><div className="hero-glow" aria-hidden="true"/><div className="container hero-inner"><Reveal><div className="eyebrow"><span className="pulse"/> CHEŁM I OKOLICE · ZDALNIE W CAŁEJ POLSCE</div><h1>Strony WWW,<br/>które <span className="gradient-text">robią<br className="desktop-br"/> różnicę.</span></h1><p className="hero-lead">Projektujemy i tworzymy nowoczesne strony internetowe dla firm z Chełma i okolic. Współpracujemy lokalnie i zdalnie w całej Polsce — stawiamy na indywidualny design, szybkość i dopracowane detale.</p><div className="actions"><a href="#kontakt" className="btn primary">Porozmawiajmy o projekcie <ArrowUpRight size={18}/></a><a href="#realizacje" className="btn secondary">Zobacz podejście <ArrowRight size={18}/></a></div><a href="/audyt" className="hero-audit-link"><span className="hero-audit-dot" aria-hidden="true"/> Masz już stronę? Sprawdź ją bezpłatnie <ArrowUpRight size={17} aria-hidden="true"/></a></Reveal><HeroExperience/><div className="scroll-hint"><span>ODKRYJ ZUFORCE</span><span className="scroll-line"/></div></div></section>
+<Suspense fallback={null}><HomeMotion/></Suspense><ScrollProgress/><main id="top"><section className="studio-hero" data-stage={stage} aria-labelledby="studio-headline">
+  <div className="brand-runway" aria-hidden="true">
+    <div className="brand-traveller" onAnimationEnd={event => {
+      if (event.animationName === 'brand-arrival') setPhase('ready');
+    }}>
+      <div className="brand-emblem"/>
+      <div className="brand-wordmark"/>
+    </div>
+  </div>
+  <div className="container studio-hero-layout">
+    <p className="studio-location">Chełm i okolice · Zdalnie w całej Polsce</p>
+    <h1 id="studio-headline" aria-label="Strony WWW, które robią różnicę.">
+      {['Strony WWW,', 'które robią różnicę.'].map((line, i) => (
+        <span className="studio-line" key={line}>
+          {stage !== 'ready' || reducedMotion ? line : <SplitText text={line} tag="span" splitType="words" textAlign="left" trigger="load"
+            delay={45} duration={0.59} from={{ x: -24, opacity: 0 }} to={{ x: 0, opacity: 1, delay: i * 0.135 }}/>}
+        </span>
+      ))}
+    </h1>
+    <p className="studio-lead">Od strony salonu z rezerwacją wizyt po aplikację do nauki. Projektujemy w Chełmie i pomagamy firmom z całej Polski przejść od pomysłu do publikacji.</p>
+    <div className="studio-actions">
+      <a className="studio-contact" href="#kontakt">Porozmawiajmy o projekcie</a>
+      <a className="studio-work" href="#realizacje">Zobacz realizacje</a>
+    </div>
+    <a className="studio-audit" href="/audyt">Masz już stronę? Sprawdź ją bezpłatnie</a>
+  </div>
+
+</section>
 <SignatureValueSection/>
 <section id="uslugi" className="section services"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">CO ROBIMY</div><h2>Wszystko, czego potrzebuje<br/><span className="gradient-text">Twoja obecność online.</span></h2></div><p>Tworzymy strony internetowe dla firm z Chełma, okolic i całej Polski. Bez gotowych szablonów — rozwiązania dopasowane do Twojej marki.</p></Reveal><div className="services-grid">{services.map((s,i)=><Reveal key={s.n} delay={i*.08}><article className="service-card"><div className="service-top"><span>{s.n} / 04</span><s.icon size={27} strokeWidth={1.5}/></div><h3>{s.title}</h3><p>{s.desc}</p><div className="card-line"/></article></Reveal>)}</div></div></section>
 <section className="beauty-home-callout" aria-labelledby="beauty-home-title"><div className="container beauty-home-callout-layout"><div className="beauty-home-copy"><span className="beauty-home-kicker"><span aria-hidden="true">✦</span> NOWA OFERTA / DLA BRANŻY BEAUTY</span><h2 id="beauty-home-title">Twój salon zasługuje<br/>na <em>wyjątkową stronę.</em></h2><p>Strony WWW dla fryzjerów, studiów brwi i rzęs oraz salonów kosmetycznych. Zobacz nasze realizacje i przekonaj się, jak możemy pokazać charakter Twojej marki.</p><a href="/dla-salonow-beauty/" className="beauty-home-link">Poznaj ofertę dla salonów <ArrowUpRight size={18} aria-hidden="true"/></a></div><div className="beauty-home-art" aria-hidden="true"><div className="beauty-home-art-glow"/><div className="beauty-home-art-card beauty-home-art-studio"><small>ZUFORCE / PROJECT 01</small><strong>STUDIO K</strong><span>Fryzjer</span></div><div className="beauty-home-art-card beauty-home-art-ib"><small>ZUFORCE / PROJECT 02</small><strong>IB BROWS</strong><span>&amp; Lashes ✦</span></div><div className="beauty-home-art-caption">STUDIO · BEAUTY · WWW</div></div></div></section>
-<MotionShowcase/><WebsitePlayground/><ScrollJourney/><section id="realizacje" className="section showcase"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">WYBRANE PRACE / 02</div><h2>Pomysły zamienione<br/><span className="gradient-text">w doświadczenia.</span></h2></div><p>Od pierwszej koncepcji po dopracowaną stronę. Poznaj dwie realizacje przygotowane dla lokalnych marek.</p></Reveal>
+<MotionShowcase/><WebsitePlayground/><ScrollJourney/><section id="realizacje" className="section showcase"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">WYBRANE PRACE / 02</div><h2>Strony dla marek<br/><span className="gradient-text">z Chełma.</span></h2></div><p>Studio K Fryzjer i IB Brows & Lashes. Zobacz, jak każdy z salonów prezentuje swoje usługi online.</p></Reveal>
 <Reveal><article className="case-study" aria-labelledby="case-studio-k-title"><div className="case-art case-art-laptop case-art-studiok"><div className="case-art-label">01 / Studio K Fryzjer</div><LaptopPreview name="Studio K Fryzjer" url="https://studiokfryzjer.pl/" screenshot="https://d2ol7oe51mr4n9.cloudfront.net/user_3KllUgA1BOFVg2HVHxrd3geMVxb/699fe9fa-727d-476b-a967-534304a88e44.png" theme="studio"/></div><div className="case-info"><div className="case-index">01 — OD POMYSŁU DO REALIZACJI</div><h3 id="case-studio-k-title">Studio K <span>Fryzjer</span></h3><p className="case-lead">Nowoczesna strona internetowa dla salonu fryzjerskiego, w której estetyka spotyka się z funkcjonalnością.</p><p>Od pierwszego pomysłu po gotową realizację — skupiliśmy się na eleganckiej prezentacji marki, wyrazistej typografii, przejrzystej nawigacji i doświadczeniu dopasowanym do różnych ekranów.</p><div className="case-tags"><span>Projekt WWW</span><span>UI / UX</span><span>Responsive design</span><span>Indywidualna koncepcja</span></div><a className="case-link" href="https://studiokfryzjer.pl/" target="_blank" rel="noopener noreferrer">Zobacz stronę na żywo <ArrowUpRight size={19}/></a></div></article></Reveal>
 <Reveal><article className="case-study" aria-labelledby="case-ib-title"><div className="case-art case-art-laptop case-art-ib"><div className="case-art-label">02 / IB Brows & Lashes</div><LaptopPreview name="IB Brows & Lashes" url="https://ib-brows-lashes.netlify.app/" screenshot="https://d2ol7oe51mr4n9.cloudfront.net/user_3KllUgA1BOFVg2HVHxrd3geMVxb/f16caf00-3d86-40da-9bcc-19a1ce550fee.png" theme="beauty"/></div><div className="case-info"><div className="case-index">02 — OD PROJEKTU DO REZERWACJI</div><h3 id="case-ib-title">IB <span>Brows &amp; Lashes</span></h3><p className="case-lead">Elegancka strona dla salonu stylizacji brwi i rzęs oraz szkoleń w Chełmie.</p><p>Naturalna zieleń, złote detale i prezentacja efektów zabiegów. Zadbaliśmy o wygodny kontakt, rezerwację Booksy, interaktywne porównania przed/po i płynne animacje przy przewijaniu.</p><div className="case-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Netlify</span></div><div className="case-tech-note">Lekka strona statyczna bez frameworka, z responsywnym układem, animacjami IntersectionObserver, suwakiem przed/po i integracją Booksy.</div><a className="case-link" href="https://ib-brows-lashes.netlify.app/" target="_blank" rel="noopener noreferrer">Zobacz stronę na żywo <ArrowUpRight size={19}/></a></div></article></Reveal>
 </div></section>
