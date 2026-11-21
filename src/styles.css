@@ -727,3 +727,15 @@ textarea.brief-input{resize:vertical;min-height:92px}
 @media(max-width:900px){.beauty-home-callout-layout{gap:22px;grid-template-columns:1fr}.beauty-home-art{min-height:265px;max-width:510px;width:100%;margin:auto}.beauty-home-art-studio{left:10%;top:4%}.beauty-home-art-ib{right:10%;bottom:8%}}
 @media(max-width:540px){.beauty-home-callout-layout{padding-top:58px;padding-bottom:46px}.beauty-home-copy h2{font-size:clamp(33px,9vw,45px)}.beauty-home-copy p{font-size:13px}.beauty-home-link{font-size:11px}.beauty-home-art{min-height:237px}.beauty-home-art-card{width:55%;min-height:157px;padding:15px}.beauty-home-art-card strong{font-size:26px}.beauty-home-art-card>span{font-size:21px}.beauty-home-art-studio{left:3%}.beauty-home-art-ib{right:2%}.beauty-home-art-caption{font-size:9px;left:15%}}
 @media(prefers-reduced-motion:reduce){.beauty-home-link{transition:none}}
+
+.hero h1:has(.shiny-text) {
+  font-size: clamp(2.6rem, 5.5vw, 5.8rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.hero .hero-lead { max-width: 49ch; }
+html.lenis { scroll-behavior: auto; }
+#realizacje { scroll-margin-top: 5rem; }
+@media (forced-colors: active) {
+  .hero .shiny-text { -webkit-text-fill-color: CanvasText; }
+}
