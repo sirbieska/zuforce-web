@@ -1,0 +1,23 @@
+.app-story,.app-invite {margin:3rem 0;padding:clamp(1.1rem,3vw,2.8rem);border:1px solid #80546f;background:#191424;border-radius:8px;color:#fff4e8}
+.app-story {border-top:4px solid var(--aqua);scroll-margin-top:1rem}
+.app-story + .app-story {border-top-color:var(--pink)}
+.app-story header>p:first-child {color:var(--aqua);margin:0;font-weight:700}
+.app-story h3,.app-invite h3 {font:italic 800 clamp(2.5rem,5vw,4.5rem)/1 'Barlow Condensed',sans-serif;margin:.45rem 0 1rem;text-transform:uppercase}
+.app-story p,.app-invite p {line-height:1.65;max-width:74ch;color:#e0d6df}
+.app-tour {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);margin-top:1.8rem}
+.app-shot {width:100%;display:block;position:relative;padding:0;border:1px solid #78627d;border-radius:6px;overflow:hidden;cursor:zoom-in;background:#101929}
+.app-shot img,.app-lightbox img {display:block;width:100%;height:auto}
+.app-shot span {position:absolute;right:.65rem;bottom:.65rem;color:white;background:#100d20f0;border:1px solid #ac9da9;padding:.4rem .7rem;border-radius:4px;font-size:.85rem}
+.app-tour small {display:block;margin-top:.45rem;color:#c4b8c5}
+.app-switches,.app-lightbox>div {display:flex;gap:.45rem;flex-wrap:wrap}
+.app-switches button,.app-lightbox button {min-height:44px;border:1px solid #8c728e;background:#271c33;color:white;border-radius:4px;padding:.55rem .85rem;cursor:pointer}
+.app-switches button[aria-pressed=true] {background:#90f1e0;color:#132323}
+.app-controls h4 {font-size:clamp(1.4rem,2.6vw,2rem);margin:1.2rem 0 .5rem;line-height:1.1}
+.app-controls details {border-top:1px solid #66536b;margin-top:1rem;padding-top:.8rem}
+.app-controls summary {cursor:pointer;color:var(--peach);font-weight:650}
+.app-lightbox {position:fixed;inset:0;margin:auto;width:min(96vw,1040px);max-height:94dvh;overflow:auto;padding:1rem;border:1px solid #957c9d;background:#181221;color:white;border-radius:8px}
+.app-lightbox::backdrop {background:#070410e8}
+.app-lightbox>div {align-items:center;justify-content:space-between;padding:.4rem 0}
+.app-invite {background:linear-gradient(110deg,#392237,#1d2433);border-left:4px solid var(--peach)}
+.app-invite .studio-contact {margin-top:.75rem}
+@media(max-width:760px){.app-tour{grid-template-columns:1fr}.app-controls h4{margin-top:1rem}}
