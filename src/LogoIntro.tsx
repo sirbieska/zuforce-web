@@ -19,12 +19,15 @@ const fragments = Array.from({ length: 20 }, (_, i) => {
   } as CSSProperties;
 });
 
-export default function LogoIntro() {
+export default function LogoIntro({ onFinish }: { onFinish: () => void }) {
   const [visible, setVisible] = useState(() =>
     !window.location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {
+      onFinish();
+      return;
+    }
     const dismiss = () => setVisible(false);
     const timeout = window.setTimeout(dismiss, 1900);
     window.addEventListener('keydown', dismiss);
@@ -36,7 +39,7 @@ export default function LogoIntro() {
       window.removeEventListener('pointerdown', dismiss);
       window.removeEventListener('wheel', dismiss);
     };
-  }, [visible]);
+  }, [visible, onFinish]);
   if (!visible) return null;
   return <div className="zf-intro" aria-hidden="true">
     <div className="zf-intro-logo">
