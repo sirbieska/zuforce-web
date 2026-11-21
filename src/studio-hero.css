@@ -36,8 +36,6 @@
 .studio-contact:hover { background: #559aff; }
 .studio-work, .studio-audit { text-underline-offset: .35em; text-decoration: underline; text-decoration-color: #748194; }
 .studio-audit { display: inline-block; margin-top: 1.4rem; font-size: .875rem; color: #c1c9d6; }
-.studio-mark { position: absolute; inset: 0 0 0 58%; pointer-events: none; display: flex; align-items: center; }
-.studio-mark img { width: min(64vw, 72rem); max-width: none; height: auto; flex: none; }
 @media (max-width: 760px) {
   .container.studio-hero-layout { padding: 7.3rem 1.4rem 0; }
   .studio-location { margin-bottom: 1.35rem; }
@@ -47,8 +45,6 @@
   .studio-actions { gap: .4rem 1rem; }
   .studio-contact { padding-inline: .85rem; }
   .studio-work, .studio-contact { font-size: .93rem; }
-  .studio-mark { position: relative; inset: auto; height: clamp(11rem, 49vw, 18rem); overflow: hidden; margin-top: 1.2rem; }
-  .studio-mark img { position: absolute; width: min(115vw, 40rem); right: -14%; top: -49%; }
   .studio-audit { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -59,6 +55,45 @@
   background: transparent;
   box-shadow: none;
 }
+
+.brand-runway {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  --logo-width: min(86vw, 84rem);
+  --dock: 62%;
+}
+.brand-traveller {
+  position: absolute; top: 50%; left: var(--dock);
+  width: var(--logo-width); aspect-ratio: 4; transform: translateY(-50%);
+  transform-origin: 19% 50%;
+}
+.brand-emblem, .brand-wordmark {
+  position: absolute; inset: 0;
+  background: url('/logo.svg') center / 100% 100% no-repeat;
+}
+.brand-emblem {
+  clip-path: inset(0 63% 0 0);
+  transform-origin: 19% 50%;
+}
+.brand-wordmark { clip-path: inset(0 0 0 37%); opacity: 0; }
+.studio-hero[data-stage="intro"] .brand-runway,
+.studio-hero:not([data-stage="ready"]) .studio-hero-layout { visibility: hidden; }
+[data-stage="travel"] .brand-traveller { animation: brand-arrival 1s cubic-bezier(.25,.75,.3,1) both; }
+[data-stage="travel"] .brand-wordmark { animation: brand-letters 1s both; }
+[data-stage="ready"] .brand-emblem { animation: brand-turn 9s ease-in-out infinite; }
+@keyframes brand-arrival {
+  0% { left: -85%; transform: translateY(-50%) scale(.67); }
+  48% { left: 18%; transform: translateY(-50%) scale(.67); }
+  100% { left: var(--dock); transform: translateY(-50%) scale(1); }
+}
+@keyframes brand-letters { 0%,55% { opacity: 1; } 90%,100% { opacity: 0; } }
+@keyframes brand-turn {
+  0%, 100% { transform: perspective(900px) rotateY(-14deg) rotateZ(-3deg); }
+  50% { transform: perspective(900px) rotateY(20deg) rotateZ(3deg); }
+}
 @media (max-width: 760px) {
-  .studio-mark img { top: -36%; }
+  .brand-runway { top: 5rem; height: clamp(9rem, 40vw, 14rem); --logo-width: 110vw; --dock: 52%; }
+  .container.studio-hero-layout { padding-top: calc(6rem + clamp(9rem, 40vw, 14rem)); padding-bottom: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-traveller, .brand-emblem, .brand-wordmark { animation: none !important; }
 }

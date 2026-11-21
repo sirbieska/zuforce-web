@@ -1,10 +1,11 @@
 import './studio-hero.css';
+import LogoIntro from './LogoIntro';
 import SplitText from './components/SplitText';
 import AuditPage from './AuditPage';
 import SignatureValueSection from './SignatureValueSection';
 import LaptopPreview from './LaptopPreview';
 import Brief from './Brief';
-import {lazy, Suspense, useRef, useState} from 'react';
+import {lazy, useCallback, Suspense, useRef, useState} from 'react';
 import {motion, useReducedMotion, useScroll, useSpring, useTransform} from 'framer-motion';
 import {ArrowUpRight, ArrowRight, Code2, Gauge, Smartphone, Layers3, Menu, X, Check, Phone, Mail} from 'lucide-react';
 
@@ -80,16 +81,29 @@ function ScrollProgress(){const {scrollYProgress}=useScroll();const reduce=useRe
 
 function App(){
  const reducedMotion = useReducedMotion();
- const [menu,setMenu]=useState(false);if(window.location.pathname === "/brief" || window.location.pathname === "/brief/")return <Brief/>;if(window.location.pathname === "/audyt" || window.location.pathname === "/audyt/")return <AuditPage/>;if(window.location.pathname === "/dla-salonow-beauty" || window.location.pathname === "/dla-salonow-beauty/")return <Suspense fallback={<div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#071724",color:"#e9f6fb"}} role="status">Ładowanie oferty dla salonów…</div>}><BeautyLanding/></Suspense>;return <div className="site">
+ const [phase, setPhase] = useState<'intro' | 'travel' | 'ready'>(() =>
+   window.location.pathname === '/' && !window.location.hash &&
+   !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'intro' : 'ready');
+ const startTravel = useCallback(() => setPhase('travel'), []);
+ const stage = reducedMotion ? 'ready' : phase;
+ const [menu,setMenu]=useState(false);if(window.location.pathname === "/brief" || window.location.pathname === "/brief/")return <Brief/>;if(window.location.pathname === "/audyt" || window.location.pathname === "/audyt/")return <AuditPage/>;if(window.location.pathname === "/dla-salonow-beauty" || window.location.pathname === "/dla-salonow-beauty/")return <Suspense fallback={<div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#071724",color:"#e9f6fb"}} role="status">Ładowanie oferty dla salonów…</div>}><BeautyLanding/></Suspense>;return <div className="site">{stage === 'intro' && <LogoIntro onFinish={startTravel}/>}
 <header className="header"><div className="container nav"><a href="#top" aria-label="ZuForce — strona główna"><img src="/logo.svg" className="logo" alt="ZuForce" width={1000} height={250}/></a><nav className={menu?'navlinks open':'navlinks'} aria-label="Menu główne"><a onClick={()=>setMenu(false)} href="#uslugi">Usługi</a><a onClick={()=>setMenu(false)} href="#studio-w-akcji">Studio w akcji</a><a onClick={()=>setMenu(false)} href="/audyt">Darmowy audyt</a><a onClick={()=>setMenu(false)} href="#realizacje">Realizacje</a><a onClick={()=>setMenu(false)} href="#proces">Proces</a><a onClick={()=>setMenu(false)} href="#pakiety">Pakiety</a><a onClick={()=>setMenu(false)} href="#o-mnie">O mnie</a><a onClick={()=>setMenu(false)} href="/brief">Brief</a></nav><a className="nav-phone" href="tel:+48724666366" aria-label="Zadzwoń do ZuForce pod numer +48 724 666 366"><Phone size={17}/> <span>+48 724 666 366</span></a><a className="nav-cta nav-email" href="mailto:sirbieska@gmail.com?subject=Zapytanie%20o%20stron%C4%99%20WWW" aria-label="Napisz e-mail do ZuForce" title="Napisz e-mail"><Mail size={20}/></a><button className="mobile-menu" aria-label={menu?'Zamknij menu':'Otwórz menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
-<Suspense fallback={null}><HomeMotion/></Suspense><ScrollProgress/><main id="top"><section className="studio-hero" aria-labelledby="studio-headline">
+<Suspense fallback={null}><HomeMotion/></Suspense><ScrollProgress/><main id="top"><section className="studio-hero" data-stage={stage} aria-labelledby="studio-headline">
+  <div className="brand-runway" aria-hidden="true">
+    <div className="brand-traveller" onAnimationEnd={event => {
+      if (event.animationName === 'brand-arrival') setPhase('ready');
+    }}>
+      <div className="brand-emblem"/>
+      <div className="brand-wordmark"/>
+    </div>
+  </div>
   <div className="container studio-hero-layout">
     <p className="studio-location">Chełm i okolice · Zdalnie w całej Polsce</p>
-    <h1 id="studio-headline" aria-label="Strony i aplikacje dla Twojej firmy.">
-      {['Strony i aplikacje', 'dla Twojej firmy.'].map((line, i) => (
+    <h1 id="studio-headline" aria-label="Strony WWW, które robią różnicę.">
+      {['Strony WWW,', 'które robią różnicę.'].map((line, i) => (
         <span className="studio-line" key={line}>
-          {reducedMotion ? line : <SplitText text={line} tag="span" splitType="words" textAlign="left" trigger="load"
-            delay={45} duration={0.59} from={{ y: 16, opacity: 0 }} to={{ y: 0, opacity: 1, delay: i * 0.135 }}/>}
+          {stage !== 'ready' || reducedMotion ? line : <SplitText text={line} tag="span" splitType="words" textAlign="left" trigger="load"
+            delay={45} duration={0.59} from={{ x: -24, opacity: 0 }} to={{ x: 0, opacity: 1, delay: i * 0.135 }}/>}
         </span>
       ))}
     </h1>
@@ -100,7 +114,7 @@ function App(){
     </div>
     <a className="studio-audit" href="/audyt">Masz już stronę? Sprawdź ją bezpłatnie</a>
   </div>
-  <div className="studio-mark" aria-hidden="true"><img src="/mark.svg" alt="" width="640" height="500"/></div>
+
 </section>
 <SignatureValueSection/>
 <section id="uslugi" className="section services"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">CO ROBIMY</div><h2>Wszystko, czego potrzebuje<br/><span className="gradient-text">Twoja obecność online.</span></h2></div><p>Tworzymy strony internetowe dla firm z Chełma, okolic i całej Polski. Bez gotowych szablonów — rozwiązania dopasowane do Twojej marki.</p></Reveal><div className="services-grid">{services.map((s,i)=><Reveal key={s.n} delay={i*.08}><article className="service-card"><div className="service-top"><span>{s.n} / 04</span><s.icon size={27} strokeWidth={1.5}/></div><h3>{s.title}</h3><p>{s.desc}</p><div className="card-line"/></article></Reveal>)}</div></div></section>
