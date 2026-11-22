@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pokój online · Mikołajkowe Koło ZuForce</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#235a47,#092e29 72%);color:#fff5db;font:17px/1.5 system-ui,sans-serif;min-height:100svh}header,main{max-width:760px;margin:auto;padding:20px clamp(18px,5vw,42px)}header{border-bottom:1px solid #ffffff32;display:flex;justify-content:space-between;align-items:center}header strong{font-size:1.4rem;letter-spacing:-.06em}strong span,a{color:#ffcb91}header a{font-size:.9rem}main{padding-top:clamp(30px,6vh,68px)}h1,h2{font:normal clamp(2.2rem,7vw,4rem)/1.08 Georgia,serif;margin:0 0 14px}h2{font-size:1.7rem}p{color:#dae9df}.tabs{display:flex;gap:8px;margin:24px 0}.tabs button{flex:1;background:transparent;color:#fff5db;border:1px solid #84a898}.tabs button[aria-pressed=true],button{background:#ffcb91;color:#173728}button{font:inherit;font-weight:680;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}button:disabled{opacity:.6}form,article{border:1px solid #668e7d;background:#103e32;border-radius:18px;padding:clamp(18px,4vw,30px);margin-bottom:20px}label{display:block;margin:14px 0 5px;font-weight:650}input,textarea{width:100%;display:block;padding:12px;border:1px solid #90ac9d;border-radius:8px;font:inherit;background:#092e29;color:white;margin-bottom:16px}input{font-variant-numeric:tabular-nums;letter-spacing:.12em}textarea{resize:vertical}.person{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #547c69;gap:12px;padding:10px 0}.person span{overflow-wrap:anywhere}.person code{display:block;font-size:1.1rem;color:#ffe0b6}.person button{font-size:.9rem}.result{color:#ffcb91;font:normal 2.8rem Georgia;overflow-wrap:anywhere}#message{color:#ffdda2}#hostCode{letter-spacing:.1em}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid white;outline-offset:3px}[hidden]{display:none!important}
+</style></head><body><header><strong>Zu<span>Force</span></strong><a href="/mikolajki/">Gra na jednym telefonie</a></header><main>
+<h1>Mikołajki na odległość</h1>
+<p>Każdy odkrywa swój wynik na własnym telefonie, kiedy ma chwilę.</p>
+<div class="tabs"><button id="joinTab" aria-pressed="true">Mam PIN</button><button id="hostTab" aria-pressed="false">Jestem gospodarzem</button></div>
+<section id="guest"><form id="join"><h2>Odkryj swój prezent</h2><label for="room">Numer pokoju</label><input id="room" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 cyfr" required><label for="pin">Twój prywatny PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{8}" maxlength="8" placeholder="8 cyfr" required><button>Odkryj, komu robię prezent</button></form>
+<article id="result" hidden><h2>Twój prezent dostanie…</h2><p class="result" id="winner" aria-live="polite"></p><button id="hide">Ukryj wynik</button></article></section>
+<section id="host" hidden><form id="create"><h2>Utwórz prywatny pokój</h2><label for="names">Imiona lub nicki, po jednej osobie w wierszu</label><textarea id="names" rows="5" placeholder="Ewa&#10;Damian&#10;Łukasz" maxlength="4200" required></textarea><p>Dodaj od 2 do 60 osób, także siebie, jeśli bierzesz udział. Pary zostaną wylosowane od razu. Pokój będzie dostępny przez 7 dni.</p><button>Utwórz pokój i wylosuj pary</button></form>
+<article id="invites" hidden><h2>Pokój <b id="hostCode"></b></h2><p id="expiry"></p><p>Wyślij każdej osobie jej zaproszenie w prywatnej wiadomości. Każdy, kto zna numer pokoju i dany PIN, może odkryć przypisany do niego wynik.</p><div id="roster"></div><button id="fresh">Nowy pokój</button></article></section><p role="status" id="message"></p></main>
+<script>
+const el=id=>document.getElementById(id);
+const key='mikolajki-host-v1';
+let active=null;
+function hideResult(){el('winner').textContent='';el('pin').value='';el('join').hidden=false;el('result').hidden=true}
+function tab(host){hideResult();el('host').hidden=!host;el('guest').hidden=host;el('hostTab').setAttribute('aria-pressed',host);el('joinTab').setAttribute('aria-pressed',!host);el('message').textContent=''}
+el('joinTab').onclick=()=>tab(false);el('hostTab').onclick=()=>tab(true);el('hide').onclick=hideResult;
+async function request(form,body){
+ const button=form.querySelector('button');button.disabled=true;el('message').textContent='';
+ try {
+  const response=await fetch('/.netlify/functions/mikolajki-room',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(body)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(data.error||(response.status===429?'Za dużo prób. Spróbuj ponownie za minutę.':'Nie udało się połączyć z pokojem.'));
+  return data;
+ } catch(error){el('message').textContent=error.message;return null}
+ finally{button.disabled=false}
+}
+function invites(data){
+ active=data;el('roster').replaceChildren();el('hostCode').textContent=data.room;
+ el('expiry').textContent='Dostęp do '+new Date(data.expires).toLocaleString('pl-PL')+'.';
+ for(const person of data.invites){
+  const row=document.createElement('div'),name=document.createElement('span'),pin=document.createElement('code'),copy=document.createElement('button');
+  row.className='person';name.textContent=person.name;pin.textContent='PIN '+person.pin;name.append(pin);
+  copy.textContent='Kopiuj zaproszenie';copy.onclick=async()=>{
+   const invite=person.name+' — Twoje Mikołajki: '+location.origin+location.pathname+'\nNumer pokoju: '+data.room+'\nTwój PIN: '+person.pin;
+   try{await navigator.clipboard.writeText(invite);el('message').textContent='Skopiowano zaproszenie dla: '+person.name}catch{prompt('Skopiuj zaproszenie',invite)}
+  };row.append(name,copy);el('roster').append(row)
+ }
+ el('create').hidden=true;el('invites').hidden=false;
+}
+el('create').onsubmit=async e=>{e.preventDefault();const names=el('names').value.split(/\n/).map(n=>n.trim()).filter(Boolean);
+ const data=await request(e.target,{action:'create',names});if(!data)return;
+ try{sessionStorage.setItem(key,JSON.stringify(data))}catch{} invites(data)};
+el('fresh').onclick=()=>{if(!confirm('Przygotować nową listę? Zapisz wcześniej PIN-y obecnego pokoju.'))return;active=null;try{sessionStorage.removeItem(key)}catch{}el('invites').hidden=true;el('roster').replaceChildren();el('create').hidden=false;el('names').value='';el('message').textContent=''};
+el('join').onsubmit=async e=>{e.preventDefault();const data=await request(e.target,{action:'reveal',room:el('room').value,pin:el('pin').value});if(!data||el('guest').hidden)return;
+ el('pin').value='';el('winner').textContent=data.recipient;el('join').hidden=true;el('result').hidden=false;el('hide').focus()};
+try{const last=JSON.parse(sessionStorage.getItem(key));if(last?.expires>Date.now()){invites(last);tab(true)}else sessionStorage.removeItem(key)}catch{}
+</script></body></html>
