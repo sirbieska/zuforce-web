@@ -16,14 +16,23 @@ body{background:radial-gradient(ellipse at 93% 0%,#4a2347 0,transparent 39rem),#
 <section class="cards" style="margin-top:20px"><div class="card"><div class="muted">Ostatnia waga</div><div id="weightNow" class="big">112 kg</div><small>Cel: 90 kg</small></div><div class="card"><div class="muted">Dzisiaj</div><div id="kcalNow" class="big">0 kcal</div><small>Cel: 2300 kcal</small><div class="bar"><span id="kcalBar" style="width:0%"></span></div></div><div class="card"><div class="muted">Białko</div><div id="proteinNow" class="big">0 g</div><small>Cel: 180 g</small></div></section>
 <div class="dashboard-extra"><div class="card"><div class="muted">Postęp redukcji · 112 → 90 kg</div><div id="weightProgress" class="dash-value">Dodaj pierwszy pomiar</div><div class="bar"><span id="weightProgressBar" style="width:0%"></span></div><small id="weightGoalNote" class="muted"></small></div><div class="card"><div class="muted">Następny trening</div><div id="nextTraining" class="dash-value">Brak zaplanowanego treningu</div><small id="trainingSummary" class="muted"></small></div></div>
 <nav class="tabs tabbar" aria-label="Sekcje"><button class="active" data-tab="food">Posiłki</button><button data-tab="training">Trening</button><button data-tab="weight">Waga</button><button data-tab="analysis">Analiza</button></nav>
-<section id="food" class="panel split"><div class="card"><h2>Dodaj posiłek</h2><form id="foodForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Nazwa<input name="name" placeholder="np. Zupa z kurczakiem" required maxlength="100"/></label><div class="fields"><label>Kalorie (kcal)<input name="kcal" type="number" min="0" max="10000" step="1" required/></label><label>Białko (g)<input name="protein" type="number" min="0" max="1000" step=".1" required/></label><label>Tłuszcze (g)<input name="fat" type="number" min="0" max="1000" step=".1" required/></label><label>Węglowodany (g)<input name="carbs" type="number" min="0" max="1000" step=".1" required/></label></div><button id="foodSave" type="submit">Zapisz posiłek</button><button id="favoriteOnly" type="button" class="secondary">Zapisz tylko do ulubionych</button><button id="foodCancel" type="button" class="secondary hidden">Anuluj edycję</button><div id="foodEditStatus" class="edit-status"></div></form><h2 style="margin-top:24px">Ulubione posiłki</h2><p class="note">Zapis posiłku dodaje jego makro do ulubionych. Możesz też zapisać sam przepis. Pomijamy „Cheat Meal”.</p><label>Wybierz zapisany posiłek<select id="quickMealSelect" aria-label="Twoje szybkie posiłki"><option value="">— Wybierz posiłek —</option></select></label><div id="quickMealInfo" class="note"></div><p class="note">Wybranie posiłku nie dodaje go automatycznie do dziennika. Sprawdź porcję i wartości, a następnie kliknij „Zapisz posiłek”.</p></div><div class="card"><div class="inline"><h2>Historia jedzenia</h2><input id="foodDate" type="date" style="max-width:170px"/></div><div id="foodEntries"></div><div id="macroSummary" class="muted"></div></div></section>
+<section id="food" class="panel split"><div class="card"><details class="exercise-card"><summary><strong>Import z Kuchni Vikinga</strong></summary>
+<form id="vikingForm" class="stack">
+<label>Data posiłków<input type="date" id="vikingDay" required></label>
+<label>Wybierz zrzut jadłospisu<input type="file" id="vikingImage" accept="image/*"></label>
+<label>Lub wklej tekst jadłospisu<textarea id="vikingText" rows="4"></textarea></label>
+<button type="button" class="secondary" id="parseMenu">Odczytaj posiłki z tekstu</button>
+<p id="vikingStatus" role="status" class="note"></p>
+<div id="vikingRows" class="stack"></div>
+<button id="saveMenu" class="hidden">Zapisz wybrane posiłki</button>
+</form></details><h2>Dodaj posiłek</h2><form id="foodForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Nazwa<input name="name" placeholder="np. Zupa z kurczakiem" required maxlength="100"/></label><div class="fields"><label>Kalorie (kcal)<input name="kcal" type="number" min="0" max="10000" step="1" required/></label><label>Białko (g)<input name="protein" type="number" min="0" max="1000" step=".1" required/></label><label>Tłuszcze (g)<input name="fat" type="number" min="0" max="1000" step=".1" required/></label><label>Węglowodany (g)<input name="carbs" type="number" min="0" max="1000" step=".1" required/></label></div><button id="foodSave" type="submit">Zapisz posiłek</button><button id="favoriteOnly" type="button" class="secondary">Zapisz tylko do ulubionych</button><button id="foodCancel" type="button" class="secondary hidden">Anuluj edycję</button><div id="foodEditStatus" class="edit-status"></div></form><h2 style="margin-top:24px">Ulubione posiłki</h2><p class="note">Zapis posiłku dodaje jego makro do ulubionych. Możesz też zapisać sam przepis. Pomijamy „Cheat Meal”.</p><label>Wybierz zapisany posiłek<select id="quickMealSelect" aria-label="Twoje szybkie posiłki"><option value="">— Wybierz posiłek —</option></select></label><div id="quickMealInfo" class="note"></div><p class="note">Wybranie posiłku nie dodaje go automatycznie do dziennika. Sprawdź porcję i wartości, a następnie kliknij „Zapisz posiłek”.</p></div><div class="card"><div class="inline"><h2>Historia jedzenia</h2><input id="foodDate" type="date" style="max-width:170px"/></div><div id="foodEntries"></div><div id="macroSummary" class="muted"></div></div></section>
 <section id="training" class="panel hidden">
-<div class="card"><h2>Kalendarz treningów</h2><div class="calendar-nav"><button id="prevMonth" class="secondary" type="button" aria-label="Poprzedni miesiąc">←</button><strong id="calendarTitle"></strong><button id="nextMonth" class="secondary" type="button" aria-label="Następny miesiąc">→</button></div><div id="calendar" class="calendar-grid"></div><p id="calendarStatus" class="note"></p><form id="scheduleForm" class="stack"><div class="fields"><label>Zaplanuj na dzień<input name="day" type="date" required /></label><label>Rodzaj treningu<select name="kind" id="plannedKind"><option value="A">FBW A</option><option value="B">FBW B</option><option value="C">Aeroby</option></select></label></div><div id="plannedCardioFields" class="exercise-card stack hidden"><strong>Szczegóły planowanych aerobów</strong><label>Aktywność<select name="cardio_activity" id="plannedCardioActivity"></select></label><div class="fields"><label>Czas (minuty)<input name="cardio_minutes" type="number" min="1" max="300" value="30" /></label><label>Nachylenie bieżni (%) – opcjonalnie<input name="cardio_incline" type="number" min="0" max="30" step=".5" placeholder="np. 5"/></label></div><p class="note">Wybierasz rodzaj, czas i nachylenie już podczas planowania. Po kliknięciu daty możesz te szczegóły sprawdzić i poprawić.</p></div><div class="action-row"><button type="submit">Zapisz plan</button><button type="button" id="removePlan" class="secondary">Usuń plan z wybranej daty</button></div></form><div id="selectedPlanDetails" class="exercise-card stack hidden" aria-live="polite"></div></div>
+<div class="card"><h2>Kalendarz treningów</h2><div class="calendar-nav"><button id="prevMonth" class="secondary" type="button" aria-label="Poprzedni miesiąc">←</button><strong id="calendarTitle"></strong><button id="nextMonth" class="secondary" type="button" aria-label="Następny miesiąc">→</button></div><div id="calendar" class="calendar-grid"></div><p id="calendarStatus" class="note"></p><form id="scheduleForm" class="stack"><div class="fields"><label>Zaplanuj na dzień<input name="day" type="date" required /></label><label>Rodzaj treningu<select name="kind" id="plannedKind"><option value="A">FBW A</option><option value="B">FBW B</option><option value="C">Dzień aerobowy</option></select></label></div><div id="plannedCardioFields" class="exercise-card stack hidden"><strong>Szczegóły planowanych aerobów</strong><label>Aktywność<select name="cardio_activity" id="plannedCardioActivity"></select></label><div class="fields"><label>Czas (minuty)<input name="cardio_minutes" type="number" min="1" max="300" value="30" /></label><label>Nachylenie bieżni (%) – opcjonalnie<input name="cardio_incline" type="number" min="0" max="30" step=".5" placeholder="np. 5"/></label></div><p class="note">Wybierasz rodzaj, czas i nachylenie już podczas planowania. Po kliknięciu daty możesz te szczegóły sprawdzić i poprawić.</p></div><div class="action-row"><button type="submit">Zapisz plan</button><button type="button" id="removePlan" class="secondary">Usuń plan z wybranej daty</button></div></form><div id="selectedPlanDetails" class="exercise-card stack hidden" aria-live="polite"></div></div>
 <div class="split training-card">
-<div class="card"><h2>Dziennik siłowy · FBW</h2><p class="note">3 serie na ćwiczenie z bicepsem i tricepsem. W początkowych treningach możesz wykonać mniej serii, stopniowo zwiększając obciążenie. Pola zawierają ostatnie zapisane serie danego ćwiczenia. Możesz zmienić wartości lub wyczyścić pominiętą serię. Trening zatwierdzasz przyciskiem zapisu.</p><form id="trainingForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Trening<select id="trainingType" name="kind"><option value="A">FBW A</option><option value="B">FBW B</option></select></label><div id="exerciseList" class="stack"></div><div class="exercise-card stack"><strong>Cardio po FBW · opcjonalnie 15–20 minut</strong><label><input id="finishEnabled" type="checkbox" style="width:auto"/> Dodaj aeroby po siłowni</label><div id="finishFields" class="stack hidden"><label>Rodzaj<select id="finishActivity"></select></label><div class="fields"><label>Minuty<input id="finishMinutes" type="number" min="1" max="300" value="20"/></label><label>Nachylenie bieżni % (opcjonalnie)<input id="finishIncline" type="number" min="0" max="30" step=".5"/></label></div></div></div><label>Notatki<input name="notes" placeholder="np. odczucie wysiłku, technika" maxlength="500"/></label><button type="submit">Zapisz trening i serie</button></form></div>
+<div class="card"><h2>Zapisz trening</h2><label>Trening<select id="trainingType"><option value="A">FBW A</option><option value="B">FBW B</option><option value="C">Dzień aerobowy</option></select></label><div id="strengthEditor"><p class="note">3 serie na ćwiczenie z bicepsem i tricepsem. W początkowych treningach możesz wykonać mniej serii, stopniowo zwiększając obciążenie. Pola zawierają ostatnie zapisane serie danego ćwiczenia. Możesz zmienić wartości lub wyczyścić pominiętą serię. Trening zatwierdzasz przyciskiem zapisu.</p><form id="trainingForm" class="stack"><label>Data<input name="day" type="date" required/></label><div id="exerciseList" class="stack"></div><div class="exercise-card stack"><strong>Cardio po FBW · opcjonalnie 15–20 minut</strong><label><input id="finishEnabled" type="checkbox" style="width:auto"/> Dodaj aeroby po siłowni</label><div id="finishFields" class="stack hidden"><label>Rodzaj<select id="finishActivity"></select></label><div class="fields"><label>Minuty<input id="finishMinutes" type="number" min="1" max="300" value="20"/></label><label>Nachylenie bieżni % (opcjonalnie)<input id="finishIncline" type="number" min="0" max="30" step=".5"/></label></div></div></div><label>Notatki<input name="notes" placeholder="np. odczucie wysiłku, technika" maxlength="500"/></label><button type="submit">Zapisz trening i serie</button></form></div><form id="cardioForm" class="stack hidden"><label>Data<input name="day" type="date" required/></label><label>Rodzaj<select name="activity" id="cardioActivity"></select></label><div class="fields"><label>Czas (min)<input name="minutes" type="number" min="1" max="300" value="30" required/></label><label>Nachylenie bieżni % (opcjonalnie)<input name="incline" type="number" min="0" max="30" step=".5"/></label></div><label>Notatki<input name="notes" maxlength="300"/></label><button type="submit">Zapisz aeroby</button></form></div>
 <div class="card"><h2>Historia treningów</h2><div id="trainingEntries"></div><p class="note">Starsze treningi pozostają w historii. Dla nich dane poszczególnych serii mogą być niedostępne.</p></div>
 </div>
-<div class="card training-card"><h2>Aeroby · cel minimum 3 razy w tygodniu</h2><div id="cardioGoal" class="pr">0 / 3</div><form id="cardioForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Rodzaj<select name="activity" id="cardioActivity"></select></label><div class="fields"><label>Czas (min)<input name="minutes" type="number" min="1" max="300" value="30" required/></label><label>Nachylenie bieżni % (opcjonalnie)<input name="incline" type="number" min="0" max="30" step=".5"/></label></div><label>Notatki<input name="notes" maxlength="300"/></label><button type="submit">Zapisz aeroby</button></form><h2 style="margin-top:20px">Historia aerobów</h2><div id="cardioEntries"></div></div><div class="card training-card"><h2>Wykres progresu siłowego</h2><label style="max-width:440px">Ćwiczenie<select id="strengthExercise"></select></label><div id="strengthChart" class="chart-box"></div><div id="strengthStats" class="chart-stat"></div><p class="note">Wykres pokazuje największy zapisany ciężar w danym dniu. Plank zapisuje wyłącznie czas (sekundy), dlatego nie jest wyświetlany na wykresie ciężarów.</p></div>
+<div class="card training-card"><h2>Aeroby · cel minimum 3 razy w tygodniu</h2><div id="cardioGoal" class="pr">0 / 3</div><h2 style="margin-top:20px">Historia aerobów</h2><div id="cardioEntries"></div></div><div class="card training-card"><h2>Wykres progresu siłowego</h2><label style="max-width:440px">Ćwiczenie<select id="strengthExercise"></select></label><div id="strengthChart" class="chart-box"></div><div id="strengthStats" class="chart-stat"></div><p class="note">Wykres pokazuje największy zapisany ciężar w danym dniu. Plank zapisuje wyłącznie czas (sekundy), dlatego nie jest wyświetlany na wykresie ciężarów.</p></div>
 </section>
 <section id="weight" class="panel hidden">
 <div class="card graph-card"><div class="inline"><h2>Wykres wagi</h2><div class="chart-controls" aria-label="Okres wykresu wagi"><button data-period="30" class="secondary active">30 dni</button><button data-period="90" class="secondary">90 dni</button><button data-period="all" class="secondary">Całość</button></div></div><div id="weightChart" class="chart-box"></div><div class="chart-stat" id="weightStats"></div></div>
@@ -202,7 +211,7 @@ function downloadAnalysis(){
 }
 
 function list(container,rows,desc){$(container).innerHTML=rows.length?rows.map(x=>'<div class="item"><div><strong>'+safe(desc(x)[0])+'</strong><br/><small>'+safe(desc(x)[1])+'</small></div><div class="action-row"><button type="button" class="secondary" data-edit="'+safe(x.id)+'">Edytuj</button><button type="button" class="danger" data-delete="'+safe(x.id)+'" aria-label="Usuń wpis">×</button></div></div>').join(''):'<p class="muted">Brak wpisów</p>'}
-function renderFood(){let day=$('foodDate').value||today(),rows=foods.filter(x=>x.day===day);list('foodEntries',rows,x=>[x.name,x.kcal+' kcal · B '+x.protein+' g · T '+x.fat+' g · W '+x.carbs+' g']);$('macroSummary').textContent='Suma: '+rows.reduce((s,x)=>s+Number(x.kcal),0)+' kcal | B: '+Math.round(rows.reduce((s,x)=>s+Number(x.protein),0))+' g'}
+function renderFood(){let day=$('foodDate').value||today(),rows=foods.filter(x=>x.day===day);list('foodEntries',rows,x=>[x.name,x.kcal+' kcal · B '+x.protein+' g · T '+x.fat+' g · W '+x.carbs+' g']);const total=key=>Number(rows.reduce((sum,row)=>sum+Number(row[key]),0).toFixed(1));$('macroSummary').textContent='Suma: '+total('kcal')+' kcal · B: '+total('protein')+' g · W: '+total('carbs')+' g · T: '+total('fat')+' g'}
 function exerciseName(x){return x.split(' — ')[0]}
 let editorOwner=null;
 function priorExercise(name,day){
@@ -215,6 +224,9 @@ function priorExercise(name,day){
 }
 function renderExerciseEditor(){
  const type=$('trainingType').value;
+ display('strengthEditor',type!=='C');
+ display('cardioForm',type==='C');
+ if(type==='C')return;
  const day=$('trainingForm').elements.namedItem('day').value;
  $('exerciseList').innerHTML=exercises[type].map((x,i)=>{
   const name=exerciseName(x),prior=priorExercise(name,day);
@@ -271,7 +283,14 @@ function selectCalendarDay(day,scroll=false){
  form.elements.namedItem('cardio_activity').value=item?.cardio_activity||'treadmill_walk';
  form.elements.namedItem('cardio_minutes').value=item?.cardio_minutes||30;
  form.elements.namedItem('cardio_incline').value=item?.cardio_incline_percent??'';
- if(item?.kind==='A'||item?.kind==='B')$('trainingType').value=item.kind;
+ if(item)$('trainingType').value=item.kind;
+ if(item?.kind==='C'){
+  const cardioForm=$('cardioForm');
+  $('cardioActivity').value=item.cardio_activity||'treadmill_walk';
+  $('cardioActivity').dispatchEvent(new Event('change'));
+  cardioForm.elements.minutes.value=item.cardio_minutes||30;
+  cardioForm.elements.incline.value=item.cardio_incline_percent??'';
+ }
  renderExerciseEditor();
  togglePlannedCardio();renderCalendar();renderSelectedPlan();
  if(scroll&&(item?.kind==='C'))$('selectedPlanDetails').scrollIntoView({behavior:'smooth',block:'center'});
@@ -332,6 +351,87 @@ function resetWeight(){editingWeightId=null;const form=$('weightForm');form.rese
 function editFood(id){const r=foods.find(x=>x.id===id);if(!r)return;editingFoodId=id;const form=$('foodForm');for(const key of ['day','name','kcal','protein','fat','carbs'])form.elements.namedItem(key).value=r[key];$('foodSave').textContent='Zapisz zmiany';display('foodCancel',true);$('foodEditStatus').textContent='Edytujesz: '+r.name;form.scrollIntoView({behavior:'smooth',block:'start'})}
 function editWeight(id){const r=weights.find(x=>x.id===id);if(!r)return;editingWeightId=id;const form=$('weightForm');for(const key of ['day','kg','waist','thigh','biceps'])form.elements.namedItem(key).value=r[key]??'';$('weightSave').textContent='Zapisz zmiany';display('weightCancel',true);$('weightEditStatus').textContent='Edytujesz pomiar z '+r.day;form.scrollIntoView({behavior:'smooth',block:'start'})}
 
+const mealHeadings=/^(?:[iIl1]{1,2}\s+|2\.?\s*)?sniadanie$|^obiad$|^podwieczorek$|^kola[cć][ji]a$/i;
+function parseVikingMenu(text){
+ const meals=[];
+ let parts=null;
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.trim(),heading=line.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  if(mealHeadings.test(heading)){parts=[];continue}
+  if(!parts||!line)continue;
+  if(/^(dodatki|adres dostawy|kontakt z cateringiem)/i.test(line)){parts=null;continue}
+  const kcal=line.match(/(\d+(?:[.,]\d+)?)\s*kcal/i);
+  if(!kcal){parts.push(line);continue}
+  const macro=key=>{
+   const match=line.match(new RegExp('\\b'+key+'\\s*[:.]?\\s*(\\d+(?:[.,]\\d)?)\\s*g\\b','i'));
+   return match?match[1].replace(',','.'):''; 
+  };
+  meals.push({name:parts.join(' '),kcal:kcal[1].replace(',','.'),protein:macro('B'),carbs:macro('W'),fat:macro('T')});
+  parts=null;
+ }
+ return meals;
+}
+const vikingFields=[['kcal','kcal',10000,1],['protein','Białko (g)',1000,0.1],['carbs','Węgle (g)',1000,0.1],['fat','Tłuszcz (g)',1000,0.1]];
+function previewMenu(text){
+ const rows=parseVikingMenu(text);
+ $('vikingRows').innerHTML=rows.map(row=>'<fieldset class="exercise-card stack"><label><input type="checkbox" checked style="width:auto"> Dodaj do historii</label><label>Nazwa<input name="name" required value="'+safe(row.name)+'"></label><div class="fields">'+vikingFields.map(([key,label,max,step])=>'<label>'+label+'<input name="'+key+'" type="number" required min="0" max="'+max+'" step="'+step+'" value="'+safe(row[key])+'"></label>').join('')+'</div></fieldset>').join('');
+ $('vikingStatus').textContent=rows.length?'Odczytane posiłki: '+rows.length+'. Sprawdź nazwy i makro. Puste pola wymagają uzupełnienia.':'Nie odczytano posiłków. Wklej tekst z panelu wraz z nagłówkami posiłków i wartościami kcal, B, W, T.';
+ display('saveMenu',rows.length>0);
+}
+$('vikingDay').value=today();
+$('parseMenu').onclick=()=>previewMenu($('vikingText').value);
+$('vikingText').oninput=()=>{ $('vikingRows').replaceChildren(); display('saveMenu',false); };
+$('vikingRows').onchange=e=>{
+ if(e.target.type==='checkbox')for(const input of e.target.closest('fieldset').querySelectorAll('input:not([type=checkbox])'))input.disabled=!e.target.checked;
+};
+$('vikingImage').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const owner=user?.id;
+ let worker;
+ for(const control of [e.target,$('parseMenu'),$('vikingText')])control.disabled=true;
+ $('vikingRows').replaceChildren();display('saveMenu',false);
+ $('vikingStatus').textContent='Odczytuję zrzut na Twoim urządzeniu…';
+ try{
+  if(!window.Tesseract)await new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+   script.onload=resolve;script.onerror=reject;document.head.append(script);
+  });
+  worker=await window.Tesseract.createWorker('pol');
+  await worker.setParameters({tessedit_pageseg_mode:'6'});
+  const {data}=await worker.recognize(file);
+  if(user?.id===owner)previewMenu(data.text);
+ }catch{ $('vikingStatus').textContent='Odczyt zrzutu się nie udał. Skopiuj tekst z panelu lub zdjęcia i wklej go powyżej.'; }
+ finally{
+  for(const control of [e.target,$('parseMenu'),$('vikingText')])control.disabled=false;
+  e.target.value='';if(worker)await worker.terminate();
+ }
+};
+$('vikingForm').onsubmit=e=>{
+ e.preventDefault();
+ const button=$('saveMenu');if(button.disabled)return;
+ const day=$('vikingDay').value,owner=user.id;
+ const rows=Array.from($('vikingRows').children).filter(field=>field.querySelector('[type=checkbox]').checked).map(field=>{
+  const row={user_id:owner,day,name:field.elements.namedItem('name').value.trim()};
+  for(const [key] of vikingFields)row[key]=Number(field.elements[key].value);
+  return row;
+ });
+ if(!rows.length||rows.some(row=>!row.name)){ $('vikingStatus').textContent='Wybierz przynajmniej jeden posiłek i sprawdź nazwy.';return; }
+ button.disabled=true;
+ action(async()=>{
+  const existing=await db.from('fit_food').select('name,kcal,protein,carbs,fat').eq('user_id',owner).eq('day',day);
+  if(existing.error)throw existing.error;
+  const fresh=rows.filter(row=>!existing.data.some(old=>old.name===row.name&&vikingFields.every(([key])=>Number(old[key])===row[key])));
+  if(fresh.length){
+   const {error}=await db.from('fit_food').insert(fresh);
+   if(error)throw error;
+  }
+  $('foodDate').value=day;
+  $('vikingRows').replaceChildren();display('saveMenu',false);
+  $('vikingStatus').textContent='Dodano: '+fresh.length+'. Już w historii: '+(rows.length-fresh.length)+'.';
+  await refresh();
+ }).finally(()=>{button.disabled=false});
+};
 for(const id of ['foodForm','trainingForm','weightForm','scheduleForm','cardioForm'])$(id).querySelector('[name=day]').value=today();$('foodDate').value=today();$('finishActivity').innerHTML=cardioOptions;$('cardioActivity').innerHTML=cardioOptions;$('plannedCardioActivity').innerHTML=cardioOptions;$('finishActivity').value='treadmill_walk';renderExerciseEditor();$('finishEnabled').onchange=()=>display('finishFields',$('finishEnabled').checked);
 for(const [selection,incline] of [['finishActivity','finishIncline'],['cardioActivity','cardioForm']])$(selection).onchange=()=>{
  const inp=incline==='cardioForm'?$('cardioForm').elements.namedItem('incline'):$(incline);
@@ -384,7 +484,7 @@ $('trainingForm').onsubmit=e=>{e.preventDefault();action(async()=>{
  await refresh();show('success','Zapisano trening: '+rows.length+' serii'+(fin?' i '+fin.minutes+' min aerobów':'')+'.');form.reset();form.elements.namedItem('day').value=today();display('finishFields',false);renderExerciseEditor();
  })};
 function readIncline(activity,value){if(value===''||value==null)return null;if(!['treadmill_run','treadmill_walk'].includes(activity))throw Error('Nachylenie można ustawić tylko dla bieżni.');const x=Number(value);if(!Number.isFinite(x)||x<0||x>30)throw Error('Nachylenie musi mieścić się w zakresie 0–30%.');return x}
-$('cardioForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new FormData(e.target),minutes=Number(f.get('minutes')),activity=String(f.get('activity'));if(!Number.isInteger(minutes)||minutes<1||minutes>300)throw Error('Podaj czas 1–300 minut.');const row={day:f.get('day'),activity,minutes,incline_percent:readIncline(activity,f.get('incline')),notes:String(f.get('notes')||'')};await insert('fit_cardio',row);e.target.reset();e.target.elements.namedItem('day').value=today();e.target.elements.namedItem('minutes').value=30})};
+$('cardioForm').onsubmit=e=>{e.preventDefault();action(async()=>{const f=new FormData(e.target),minutes=Number(f.get('minutes')),activity=String(f.get('activity'));if(!Number.isInteger(minutes)||minutes<1||minutes>300)throw Error('Podaj czas 1–300 minut.');const row={day:f.get('day'),activity,minutes,incline_percent:readIncline(activity,f.get('incline')),notes:String(f.get('notes')||'')};await insert('fit_cardio',row);e.target.reset();e.target.elements.namedItem('day').value=today();e.target.elements.namedItem('minutes').value=30;$('cardioActivity').dispatchEvent(new Event('change'))})};
 $('cardioEntries').onclick=e=>{const id=e.target.closest('[data-cardio-edit],[data-cardio-delete]')?.dataset.cardioEdit||e.target.closest('[data-cardio-delete]')?.dataset.cardioDelete;if(!id)return;const r=cardio.find(c=>c.id===id);if(!r)return;
 if(e.target.closest('[data-cardio-delete]')){if(!confirm('Usunąć wpis aerobów?'))return;action(async()=>{const {error}=await db.from('fit_cardio').delete().eq('id',id).eq('user_id',user.id);if(error)throw error;await refresh()});return}
 const minutes=prompt('Czas aerobów (minuty)',r.minutes);if(minutes===null)return;const n=Number(minutes);if(!Number.isInteger(n)||n<1||n>300){show('error','Podaj czas 1–300 minut.');return}action(()=>update('fit_cardio',id,{minutes:n}))};
