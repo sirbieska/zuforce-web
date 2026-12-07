@@ -7,6 +7,13 @@ body{background:radial-gradient(ellipse at 93% 0%,#4a2347 0,transparent 39rem),#
 .top::after{content:"";position:absolute;pointer-events:none;right:12%;bottom:-38px;width:110px;height:110px;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffb38a 5px 13px);opacity:.36}
 .top>*{z-index:1}.top h1{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.045em;margin:.15em 0;font-style:italic}.brand{color:#ffd3a9}.card,.exercise-card{background:#1c2032;border-color:#43445b}.exercise-card{border-left:3px solid #fa91ac}.card h2{color:#fff0df}.tabbar button.active,button[type=submit]{background:#8ae7c8;color:#101a21}.sets{align-items:end}.sets label{font-variant-numeric:tabular-nums}.sets input{background:#111627;color:#fff}.exercise-card .note{color:#acdfd6;margin:5px 0 12px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffb78f;outline-offset:2px}
 @media(max-width:600px){.shell{padding:12px 10px 40px}.card{padding:14px}.sets{display:grid;grid-template-columns:3.3rem repeat(2,minmax(0,1fr));gap:7px}.sets input{font-size:16px}.tabbar{gap:4px}.tabbar button{padding:10px 7px}}
+
+#exerciseGuide{width:min(92vw,510px);max-height:90dvh;overflow:auto;background:#182537;color:#eef5fc;border:1px solid #405263;border-radius:16px;padding:18px}
+#exerciseGuide::backdrop{background:rgba(2,8,16,.78)}
+#guidePicture{aspect-ratio:3/2;background-color:#101821;background-size:200% 100%;background-repeat:no-repeat;border-radius:12px}
+#exerciseGuide .inline{align-items:center;justify-content:space-between}
+#guideLoadError:empty{display:none}
+.exercise-card [data-show-guide]{display:block;margin:8px 0;padding:8px 12px}
 </style></head><body><main class="shell">
 <header class="top"><div><div class="brand">ZUFORCE FIT</div><h1>Moja transformacja</h1><div class="muted">112 → 90 kg · powrót do formy</div></div><button id="logout" class="secondary hidden">Wyloguj</button></header>
 <div id="setup" class="card auth hidden"><h2>Konfiguracja prywatnej aplikacji</h2><p>Brakuje połączenia z Supabase. Skonfiguruj adres projektu i klucz publikowalny w pliku <code>/fit/config.js</code>, a następnie uruchom skrypt SQL z repozytorium.</p><p class="note">Do przeglądarki nigdy nie dodawaj klucza service_role ani sekretów.</p></div>
@@ -58,6 +65,12 @@ body{background:radial-gradient(ellipse at 93% 0%,#4a2347 0,transparent 39rem),#
 <div class="card graph-card"><h2>Raport dla ChatGPT</h2><p>Wygeneruj plik z wybranego okresu, a następnie prześlij go w rozmowie. Raport zawiera dzienne sumy żywienia, pomiary, szczegóły wykonanych ćwiczeń i Twoje notatki.</p><div class="analysis-actions"><button type="button" id="exportAnalysis"><span aria-hidden="true">↓ </span>Pobierz raport Markdown (.md)</button></div><p class="note">Eksport powstaje lokalnie w przeglądarce. Nic nie jest automatycznie wysyłane do ChatGPT. Przed udostępnieniem sprawdź treść notatek — mogą zawierać dane prywatne.</p></div>
 </section>
 </div></main>
+<dialog id="exerciseGuide" aria-labelledby="guideTitle"><div class="stack">
+<div class="inline"><h2 id="guideTitle"></h2><button id="guideClose" type="button" class="secondary" autofocus>Zamknij</button></div>
+<label id="guideVariants">Wariant ćwiczenia<select id="guideVariant"></select></label>
+<div id="guidePicture" role="img"></div><p id="guideLoadError" role="status"></p>
+<div id="guideControls" class="action-row"><button id="guidePlay" type="button" class="secondary">Pauza</button><button id="guideNext" type="button" class="secondary">Następne ujęcie</button></div>
+<p id="guideCue"></p><small class="muted">Zdjęcia: Free Exercise DB</small></div></dialog>
 <script src="/fit/config.js"></script>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -232,6 +245,79 @@ function priorExercise(name,day){
  }
  return null;
 }
+const movements={
+ Leg_Press:['Suwnica','Oprzyj plecy o oparcie i ustaw całe stopy na platformie. Ugnij kolana w kierunku palców, po czym wypchnij platformę, utrzymując biodra na siedzisku.'],
+ Goblet_Squat:['Przysiad z hantlem przy klatce','Trzymaj hantel przy klatce piersiowej. Zejdź do przysiadu, prowadząc kolana w kierunku palców. Wstań, opierając się na całych stopach.'],
+ 'Barbell_Bench_Press_-_Medium_Grip':['Wyciskanie sztangi na ławce płaskiej','Oprzyj stopy o podłoże i ustabilizuj łopatki na ławce. Opuść sztangę w kierunku klatki piersiowej, następnie wypchnij ją w górę.'],
+ 'Wide-Grip_Lat_Pulldown':['Ściąganie drążka do klatki','Usiądź z udami pod poduszkami. Prowadź łokcie w dół, ściągając drążek przed sobą w stronę górnej części klatki. Powoli wyprostuj ramiona.'],
+ Romanian_Deadlift:['Martwy ciąg rumuński ze sztangą','Zacznij w pozycji stojącej, z lekko ugiętymi kolanami. Cofaj biodra i prowadź sztangę blisko nóg. Gdy poczujesz napięcie z tyłu ud, wyprostuj biodra i wróć do stania.'],
+ Dumbbell_Shoulder_Press:['Wyciskanie hantli siedząc','Oprzyj plecy, trzymaj hantle na wysokości barków. Wypchnij je nad głowę i spokojnie opuść do pozycji początkowej.'],
+ Dumbbell_Bicep_Curl:['Uginanie przedramion z hantlami','Trzymaj łokcie przy tułowiu. Zegnij jedno przedramię, obracając dłoń ku górze. Powoli opuść hantel i powtórz drugą ręką.'],
+ Triceps_Pushdown:['Prostowanie ramion na wyciągu','Stań przodem do wyciągu i trzymaj łokcie przy bokach. Wyprostuj przedramiona, naciskając uchwyt w dół. Kontroluj jego powrót.'],
+ Plank:['Plank na przedramionach','Ustaw łokcie pod barkami i oprzyj stopy na palcach. Napnij brzuch i pośladki. Utrzymaj głowę, tułów i nogi w jednej linii przez czas serii, oddychając swobodnie.'],
+ Seated_Cable_Rows:['Wiosłowanie na wyciągu siedząc','Usiądź stabilnie i chwyć uchwyt. Prowadź łokcie w tył, przyciągając uchwyt do brzucha. Powoli oddal dłonie, utrzymując stabilny tułów.'],
+ Incline_Dumbbell_Press:['Wyciskanie hantli na ławce skośnej','Oprzyj plecy o skośną ławkę i ustaw hantle po bokach górnej części klatki. Wypchnij je w górę, a następnie spokojnie opuść.'],
+ Seated_Leg_Curl:['Uginanie nóg na maszynie siedząc','Dopasuj siedzisko tak, by kolana znalazły się na wysokości osi maszyny. Zegnij kolana, ciągnąc wałek piętami pod siedzisko. Powoli wróć do startu.'],
+ Side_Lateral_Raise:['Unoszenie hantli bokiem','Stań stabilnie z hantlami przy bokach. Przy lekko ugiętych łokciach unieś ręce bokiem do wysokości barków. Opuść je spokojnie.'],
+ Hammer_Curls:['Uginanie młotkowe','Trzymaj hantle z kciukami skierowanymi do przodu. Unieś jeden hantel, zginając łokieć i zachowując ten sam chwyt. Opuść i zmień stronę.'],
+ Standing_Dumbbell_Triceps_Extension:['Prostowanie ramion z hantlem nad głową','Trzymaj jeden hantel oburącz nad głową. Zegnij łokcie, opuszczając hantel za głowę, następnie wyprostuj ramiona. Utrzymuj stabilny tułów.'],
+ Dead_Bug:['Dead bug','Połóż się na plecach, unieś ręce i ugnij nogi pod kątem prostym. Powoli oddal jedną nogę i przeciwną rękę, utrzymując lędźwie przy podłożu. Wróć i zmień stronę.']
+};
+const exerciseGuides={
+ 'Suwnica / goblet squat':['Leg_Press','Goblet_Squat'],
+ 'Wyciskanie na klatkę':['Barbell_Bench_Press_-_Medium_Grip'],
+ 'Ściąganie drążka':['Wide-Grip_Lat_Pulldown'],
+ 'Martwy ciąg rumuński':['Romanian_Deadlift'],
+ 'Wyciskanie hantli na barki':['Dumbbell_Shoulder_Press'],
+ 'Uginanie przedramion (biceps)':['Dumbbell_Bicep_Curl'],
+ 'Prostowanie na wyciągu (triceps)':['Triceps_Pushdown'],
+ 'Plank':['Plank'],
+ 'Przysiady z hantlem':['Goblet_Squat'],
+ 'Wiosłowanie siedząc':['Seated_Cable_Rows'],
+ 'Wyciskanie hantli skos':['Incline_Dumbbell_Press'],
+ 'Uginanie nóg':['Seated_Leg_Curl'],
+ 'Unoszenie hantli bokiem':['Side_Lateral_Raise'],
+ 'Uginanie młotkowe (biceps)':['Hammer_Curls'],
+ 'Prostowanie ramion (triceps)':['Standing_Dumbbell_Triceps_Extension'],
+ 'Dead bug':['Dead_Bug']
+};
+const guide=$('exerciseGuide'),picture=$('guidePicture');
+let guideTimer=null,guideFrame=0;
+function showGuideFrame(n){
+ guideFrame=n;
+ picture.style.backgroundPosition=n?'100% center':'0% center';
+}
+function pauseGuide(){
+ clearInterval(guideTimer);guideTimer=null;$('guidePlay').textContent='Odtwórz';
+}
+function playGuide(){
+ pauseGuide();$('guidePlay').textContent='Pauza';
+ guideTimer=setInterval(()=>showGuideFrame(1-guideFrame),1300);
+}
+function selectGuide(id){
+ const [title,cue]=movements[id],hold=id==='Plank';
+ pauseGuide();showGuideFrame(0);
+ $('guideTitle').textContent=title;$('guideCue').textContent=cue;
+ picture.dataset.guideImage=id;picture.setAttribute('aria-label',title);
+ display('guideControls',!hold);
+ if(!hold&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playGuide();
+}
+$('exerciseList').addEventListener('click',event=>{
+ const button=event.target.closest('[data-show-guide]');if(!button)return;
+ const ids=exerciseGuides[button.dataset.showGuide];if(!ids)return;
+ if(!$('guidePhotos')){
+  const link=document.createElement('link');link.id='guidePhotos';link.rel='stylesheet';link.href='/fit/exercise-photos.css';
+  link.onerror=()=>{link.remove();$('guideLoadError').textContent='Zdjęcia są chwilowo niedostępne. Otwórz pokaz ponownie, aby spróbować jeszcze raz.'};
+  document.head.append(link);
+ }
+ $('guideLoadError').textContent='';
+ $('guideVariant').innerHTML=ids.map(id=>'<option value="'+safe(id)+'">'+safe(movements[id][0])+'</option>').join('');
+ display('guideVariants',ids.length>1);guide.showModal();selectGuide(ids[0]);
+});
+$('guideVariant').onchange=e=>selectGuide(e.target.value);
+$('guidePlay').onclick=()=>guideTimer?pauseGuide():playGuide();
+$('guideNext').onclick=()=>{pauseGuide();showGuideFrame(1-guideFrame)};
+$('guideClose').onclick=()=>guide.close();guide.addEventListener('close',pauseGuide);
 function renderExerciseEditor(){
  const type=$('trainingType').value;
  display('strengthEditor',type!=='C');
@@ -247,7 +333,7 @@ function renderExerciseEditor(){
     (name==='Dead bug'?'':field('Ciężar (kg)','weight',row?.weight_kg,0,1000,'any'))+field('Powtórzenia','reps',row?.repetitions,1,200,1);
    return '<div class="sets"><span>Seria '+n+'</span>'+fields+'</div>';
   }).join('');
-  return '<div class="exercise-card" data-exercise="'+i+'"><strong>'+safe(x)+'</strong>'+(prior?'<p class="note">Poprzednio · '+safe(prior.day)+'</p>':'')+rows+'</div>';
+  return '<div class="exercise-card" data-exercise="'+i+'"><strong>'+safe(x)+'</strong><button type="button" class="secondary" data-show-guide="'+safe(name)+'">▶ Pokaż ćwiczenie</button>'+(prior?'<p class="note">Poprzednio · '+safe(prior.day)+'</p>':'')+rows+'</div>';
  }).join('');
 }
 function renderTraining(){
