@@ -15,7 +15,7 @@ body{background:radial-gradient(ellipse at 93% 0%,#4a2347 0,transparent 39rem),#
 #guideLoadError:empty{display:none}
 .exercise-card [data-show-guide]{display:block;margin:8px 0;padding:8px 12px}
 @media(max-width:700px){.tabs.tabbar{display:flex;flex-wrap:wrap}.tabs.tabbar button{flex:1 0 auto;min-height:44px}}
-</style></head><body><main class="shell">
+#reportDialog{width:min(94vw,720px);max-height:88dvh;overflow:auto;background:#182537;color:#eef5fc;border:1px solid #405263;border-radius:16px;padding:20px}#reportDialog::backdrop{background:#07101bd9}#reportDialog header{align-items:center;justify-content:space-between}#reportResult{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}</style></head><body><main class="shell">
 <header class="top"><div><div class="brand">ZUFORCE FIT</div><h1>Moja transformacja</h1><div class="muted">112 → 90 kg · powrót do formy</div></div><button id="logout" class="secondary hidden">Wyloguj</button></header>
 <div id="setup" class="card auth hidden"><h2>Konfiguracja prywatnej aplikacji</h2><p>Brakuje połączenia z Supabase. Skonfiguruj adres projektu i klucz publikowalny w pliku <code>/fit/config.js</code>, a następnie uruchom skrypt SQL z repozytorium.</p><p class="note">Do przeglądarki nigdy nie dodawaj klucza service_role ani sekretów.</p></div>
 <div id="auth" class="card auth hidden"><h2>Zaloguj się</h2><p class="muted">Prywatny dziennik żywienia, ćwiczeń i wagi.</p><form id="loginForm" class="stack"><label>E-mail<input name="email" type="email" autocomplete="email" required /></label><label>Hasło<input name="password" type="password" autocomplete="current-password" required minlength="8" /></label><button type="submit">Zaloguj</button></form><p class="note">Rejestracja publiczna jest wyłączona. Konto tworzy administrator Supabase.</p></div>
@@ -58,13 +58,14 @@ body{background:radial-gradient(ellipse at 93% 0%,#4a2347 0,transparent 39rem),#
 <div class="card graph-card"><h2>Zmiany obwodów ciała</h2><div class="chart-controls" aria-label="Wybór obwodu"><button data-metric="waist" class="secondary active">Pas</button><button data-metric="thigh" class="secondary">Udo</button><button data-metric="biceps" class="secondary">Biceps</button></div><div id="measurementChart" class="chart-box"></div><div class="chart-stat" id="measurementStats"></div></div>
 <div class="split"><div class="card"><h2>Zapisz pomiar</h2><form id="weightForm" class="stack"><label>Data<input name="day" type="date" required/></label><label>Waga (kg)<input name="kg" type="number" min="30" max="400" step=".1" required/></label><label>Obwód pasa (cm, opcjonalnie)<input name="waist" type="number" min="30" max="250" step=".1"/></label><label>Obwód uda (cm, opcjonalnie)<input name="thigh" type="number" min="20" max="150" step=".1"/></label><label>Obwód bicepsa (cm, opcjonalnie)<input name="biceps" type="number" min="15" max="100" step=".1"/></label><button id="weightSave">Zapisz pomiar</button><button id="weightCancel" type="button" class="secondary hidden">Anuluj edycję</button><div id="weightEditStatus" class="edit-status"></div></form></div><div class="card"><h2>Historia wagi</h2><div id="weightEntries"></div><p class="note">Waż się rano w podobnych warunkach. Obwody mierz zawsze w tych samych miejscach, bez napinania mięśni. Każdy zapis automatycznie aktualizuje wykresy.</p></div></div></section>
 <section id="analysis" class="panel hidden">
-<div class="card"><div class="inline"><div><h2>Analiza postępów</h2><p class="note">Podsumowanie bazuje na Twoich zapisach w Supabase. To analiza danych, a nie automatyczna porada medyczna ani trener AI.</p></div><div class="chart-controls" aria-label="Okres analizy"><button type="button" class="active" data-analysis-days="7">7 dni</button><button type="button" class="secondary" data-analysis-days="14">14 dni</button><button type="button" class="secondary" data-analysis-days="30">30 dni</button></div></div><p id="analysisRange" class="muted"></p><div id="analysisTiles" class="analysis-grid"></div><p id="analysisCoverage" class="note"></p></div>
+<div class="card"><div class="inline"><div><h2>Analiza postępów</h2><p class="note">Podsumowanie bazuje na Twoich zapisach w Supabase. Wybierz okres, aby zobaczyć wyniki i wygenerować podsumowanie.</p></div><div class="chart-controls" aria-label="Okres analizy"><button type="button" class="active" data-analysis-days="7">7 dni</button><button type="button" class="secondary" data-analysis-days="14">14 dni</button><button type="button" class="secondary" data-analysis-days="30">30 dni</button></div></div><p id="analysisRange" class="muted"></p><div id="analysisTiles" class="analysis-grid"></div><p id="analysisCoverage" class="note"></p></div>
 <div class="card graph-card"><h2>Trend masy ciała</h2><div id="analysisWeightChart" class="chart-box"></div><div id="analysisWeightStats" class="chart-stat"></div></div>
 <div class="card graph-card"><h2>Progres siłowy</h2><div id="analysisStrength" class="analysis-table"></div></div>
 <div class="card graph-card"><h2>Zmiany wagi i obwodów</h2><div id="analysisMeasurements"></div></div>
 <div class="card graph-card"><h2>Wnioski z danych</h2><div id="analysisInsights" class="stack"></div><p class="note">Przy niewielkiej liczbie wpisów rekomendacje są ograniczone. Zmiany planu podejmujesz samodzielnie.</p></div>
 <div class="card graph-card"><h2>Notatki z treningów</h2><div id="analysisNotes" class="analysis-notes"></div></div>
-<div class="card graph-card"><h2>Raport dla ChatGPT</h2><p>Wygeneruj plik z wybranego okresu, a następnie prześlij go w rozmowie. Raport zawiera dzienne sumy żywienia, pomiary, szczegóły wykonanych ćwiczeń i Twoje notatki.</p><div class="analysis-actions"><button type="button" id="exportAnalysis"><span aria-hidden="true">↓ </span>Pobierz raport Markdown (.md)</button></div><p class="note">Eksport powstaje lokalnie w przeglądarce. Nic nie jest automatycznie wysyłane do ChatGPT. Przed udostępnieniem sprawdź treść notatek — mogą zawierać dane prywatne.</p></div>
+<div class="card graph-card"><h2>Podsumowanie raportu</h2><p>Analiza AI obejmie wagę, posiłki, treningi i Twoje notatki z wybranego okresu. Kliknięcie „Analizuj raport” wysyła te dane do OpenAI.</p><div class="analysis-actions"><button type="button" id="analyzeReport">Analizuj raport</button><button type="button" class="secondary" id="exportAnalysis">Pobierz raport (.md)</button></div></div>
+<dialog id="reportDialog" aria-labelledby="reportTitle"><header class="inline"><h2 id="reportTitle">Podsumowanie raportu</h2><button type="button" class="secondary" id="closeReport" autofocus>Zamknij</button></header><p class="muted" id="reportRange"></p><div id="reportResult" role="status"></div></dialog>
 </section>
 </div></main>
 <dialog id="exerciseGuide" aria-labelledby="guideTitle"><div class="stack">
@@ -111,7 +112,7 @@ function renderQuickMeals(){
 function show(n,msg){$('notice').innerHTML='';if(!msg)return;let e=document.createElement('div');e.className=n;e.textContent=msg;$('notice').appendChild(e)}
 function safe(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function display(id,yes){$(id).classList.toggle('hidden',!yes)}
-function switchView(){display('auth',!user&&valid);display('setup',!valid);display('dashboard',!!user);display('logout',!!user);if(user)refresh()}
+function switchView(){if(reportDialog.open&&reportDialog.dataset.owner!==user?.id)reportDialog.close();display('auth',!user&&valid);display('setup',!valid);display('dashboard',!!user);display('logout',!!user);if(user)refresh()}
 async function action(task){try{show('','');await task()}catch(e){show('error',e.message||'Nie udało się zapisać danych')}}
 async function loadFavorites(owner){
  const rows=[];
@@ -121,7 +122,8 @@ async function loadFavorites(owner){
   rows.push(...data);if(data.length<500)return rows;
  }
 }
-async function refresh(){const owner=user.id;const [f,w,t,e,p,c,meals]=await Promise.all([db.from('fit_food').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(500),db.from('fit_weight').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(365),db.from('fit_training').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(200),db.from('fit_exercise_sets').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(2000),db.from('fit_schedule').select('*').eq('user_id',user.id).order('day',{ascending:true}).limit(500),db.from('fit_cardio').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(500),loadFavorites(owner)]);if(user?.id!==owner)return;favorites=meals;for(const q of [f,w,t,e,p,c])if(q.error)throw q.error;foods=f.data;weights=w.data;trainings=t.data;sets=e.data;schedule=p.data;cardio=c.data;render();if(editorOwner!==owner){renderExerciseEditor();editorOwner=owner}}
+let loadedFitOwner=null;
+async function refresh(){const owner=user.id;const [f,w,t,e,p,c,meals]=await Promise.all([db.from('fit_food').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(500),db.from('fit_weight').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(365),db.from('fit_training').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(200),db.from('fit_exercise_sets').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(2000),db.from('fit_schedule').select('*').eq('user_id',user.id).order('day',{ascending:true}).limit(500),db.from('fit_cardio').select('*').eq('user_id',user.id).order('day',{ascending:false}).limit(500),loadFavorites(owner)]);if(user?.id!==owner)return;favorites=meals;for(const q of [f,w,t,e,p,c])if(q.error)throw q.error;loadedFitOwner=owner;foods=f.data;weights=w.data;trainings=t.data;sets=e.data;schedule=p.data;cardio=c.data;render();if(editorOwner!==owner){renderExerciseEditor();editorOwner=owner}}
 function render(){const day=today(),todayFood=foods.filter(x=>x.day===day),kcal=todayFood.reduce((s,x)=>s+Number(x.kcal),0),protein=todayFood.reduce((s,x)=>s+Number(x.protein),0);$('kcalNow').textContent=Math.round(kcal)+' kcal';$('proteinNow').textContent=Math.round(protein)+' g';$('kcalBar').style.width=Math.min(100,kcal/2300*100)+'%';$('weightNow').textContent=(weights[0]?.kg||112)+' kg';renderDashboard();renderFood();renderTraining();renderWeight();renderAnalysis();renderQuickMeals()}
 function renderDashboard(){
  const latest=weights[0]?Number(weights[0].kg):null,diff=latest===null?0:112-latest,percent=Math.max(0,Math.min(100,100*diff/22));
@@ -188,7 +190,7 @@ function renderAnalysis(){
  if(a.ws.length<2)insights.push('Do oceny zmiany wagi w tym okresie potrzebne są przynajmniej dwa pomiary.');
  if(a.cs.length>0)insights.push('Wykonałeś '+a.cs.length+' sesji aerobowych w '+a.cardioDays.size+' dniach, łącznie '+a.cs.reduce((n,x)=>n+Number(x.minutes),0)+' minut.');
  const notes=[...a.ts.filter(x=>x.notes?.trim()).map(x=>({day:x.day,title:'FBW '+x.kind,text:x.notes})),...a.cs.filter(x=>x.notes?.trim()).map(x=>({day:x.day,title:cardioTypes[x.activity]||'Aeroby',text:x.notes}))].sort((a,b)=>b.day.localeCompare(a.day));
- if(notes.length)insights.push('Masz '+notes.length+' notatek z aktywności. Ich interpretację i zalecenia treningowe możesz uzyskać po pobraniu raportu i przesłaniu go do ChatGPT.');
+ if(notes.length)insights.push('Masz '+notes.length+' notatek z aktywności. Ich interpretację i zalecenia treningowe możesz uzyskać w podsumowaniu AI.');
  $('analysisInsights').innerHTML=insights.map(x=>'<div class="analysis-hint">'+safe(x)+'</div>').join('')||'<div class="analysis-hint">Zbieraj regularnie dane, żeby uzyskać bardziej wiarygodne wnioski.</div>';
  $('analysisNotes').innerHTML=notes.map(n=>'<div class="item"><strong>'+safe(n.day+' · '+n.title)+'</strong><p>'+safe(n.text)+'</p></div>').join('')||'<p class="muted">Brak notatek w wybranym okresie.</p>';
 }
@@ -718,6 +720,41 @@ $('foodDate').onchange=renderFood;$('trainingType').onchange=()=>{if(editingCard
 document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{chartPeriod=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));renderWeight()});
 document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{chartMetric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.classList.toggle('active',x===b));renderWeight()});
 $('exportAnalysis').onclick=downloadAnalysis;
+let reportRequest=null;
+const reportDialog=$('reportDialog');
+$('closeReport').onclick=()=>reportDialog.close();
+reportDialog.onclose=()=>{
+ reportRequest?.abort();
+ reportRequest=null;
+ $('reportResult').textContent='';
+};
+$('analyzeReport').onclick=async()=>{
+ const a=analysisData(),owner=user?.id;
+ if(!owner||reportDialog.open)return;
+ reportDialog.dataset.owner=owner;
+ reportDialog.showModal();
+ $('reportRange').textContent=a.start+' – '+a.end;
+ const output=$('reportResult');
+ if(loadedFitOwner!==owner){output.textContent='Poczekaj na załadowanie dziennika i spróbuj ponownie.';return}
+ if(!a.ws.length&&!a.ts.length&&!a.fs.length&&!a.cs.length){
+  output.textContent='Brak wpisów w wybranym okresie. Wybierz dłuższy okres lub dodaj dane.';
+  return;
+ }
+ const controller=new AbortController();
+ reportRequest=controller;
+ output.textContent='Przygotowuję analizę…';
+ try{
+  const report=buildAnalysisReport();
+  const {data,error}=await db.auth.getSession();
+  if(error||data.session?.user.id!==owner)throw Error('Sesja wygasła. Zaloguj się ponownie.');
+  const response=await fetch('/.netlify/functions/fit-analysis',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({report}),signal:controller.signal});
+  const result=await response.json();
+  if(!response.ok||!result.summary)throw Error(result.error||'Nie udało się przygotować analizy.');
+  if(reportRequest===controller&&user?.id===owner)output.textContent=result.summary;
+ }catch(error){
+  if(reportRequest===controller&&user?.id===owner&&!controller.signal.aborted)output.textContent=error instanceof SyntaxError?'Usługa analizy jest chwilowo niedostępna.':error.message;
+ }
+};
 document.querySelectorAll('[data-analysis-days]').forEach(b=>b.onclick=()=>{analysisDays=Number(b.dataset.analysisDays);document.querySelectorAll('[data-analysis-days]').forEach(x=>{x.classList.toggle('active',x===b);x.classList.toggle('secondary',x!==b)});renderAnalysis()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
 for(const [container,table] of [['foodEntries','fit_food'],['trainingEntries','fit_training'],['weightEntries','fit_weight']])$(container).onclick=e=>{
