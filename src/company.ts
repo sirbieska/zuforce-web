@@ -9,7 +9,7 @@ export const company = {
   url: 'https://zuforce.pl',
 
   // TODO: pełna nazwa działalności dokładnie jak w CEIDG, np. „ZuForce Jan Kowalski”.
-  legalName: '',
+  legalName: 'ZuForce Piotr Biesiadecki',
   // TODO: NIP (10 cyfr, bez myślników).
   nip: '',
   // TODO: REGON (9 cyfr) – opcjonalny, ale zalecany.
