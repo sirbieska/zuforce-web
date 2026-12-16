@@ -385,7 +385,7 @@ export default function AuditPage() {
       </main>
       <footer className="audit-footer"><div className="container audit-footer-inner">
         <span>© {new Date().getFullYear()} ZuForce · Strony, które robią różnicę</span>
-        <div><a href="/">Strona główna</a><a href="/brief">Brief projektowy</a><a href="mailto:sirbieska@gmail.com">Kontakt</a></div>
+        <div><a href="/">Strona główna</a><a href="/brief">Brief projektowy</a><a href="mailto:sirbieska@gmail.com">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a></div>
       </div></footer>
     </div>
   );

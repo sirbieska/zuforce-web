@@ -1,4 +1,31 @@
+# zuforce.pl — dostęp dla wyszukiwarek i narzędzi AI.
+# Treść stron jest prerenderowana, więc boty bez JavaScriptu widzą pełny tekst.
+
 User-agent: *
 Allow: /
+# Prywatne aplikacje, API i strony okolicznościowe – bez indeksowania.
+Disallow: /api/
+Disallow: /fit/
+Disallow: /abriso/
+Disallow: /kyriba/
+Disallow: /mikolajki/
+
+# Narzędzia AI – jawnie dozwolone (odpowiedzi w ChatGPT, Claude, Perplexity, Gemini).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /fit/
+Disallow: /abriso/
+Disallow: /kyriba/
+Disallow: /mikolajki/
 
 Sitemap: https://zuforce.pl/sitemap.xml

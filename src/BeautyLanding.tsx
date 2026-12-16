@@ -168,7 +168,7 @@ function LeadForm() {
         </div>
         <label className="beauty-form-consent">
           <input type="checkbox" name="zgoda" required/>
-          <span>Wyrażam zgodę na kontakt w celu odpowiedzi na moje zapytanie. Dane wykorzystamy do obsługi zgłoszenia. *</span>
+          <span>Wyrażam zgodę na kontakt w celu odpowiedzi na moje zapytanie. Dane wykorzystamy do obsługi zgłoszenia, zgodnie z <a href="/polityka-prywatnosci" target="_blank" rel="noopener">polityką prywatności</a>. *</span>
         </label>
         <button className="beauty-submit" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'Wysyłamy zapytanie…' : 'Poproś o indywidualną propozycję'}
@@ -379,7 +379,7 @@ export default function BeautyLanding() {
       </div>
       <div className="beauty-container beauty-footer-bottom">
         <span>© {new Date().getFullYear()} ZuForce · Chełm / cała Polska</span>
-        <div><a href="/">Strona główna</a><a href="/audyt">Audyt WWW</a><a href="/brief">Brief</a><a href="mailto:sirbieska@gmail.com">Kontakt</a></div>
+        <div><a href="/">Strona główna</a><a href="/audyt">Audyt WWW</a><a href="/brief">Brief</a><a href="mailto:sirbieska@gmail.com">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a></div>
       </div>
     </footer>
     <a className="beauty-floating-back" href="/" title="Wróć na stronę ZuForce" aria-label="Wróć na stronę główną ZuForce">

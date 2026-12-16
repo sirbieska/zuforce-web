@@ -1,17 +1,31 @@
-# ZuForce Interactive v0.3 — Cinematic Hero 3D
+# ZuForce — zuforce.pl
+
+Vite + React 19. Strony są **prerenderowane przy budowaniu (SSG)**: pełna treść jest w HTML,
+więc Google i narzędzia AI widzą ją bez JavaScriptu, a React w przeglądarce tylko ją „ożywia” (hydracja).
 
 ## Start
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev      # tryb deweloperski (bez prerenderingu)
+npm run build    # build produkcyjny + prerendering wszystkich podstron
+npm run preview  # podgląd builda; testuj adresy z ukośnikiem, np. /brief/
 ```
 
-Nowości: scena 3D React Three Fiber, przestrzenna litera Z z chmurą, 1000 punktów w tle, interakcja z kursorem, animacja scroll, responsywny fallback SVG na telefonach i przy ograniczeniu animacji.
+## Jak to działa
+- `src/entry-server.tsx` renderuje aplikację do HTML (React `prerenderToNodeStream`).
+- `scripts/prerender.mjs` wstawia ten HTML do szablonów w `dist/`, ustawia meta tagi każdej podstrony
+  i generuje z jednego źródła danych: **JSON-LD** (firma, oferta, FAQ), **sitemap.xml** i **llms.txt**.
+- Nowa podstrona = dodaj trasę w `src/App.tsx` **i** w tablicy `routes` w `scripts/prerender.mjs`.
 
-Uwaga: symbol 3D jest autorską interpretacją znaku, a nie identycznym modelem wektorowego logo. Istniejący oryginalny plik /public/logo.svg pozostaje bez zmian.
+## Dane firmy
+Wszystkie dane (nazwa, NIP, adres, telefon, e-mail, pakiety, FAQ) są w **`src/company.ts`**.
+Build wypisuje ostrzeżenie, dopóki brakuje danych wymaganych prawem.
 
-Do uruchomienia potrzebne jest pobranie zależności npm. W tym środowisku instalacja zależności nie zakończyła się, dlatego build v0.3 nie został zweryfikowany. W razie błędów podeślij komunikat z `npm run build`.
+## Do zrobienia przed publikacją
+1. Uzupełnij `src/company.ts` (pełna nazwa z CEIDG, NIP, adres).
+2. Daj do sprawdzenia `src/PrivacyPolicy.tsx` osobie znającej RODO.
+3. Po wdrożeniu: Google Search Console → prześlij `https://zuforce.pl/sitemap.xml`,
+   sprawdź „Sprawdzanie adresu URL” → „Wyświetl zindeksowaną stronę”.
 
 ## Wdrożenie
-Netlify: build `npm run build`, publish `dist`.
+Netlify: build `npm run build`, publish `dist` (bez zmian w netlify.toml).

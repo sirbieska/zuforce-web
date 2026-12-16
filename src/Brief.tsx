@@ -1,5 +1,8 @@
 ﻿import {useState, type FormEvent} from 'react';
 import {ArrowLeft, CheckCircle2, Send} from 'lucide-react';
+import {company} from './company';
+import SiteFooter from './SiteFooter';
+import './legal.css';
 
 const goals=['Więcej rezerwacji i zapytań','Pokazanie oferty i realizacji','Promocja szkoleń i kursów','Budowanie profesjonalnego wizerunku','Sprzedaż produktów / usług online','Nie wiem — proszę o propozycję'];
 const styles=['Elegancki / luksusowy','Minimalistyczny / przejrzysty','Nowoczesny / dynamiczny','Naturalny / przyjazny','Nie wiem — proszę o propozycję'];
@@ -11,7 +14,7 @@ type Values=Record<string,string>;
 const Field=({title,children,hint}:{title:string,children:React.ReactNode,hint?:string})=><div className="brief-field"><h3>{title}</h3>{hint&&<p className="brief-hint">{hint}</p>}{children}</div>;
 
 export default function Brief(){
- const [v,setV]=useState<Values>(():Values=>{const params=new URLSearchParams(window.location.search);const audited=params.get('audyt');const grade=params.get('wynik');if(!audited||audited.length>450)return {};let valid=false;try{const target=new URL(audited);valid=['https:','http:'].includes(target.protocol);}catch{}if(!valid)return {};const suffix=grade&&/^\d{1,3}$/.test(grade)?' (wynik techniczny: '+grade+'/100).':'';return {domena:audited,uwagi:'Proszę o niezobowiązującą wycenę modernizacji na podstawie audytu ZuForce'+suffix};});
+ const [v,setV]=useState<Values>(():Values=>{if(typeof window==='undefined')return {};const params=new URLSearchParams(window.location.search);const audited=params.get('audyt');const grade=params.get('wynik');if(!audited||audited.length>450)return {};let valid=false;try{const target=new URL(audited);valid=['https:','http:'].includes(target.protocol);}catch{}if(!valid)return {};const suffix=grade&&/^\d{1,3}$/.test(grade)?' (wynik techniczny: '+grade+'/100).':'';return {domena:audited,uwagi:'Proszę o niezobowiązującą wycenę modernizacji na podstawie audytu ZuForce'+suffix};});
  const [sending,setSending]=useState(false);
  const [status,setStatus]=useState<'idle'|'ok'|'error'>('idle');
  const set=(k:string,value:string)=>setV(p=>({...p,[k]:value}));
@@ -65,13 +68,13 @@ export default function Brief(){
      <Field title="Kto będzie akceptował projekt i przekazywał materiały?">{text('decyzje','Np. właściciel firmy, manager')}</Field>
      <Field title="Dodatkowe pomysły, oczekiwania i ważne informacje">{text('uwagi','Opisz wszystko, co warto wiedzieć o Twojej wymarzonej stronie...',false,5)}</Field>
     </div>
-    <div className="brief-submit-area"><label className="brief-consent"><input type="checkbox" required/> <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania. Podane dane zostaną wykorzystane wyłącznie do obsługi zgłoszenia. *</span></label>
-     {status==='ok'?<div className="brief-success" role="status"><CheckCircle2 size={24}/> Dziękujemy! Brief został wysłany. Odezwiemy się po zapoznaniu się z odpowiedziami.</div>:<><button className="btn primary brief-submit" type="submit" disabled={sending}>{sending?'Wysyłanie...':'Wyślij brief projektowy'} <Send size={18}/></button>{status==='error'&&<p className="brief-error" role="alert">Nie udało się wysłać briefu. Spróbuj ponownie lub napisz na <a href="mailto:sirbieska@gmail.com">sirbieska@gmail.com</a>.</p>}</>}
+    <div className="brief-submit-area"><label className="brief-consent"><input type="checkbox" required/> <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania. Podane dane zostaną wykorzystane wyłącznie do obsługi zgłoszenia, zgodnie z <a href="/polityka-prywatnosci" target="_blank" rel="noopener">polityką prywatności</a>. *</span></label>
+     {status==='ok'?<div className="brief-success" role="status"><CheckCircle2 size={24}/> Dziękujemy! Brief został wysłany. Odezwiemy się po zapoznaniu się z odpowiedziami.</div>:<><button className="btn primary brief-submit" type="submit" disabled={sending}>{sending?'Wysyłanie...':'Wyślij brief projektowy'} <Send size={18}/></button>{status==='error'&&<p className="brief-error" role="alert">Nie udało się wysłać briefu. Spróbuj ponownie lub napisz na <a href={'mailto:'+company.email}>{company.email}</a>.</p>}</>}
      <p className="brief-footnote">Wysłanie briefu nie oznacza zamówienia usługi ani obowiązku zapłaty.</p>
     </div>
    </form>
   </div></main>
-  <footer className="brief-footer"><div className="container">© {new Date().getFullYear()} ZuForce · <a href="mailto:sirbieska@gmail.com">sirbieska@gmail.com</a> · <a href="tel:+48724666366">+48 724 666 366</a></div></footer>
+  <SiteFooter/>
  </div>;
 }
 
