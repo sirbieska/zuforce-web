@@ -1,7 +1,8 @@
 ﻿import {useState, type FormEvent} from 'react';
-import {ArrowLeft, CheckCircle2, Send} from 'lucide-react';
+import {CheckCircle2, Send} from 'lucide-react';
 import {company} from './company';
 import SiteFooter from './SiteFooter';
+import SiteHeader from './SiteHeader';
 import './legal.css';
 
 const goals=['Więcej rezerwacji i zapytań','Pokazanie oferty i realizacji','Promocja szkoleń i kursów','Budowanie profesjonalnego wizerunku','Sprzedaż produktów / usług online','Nie wiem — proszę o propozycję'];
@@ -38,7 +39,7 @@ export default function Brief(){
   finally{setSending(false);}
  }
  return <div className="brief-page">
-  <header className="brief-header"><div className="container brief-header-inner"><a href="/" aria-label="Strona główna ZuForce"><img src="/logo.svg" alt="ZuForce" width={1000} height={250}/></a><a className="brief-back" href="/"><ArrowLeft size={17}/> Wróć do strony</a></div></header>
+  <SiteHeader/>
   <main className="brief-main"><div className="container brief-container">
    <div className="brief-intro"><span className="section-kicker">POZNAJMY TWÓJ PROJEKT</span><h1>Brief projektowy.<br/><span className="gradient-text">Twoja nowa strona WWW.</span></h1><p>Opowiedz nam o swojej firmie i oczekiwaniach. Wypełnienie zajmuje około 5–10 minut. Jeśli nie znasz odpowiedzi — wybierz „proszę o propozycję”.</p><div className="brief-estimate">✦ Bez zobowiązań · ✦ 5–10 minut · ✦ Indywidualne podejście</div></div>
    <form className="brief-form" name="brief-projektowy" onSubmit={submit}>

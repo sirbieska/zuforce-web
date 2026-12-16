@@ -1,6 +1,6 @@
-import {ArrowLeft} from 'lucide-react';
 import {company} from './company';
 import SiteFooter from './SiteFooter';
+import SiteHeader from './SiteHeader';
 import './legal.css';
 
 // SZKIC polityki prywatności przygotowany na podstawie tego, jak działa zuforce.pl
@@ -23,10 +23,7 @@ function Administrator() {
 
 export default function PrivacyPolicy() {
   return <div className="legal-page">
-    <header className="legal-header"><div className="container legal-header-inner">
-      <a href="/" aria-label="ZuForce — strona główna"><img src="/logo.svg" alt="ZuForce" width={1000} height={250}/></a>
-      <a className="legal-back" href="/"><ArrowLeft size={17} aria-hidden="true"/> Wróć do strony</a>
-    </div></header>
+    <SiteHeader/>
     <main className="container legal-main" id="top">
       <h1>Polityka prywatności i plików cookies</h1>
       <p className="legal-updated">Ostatnia aktualizacja: {UPDATED}</p>

@@ -17,6 +17,13 @@ npm run preview  # podgląd builda; testuj adresy z ukośnikiem, np. /brief/
   i generuje z jednego źródła danych: **JSON-LD** (firma, oferta, FAQ), **sitemap.xml** i **llms.txt**.
 - Nowa podstrona = dodaj trasę w `src/App.tsx` **i** w tablicy `routes` w `scripts/prerender.mjs`.
 
+## Gdzie co edytować
+- `src/theme.css` — wspólny motyw (niebieska paleta, przyciski, karty, nagłówek) dla wszystkich podstron.
+- `src/blog.ts` — artykuły bloga (`/blog/<slug>/`). Nowy wpis = nowy obiekt w tablicy `posts`.
+- `src/cases.ts` — realizacje (`/realizacje/<slug>/`).
+- `src/landings.ts` — podstrony usługowe (`/strony-internetowe-chelm/`, `/pozycjonowanie-chelm/`).
+- Aplikacje `/fit` i `/nauka` mają własne style i nie korzystają z tego motywu.
+
 ## Dane firmy
 Wszystkie dane (nazwa, NIP, adres, telefon, e-mail, pakiety, FAQ) są w **`src/company.ts`**.
 Build wypisuje ostrzeżenie, dopóki brakuje danych wymaganych prawem.

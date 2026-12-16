@@ -1,5 +1,6 @@
 import {Mail, MapPin, Phone} from 'lucide-react';
 import {company} from './company';
+import {MobileCta} from './SiteHeader';
 
 // Wspólna stopka dla wszystkich podstron. Dane firmy pochodzą z src/company.ts;
 // puste pola są pomijane, żeby nie publikować zaślepek.
@@ -15,13 +16,14 @@ export default function SiteFooter() {
         <h2>Oferta</h2>
         <a href="/strony-internetowe-chelm/">Strony internetowe Chełm</a>
         <a href="/pozycjonowanie-chelm/">Pozycjonowanie Chełm</a>
-        <a href="/#realizacje">Realizacje</a>
+        <a href="/realizacje/">Realizacje</a>
         <a href="/#pakiety">Pakiety i ceny</a>
         <a href="/dla-salonow-beauty/">Strony dla salonów beauty</a>
         <a href="/audyt/">Darmowy audyt strony</a>
       </nav>
       <nav className="site-footer-col" aria-label="Informacje">
         <h2>Informacje</h2>
+        <a href="/blog/">Blog i poradniki</a>
         <a href="/#faq">Najczęstsze pytania</a>
         <a href="/brief/">Brief projektowy</a>
         <a href="/polityka-prywatnosci/">Polityka prywatności</a>
@@ -39,5 +41,6 @@ export default function SiteFooter() {
       {company.nip && <span>NIP {company.nip}</span>}
       {company.regon && <span>REGON {company.regon}</span>}
     </div>
+  <MobileCta/>
   </footer>;
 }
