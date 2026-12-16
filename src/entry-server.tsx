@@ -13,3 +13,5 @@ export async function render(path: string): Promise<string> {
 }
 
 export {company, faq, packages, missingLegalFields} from './company';
+export {landings} from './landings';
+export {auditFaq} from './auditContent';

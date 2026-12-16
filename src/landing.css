@@ -1,0 +1,44 @@
+.landing-page{background:#071426;color:#f5f9ff;min-height:100vh}
+.landing-nav{display:flex;align-items:center;gap:26px;font-size:14px;color:#c6d5e6}
+.landing-nav a:hover{color:#1acbff}
+.landing-nav-phone{display:inline-flex;align-items:center;gap:8px;border:1px solid #44607c;border-radius:100px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.landing-hero{padding:56px 0 90px;background:radial-gradient(ellipse at 85% 20%,#0b3060 0%,#071426 55%)}
+.landing-breadcrumb{display:flex;align-items:center;gap:10px;font-size:13px;color:#8ea4bc;margin-bottom:46px}
+.landing-breadcrumb a{display:inline-flex;align-items:center;gap:6px;color:#c6d5e6}
+.landing-breadcrumb a:hover{color:#1acbff}
+.landing-hero h1{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.05em;line-height:1.04;font-size:clamp(46px,7vw,92px);margin:22px 0 24px}
+.landing-lead{font-size:18px;line-height:1.8;color:#a7b9d0;max-width:720px;margin:0}
+.landing-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.landing-highlights{list-style:none;padding:0;margin:64px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.landing-highlights li{border-top:2px solid #0dbaf9;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.landing-highlights strong{font:600 19px/1.3 'Space Grotesk',sans-serif}
+.landing-highlights span{color:#94a8be;font-size:14px;line-height:1.65}
+.container .landing-section h2,.landing-section h2{font-size:clamp(32px,4vw,52px);margin:18px 0 0}
+.landing-section{padding:100px 0}
+.landing-alt{background:#0a192c}
+.landing-text{color:#a7b9d0;font-size:17px;line-height:1.85;max-width:820px;margin:24px 0 0}
+.landing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.landing-grid-2{grid-template-columns:repeat(2,1fr)}
+.landing-card{background:linear-gradient(155deg,#102641,#0b1b30);border:1px solid #27435e;border-radius:15px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.landing-card>svg{color:#19cafa}
+.landing-card h3{font:600 21px/1.3 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:6px 0 0}
+.landing-card p{color:#94a8be;font-size:15px;line-height:1.75;margin:0}
+.landing-card-meta{font-size:11px;font-weight:700;letter-spacing:2px;color:#19cafa}
+.landing-link{display:inline-flex;align-items:center;gap:6px;color:#1acbff;font-weight:700;font-size:14px;margin-top:auto}
+.landing-link:hover{text-decoration:underline;text-underline-offset:3px}
+.landing-price.is-featured{border-color:#1379ef;box-shadow:0 0 0 1px #1379ef inset}
+.landing-price-value{font:600 34px/1.1 'Space Grotesk',sans-serif;color:#f5f9ff!important;margin:4px 0!important}
+.landing-price-value small{font-size:14px;color:#8ea4bc}
+.landing-price ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px;color:#c6d5e6;font-size:14px}
+.landing-price li{display:flex;gap:8px;align-items:flex-start}
+.landing-price li svg{color:#19cafa;flex-shrink:0;margin-top:3px}
+.landing-small{color:#7f98b1;font-size:13px;line-height:1.7;margin-top:22px}
+.landing-faq .faq-list{margin-top:40px;max-width:860px}
+.landing-cta{text-align:center;padding:110px 0;background:radial-gradient(ellipse at center,#113a68 0%,#08182b 65%)}
+.landing-cta h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,64px);letter-spacing:-.05em;margin:0 0 16px}
+.landing-cta p{color:#a2b5cb;font-size:17px;max-width:620px;margin:0 auto}
+.landing-cta .landing-actions{justify-content:center}
+.landing-page a:focus-visible{outline:2px solid #1acbff;outline-offset:3px;border-radius:6px}
+@media(max-width:980px){.landing-highlights{grid-template-columns:repeat(2,1fr)}.landing-grid{grid-template-columns:repeat(2,1fr)}.landing-nav a:not(.landing-nav-phone){display:none}}
+@media(max-width:620px){.landing-highlights,.landing-grid,.landing-grid-2{grid-template-columns:1fr}.landing-section{padding:70px 0}.landing-hero{padding-bottom:64px}.landing-actions .btn{width:100%}.landing-nav-phone span{display:none}}
+.landing-section h2{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.045em;line-height:1.08}

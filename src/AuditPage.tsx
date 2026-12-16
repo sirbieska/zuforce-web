@@ -1,3 +1,5 @@
+import {auditFaq} from './auditContent';
+import './landing.css';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BarChart3, CheckCircle2,
@@ -84,27 +86,6 @@ export default function AuditPage() {
   const controller = useRef<AbortController | null>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const originalTitle = document.title;
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const originalCanonical = canonical?.href;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const originalDescription = description?.content;
-    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    const originalOgUrl = ogUrl?.content;
-
-    document.title = 'Darmowy audyt strony WWW | ZuForce — sprawdź oceny i koszt zmian';
-    if (canonical) canonical.href = 'https://zuforce.pl/audyt';
-    if (ogUrl) ogUrl.content = 'https://zuforce.pl/audyt';
-    if (description) description.content = 'Darmowy audyt strony internetowej ZuForce. Sprawdź szybkość, dostępność i SEO w Google Lighthouse. Poznaj orientacyjny koszt modernizacji WWW.';
-    return () => {
-      document.title = originalTitle;
-      if (canonical && originalCanonical) canonical.href = originalCanonical;
-      if (ogUrl && originalOgUrl) ogUrl.content = originalOgUrl;
-      if (description && originalDescription) description.content = originalDescription;
-      controller.current?.abort();
-    };
-  }, []);
 
   useEffect(() => {
     if (state === 'ready') {
@@ -382,6 +363,7 @@ export default function AuditPage() {
             <a href={briefUrl} className="audit-below-cta">Opowiedz nam o swojej firmie <ArrowUpRight size={20} aria-hidden="true"/></a>
           </div>
         </section>
+        <AuditGuide/>
       </main>
       <footer className="audit-footer"><div className="container audit-footer-inner">
         <span>© {new Date().getFullYear()} ZuForce · Strony, które robią różnicę</span>
@@ -389,4 +371,28 @@ export default function AuditPage() {
       </div></footer>
     </div>
   );
+}
+
+function AuditGuide() {
+  const areas = [
+    {title: 'Szybkość ładowania', text: 'Czas wczytania najważniejszej treści, płynność i stabilność układu (Core Web Vitals). Wolna strona traci klientów i pozycje w Google.'},
+    {title: 'Dostępność', text: 'Czy strona jest czytelna dla wszystkich: kontrast, opisy obrazów, etykiety formularzy, obsługa z klawiatury.'},
+    {title: 'Technologia i bezpieczeństwo', text: 'HTTPS, błędy w kodzie, przestarzałe rozwiązania i dobre praktyki budowy strony.'},
+    {title: 'Widoczność w Google (SEO)', text: 'Tytuły, opisy, nagłówki, indeksowanie i inne techniczne podstawy, dzięki którym Google rozumie stronę.'},
+  ];
+  return <section className="landing-page landing-section" aria-labelledby="audit-guide-title">
+    <div className="container">
+      <p className="section-kicker">DARMOWY AUDYT STRONY INTERNETOWEJ</p>
+      <h2 id="audit-guide-title">Co sprawdza audyt strony WWW?</h2>
+      <p className="landing-text">Audyt korzysta z Google Lighthouse — tego samego narzędzia, którego używają programiści i specjaliści SEO. Wynik przekładamy na prostą ocenę 1–6, listę konkretnych problemów i orientacyjny koszt poprawek. Audyt jest bezpłatny i nie wymaga rejestracji.</p>
+      <div className="landing-grid landing-grid-2">
+        {areas.map(a => <article className="landing-card" key={a.title}><h3>{a.title}</h3><p>{a.text}</p></article>)}
+      </div>
+      <h2 style={{marginTop: 80}}>Pytania o audyt strony</h2>
+      <div className="faq-list" style={{marginTop: 36, maxWidth: 860}}>
+        {auditFaq.map(item => <details key={item.q} className="faq-item"><summary><h3>{item.q}</h3><span className="faq-icon" aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}
+      </div>
+      <p className="landing-text">Chcesz poprawić wynik albo być wyżej w Google? Zobacz <a className="inline-link" href="/pozycjonowanie-chelm">pozycjonowanie</a> lub <a className="inline-link" href="/strony-internetowe-chelm">nowe strony internetowe</a>.</p>
+    </div>
+  </section>;
 }

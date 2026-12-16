@@ -53,3 +53,4 @@
 
 /* Animacja powitalna: zasłona do momentu uruchomienia React (raz na sesję) */
 html[data-intro] body::before{content:'';position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at 50% 52%,#102c53,#071426 58%,#040c18)}
+.inline-link{color:#1acbff;text-decoration:underline;text-underline-offset:3px}
