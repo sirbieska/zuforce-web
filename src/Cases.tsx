@@ -111,6 +111,17 @@ export function CaseStudyPage({item}: {item: CaseStudy}) {
         </div>
       </section>
 
+      {item.results && <section className="zf-light zf-results-case" aria-labelledby="case-results-title">
+        <div className="container">
+          <div className="zf-section-head">
+            <div><p className="zf-kicker">WYNIKI W GOOGLE</p><h2 id="case-results-title" className="zf-h2">Liczby, nie obietnice.</h2></div>
+            <p>{item.results.period}</p>
+          </div>
+          <div className="zf-stats">{item.results.stats.map(st => <div className="zf-stat" key={st.label}><strong>{st.value}</strong><span>{st.label}</span></div>)}</div>
+          <p className="zf-note">{item.results.note}</p>
+        </div>
+      </section>}
+
       <section className="zf-section zf-section-alt">
         <div className="container zf-split">
           <div>

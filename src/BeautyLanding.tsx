@@ -24,7 +24,7 @@ const projects = [
     descriptor: 'Strona dla studia brwi i rzęs',
     detail: 'Naturalna paleta, galeria realizacji, przejrzysta oferta i wygodny dostęp do rezerwacji Booksy.',
     screenshot: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3KllUgA1BOFVg2HVHxrd3geMVxb/f16caf00-3d86-40da-9bcc-19a1ce550fee.png',
-    url: 'https://ib-brows-lashes.netlify.app/',
+    url: 'https://ibbrowschelm.pl/',
     tags: ['Stylizacja brwi i rzęs', 'Galeria realizacji', 'Booksy']
   }
 ] as const;
