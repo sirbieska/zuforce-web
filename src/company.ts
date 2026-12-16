@@ -16,8 +16,8 @@ export const company = {
   regon: '',
   // TODO: adres do doręczeń / siedziby. Jeśli nie chcesz publikować adresu domowego,
   // rozważ adres do doręczeń elektronicznych lub skrytkę; miejscowość jest wymagana.
-  street: '',
-  postalCode: '',
+  street: 'ul. Tulipanowa 13',
+  postalCode: '22-100',
   city: 'Chełm',
   region: 'województwo lubelskie',
   country: 'PL',
@@ -28,7 +28,7 @@ export const company = {
   email: 'sirbieska@gmail.com',
 
   // Czy firma jest czynnym podatnikiem VAT. Wpływa na opis cen (netto / brutto).
-  vatPayer: false,
+  vatPayer: true,
 } as const;
 
 export const requiredLegalFields = ['legalName', 'nip', 'street', 'postalCode'] as const;
