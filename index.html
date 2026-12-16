@@ -25,7 +25,12 @@
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ZuForce","url":"https://zuforce.pl/","description":"Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Chełma i okolic oraz zdalnie w całej Polsce.","email":"sirbieska@gmail.com","areaServed":[{"@type":"City","name":"Chełm"},{"@type":"AdministrativeArea","name":"województwo lubelskie"},{"@type":"Country","name":"Polska"}],"knowsAbout":["Tworzenie stron internetowych","Projektowanie stron WWW","Responsive Web Design","React","Techniczne SEO"]}</script>
+  <!--app-jsonld-->
+  <script>
+    // Animacja powitalna tylko na stronie głównej, raz na sesję i bez prefers-reduced-motion.
+    // Treść strony jest już w HTML – zasłona znika najpóźniej po 4 s, nawet bez JavaScriptu aplikacji.
+    (function(){try{var d=document.documentElement;if(location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('zf-intro')){sessionStorage.setItem('zf-intro','1');d.setAttribute('data-intro','');setTimeout(function(){d.removeAttribute('data-intro')},4000)}}catch(e){}})();
+  </script>
 </head>
 <body><div id="root"></div><script type="module" src="/src/main.tsx"></script>
   <!-- Netlify Forms: statyczna deklaracja potrzebna do wykrycia formularza podczas deployu -->

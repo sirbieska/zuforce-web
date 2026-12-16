@@ -1,0 +1,180 @@
+// Prerendering (SSG) po `vite build`.
+// Dla każdej podstrony renderuje React do HTML i wstawia go do <div id="root">,
+// więc Google, Bing i narzędzia AI (ChatGPT, Claude, Perplexity…) widzą pełną treść
+// bez uruchamiania JavaScriptu. W przeglądarce React tylko „ożywia” ten HTML (hydracja).
+// Przy okazji generuje: JSON-LD, sitemap.xml i llms.txt z jednego źródła danych (src/company.ts).
+
+import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
+import {dirname, join} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const ssrDir = join(root, 'dist-ssr');
+const {render, company, faq, packages, missingLegalFields} = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+
+const site = company.url;
+const today = new Date().toISOString().slice(0, 10);
+
+const routes = [
+  {path: '/', template: 'index.html', out: 'index.html', priority: '1.0'},
+  {path: '/dla-salonow-beauty', template: 'dla-salonow-beauty/index.html', out: 'dla-salonow-beauty/index.html', url: '/dla-salonow-beauty/', priority: '0.9'},
+  {path: '/audyt', template: 'audyt/index.html', out: 'audyt/index.html', priority: '0.8'},
+  {
+    path: '/brief', template: 'index.html', out: 'brief/index.html', priority: '0.7',
+    meta: {
+      title: 'Brief projektowy — zapytaj o stronę WWW | ZuForce Chełm',
+      description: 'Opowiedz o swojej firmie i wymarzonej stronie internetowej. Brief zajmuje 5–10 minut i nie zobowiązuje do zamówienia. ZuForce — strony WWW w Chełmie i całej Polsce.',
+    },
+  },
+  {
+    path: '/polityka-prywatnosci', template: 'index.html', out: 'polityka-prywatnosci/index.html', priority: '0.2',
+    meta: {
+      title: 'Polityka prywatności i cookies | ZuForce',
+      description: 'Jak ZuForce przetwarza dane osobowe z formularzy, kontaktu i darmowego audytu strony oraz jakich plików cookies używa zuforce.pl.',
+    },
+  },
+];
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+function setMeta(html, url, meta) {
+  const full = site + url;
+  html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${full}" />`)
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${full}" />`);
+  if (!meta) return html;
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(meta.description)}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(meta.title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(meta.description)}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(meta.title)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(meta.description)}" />`);
+}
+
+const business = {
+  '@type': 'ProfessionalService',
+  '@id': site + '/#firma',
+  name: company.brand,
+  ...(company.legalName && {legalName: company.legalName}),
+  url: site + '/',
+  logo: site + '/logo.svg',
+  image: site + '/og-image.png',
+  description: 'Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Chełma i okolic oraz zdalnie w całej Polsce.',
+  telephone: company.phone.replace(/\s/g, ''),
+  email: company.email,
+  ...(company.nip && {taxID: company.nip, vatID: company.vatPayer ? 'PL' + company.nip : undefined}),
+  address: {
+    '@type': 'PostalAddress',
+    ...(company.street && {streetAddress: company.street}),
+    ...(company.postalCode && {postalCode: company.postalCode}),
+    addressLocality: company.city,
+    addressRegion: company.region,
+    addressCountry: company.country,
+  },
+  areaServed: [{'@type': 'City', name: 'Chełm'}, {'@type': 'AdministrativeArea', name: 'województwo lubelskie'}, {'@type': 'Country', name: 'Polska'}],
+  priceRange: `od ${packages[0].price} zł netto`,
+  knowsAbout: ['Tworzenie stron internetowych', 'Projektowanie stron WWW', 'Strony dla salonów beauty', 'Responsive Web Design', 'React', 'Techniczne SEO', 'Aplikacje webowe'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Pakiety stron internetowych',
+    itemListElement: packages.map(p => ({
+      '@type': 'Offer',
+      name: `Pakiet ${p.name}`,
+      description: `${p.lead}. ${p.features.join(', ')}.`,
+      priceSpecification: {'@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'PLN', valueAddedTaxIncluded: false},
+      itemOffered: {'@type': 'Service', name: 'Strona internetowa — pakiet ' + p.name},
+    })),
+  },
+};
+
+function structuredData(route) {
+  const website = {'@type': 'WebSite', '@id': site + '/#strona', url: site + '/', name: 'ZuForce', inLanguage: 'pl-PL', publisher: {'@id': site + '/#firma'}};
+  if (route.path === '/') {
+    return jsonLd({'@context': 'https://schema.org', '@graph': [business, website, {
+      '@type': 'FAQPage', '@id': site + '/#faq',
+      mainEntity: faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+    }]});
+  }
+  if (route.meta) {
+    return jsonLd({'@context': 'https://schema.org', '@graph': [{
+      '@type': 'WebPage', url: site + route.path, name: route.meta.title, description: route.meta.description,
+      isPartOf: {'@id': site + '/#strona'}, inLanguage: 'pl-PL',
+      breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
+        {'@type': 'ListItem', position: 1, name: 'ZuForce', item: site + '/'},
+        {'@type': 'ListItem', position: 2, name: route.meta.title.split(' | ')[0].split(' — ')[0], item: site + route.path},
+      ]},
+    }, website, business]});
+  }
+  return '';
+}
+
+const templates = new Map();
+for (const route of routes) {
+  if (!templates.has(route.template)) templates.set(route.template, await readFile(join(dist, route.template), 'utf8'));
+  let html = templates.get(route.template);
+  if (!html.includes('<div id="root"></div>')) throw new Error(`Brak <div id="root"></div> w ${route.template}`);
+  const body = await render(route.path);
+  html = setMeta(html, route.url ?? route.path, route.meta)
+    .replace('<!--app-jsonld-->', structuredData(route))
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  if (route.path !== '/') html = html.replace('<!--app-jsonld-->', '');
+  const target = join(dist, route.out);
+  await mkdir(dirname(target), {recursive: true});
+  await writeFile(target, html);
+  console.log(`prerender ${route.path.padEnd(24)} → dist/${route.out} (${(body.length / 1024).toFixed(1)} kB HTML treści)`);
+}
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map(r => `  <url><loc>${site}${r.url ?? (r.path === '/' ? '/' : r.path)}</loc><lastmod>${today}</lastmod><priority>${r.priority}</priority></url>`).join('\n')}
+</urlset>
+`;
+await writeFile(join(dist, 'sitemap.xml'), sitemap);
+
+const fmt = n => new Intl.NumberFormat('pl-PL').format(n).replace(/\u00a0/g, ' ');
+const llms = `# ZuForce — strony internetowe Chełm
+
+> ZuForce projektuje i tworzy nowoczesne strony internetowe oraz aplikacje webowe dla małych i średnich firm z Chełma, województwa lubelskiego i zdalnie z całej Polski. Autorski kod (React), responsywny design, techniczne SEO i pomoc od projektu po publikację.
+
+## Oferta i ceny (netto, ceny „od”)
+
+${packages.map(p => `- Pakiet ${p.name} — od ${fmt(p.price)} zł: ${p.lead}. ${p.features.join('; ')}.`).join('\n')}
+- Domena, hosting, dodatkowe integracje i późniejsza opieka są wyceniane osobno.
+- Specjalizacja: strony dla salonów beauty (fryzjerzy, stylizacja brwi i rzęs, kosmetyczki) z integracją rezerwacji, np. Booksy.
+
+## Najważniejsze strony
+
+- [Strona główna](${site}/): usługi, realizacje, proces, pakiety, FAQ i kontakt.
+- [Strony dla salonów beauty](${site}/dla-salonow-beauty/): oferta i realizacje dla branży beauty.
+- [Darmowy audyt strony](${site}/audyt): ocena szybkości, dostępności, technologii i SEO (Google Lighthouse) z orientacyjnym kosztem poprawek.
+- [Brief projektowy](${site}/brief): formularz zapytania o nową stronę (5–10 minut, bez zobowiązań).
+- [Polityka prywatności](${site}/polityka-prywatnosci)
+
+## Realizacje
+
+- Studio K Fryzjer, Chełm — https://studiokfryzjer.pl/
+- IB Brows & Lashes, Chełm — https://ib-brows-lashes.netlify.app/
+- ZuForce Fit — osobisty dziennik treningowy (aplikacja webowa).
+- ZuForce Nauka — gry edukacyjne dla klasy (aplikacja webowa).
+
+## Najczęstsze pytania
+
+${faq.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}
+
+## Kontakt
+
+- Telefon: ${company.phone}
+- E-mail: ${company.email}
+- Lokalizacja: ${company.city}, ${company.region}; obsługa zdalna w całej Polsce
+${company.legalName ? `- Firma: ${company.legalName}${company.nip ? `, NIP ${company.nip}` : ''}\n` : ''}`;
+await writeFile(join(dist, 'llms.txt'), llms);
+
+await rm(ssrDir, {recursive: true, force: true});
+
+const missing = missingLegalFields();
+if (missing.length) {
+  console.warn(`\n⚠  UWAGA: brak danych firmy w src/company.ts: ${missing.join(', ')}.`);
+  console.warn('   Stopka je pomija, a polityka prywatności pokazuje żółte pola [UZUPEŁNIJ]. Uzupełnij przed publikacją.\n');
+}

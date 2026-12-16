@@ -1,5 +1,5 @@
 import React from 'react';
-import {createRoot} from 'react-dom/client';
+import {createRoot, hydrateRoot} from 'react-dom/client';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
@@ -11,4 +11,10 @@ import App from './App';
 import './styles.css';
 import '@fontsource/barlow-condensed/800-italic.css';
 import './vice.css';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+const root = document.getElementById('root')!;
+const app = <React.StrictMode><App/></React.StrictMode>;
+// Strony są prerenderowane przy budowaniu (scripts/prerender.mjs) – wtedy React
+// tylko „ożywia” gotowy HTML. W trybie dev (vite) root jest pusty i renderujemy od zera.
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);
