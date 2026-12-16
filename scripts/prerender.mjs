@@ -11,7 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
-const {render, company, faq, packages, missingLegalFields} = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const {render, company, faq, packages, missingLegalFields, landings, auditFaq} = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
 const site = company.url;
 const today = new Date().toISOString().slice(0, 10);
@@ -20,6 +20,7 @@ const routes = [
   {path: '/', template: 'index.html', out: 'index.html', priority: '1.0'},
   {path: '/dla-salonow-beauty', template: 'dla-salonow-beauty/index.html', out: 'dla-salonow-beauty/index.html', url: '/dla-salonow-beauty/', priority: '0.9'},
   {path: '/audyt', template: 'audyt/index.html', out: 'audyt/index.html', priority: '0.8'},
+  ...landings.map(l => ({path: l.path, template: 'index.html', out: l.path.slice(1) + '/index.html', priority: '0.9', meta: {title: l.title, description: l.description}, landing: l})),
   {
     path: '/brief', template: 'index.html', out: 'brief/index.html', priority: '0.7',
     meta: {
@@ -97,6 +98,21 @@ function structuredData(route) {
       mainEntity: faq.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
     }]});
   }
+  const breadcrumb = name => ({'@type': 'BreadcrumbList', itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'ZuForce', item: site + '/'},
+    {'@type': 'ListItem', position: 2, name, item: site + route.path},
+  ]});
+  const faqPage = items => ({'@type': 'FAQPage', '@id': site + route.path + '#faq', mainEntity: items.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))});
+  if (route.landing) {
+    const l = route.landing;
+    return jsonLd({'@context': 'https://schema.org', '@graph': [
+      {'@type': 'Service', '@id': site + l.path + '#usluga', name: l.h1 + ' ' + l.h1Accent.replace('.', ''), serviceType: l.serviceType, description: l.description,
+        url: site + l.path, provider: {'@id': site + '/#firma'}, areaServed: [{'@type': 'City', name: 'Chełm'}, {'@type': 'AdministrativeArea', name: 'województwo lubelskie'}]},
+      {'@type': 'WebPage', url: site + l.path, name: l.title, description: l.description, isPartOf: {'@id': site + '/#strona'}, inLanguage: 'pl-PL', breadcrumb: breadcrumb(l.h1 + ' ' + l.h1Accent.replace('.', ''))},
+      faqPage(l.faq), website, business,
+    ]});
+  }
+  if (route.path === '/audyt') return jsonLd({'@context': 'https://schema.org', '@graph': [faqPage(auditFaq)]});
   if (route.meta) {
     return jsonLd({'@context': 'https://schema.org', '@graph': [{
       '@type': 'WebPage', url: site + route.path, name: route.meta.title, description: route.meta.description,
@@ -147,10 +163,16 @@ ${packages.map(p => `- Pakiet ${p.name} — od ${fmt(p.price)} zł: ${p.lead}. $
 ## Najważniejsze strony
 
 - [Strona główna](${site}/): usługi, realizacje, proces, pakiety, FAQ i kontakt.
+${landings.map(l => `- [${l.h1} ${l.h1Accent.replace('.', '')}](${site}${l.path}): ${l.description}`).join('\n')}
 - [Strony dla salonów beauty](${site}/dla-salonow-beauty/): oferta i realizacje dla branży beauty.
 - [Darmowy audyt strony](${site}/audyt): ocena szybkości, dostępności, technologii i SEO (Google Lighthouse) z orientacyjnym kosztem poprawek.
 - [Brief projektowy](${site}/brief): formularz zapytania o nową stronę (5–10 minut, bez zobowiązań).
 - [Polityka prywatności](${site}/polityka-prywatnosci)
+
+## Pozycjonowanie (SEO lokalne)
+
+${landings.find(l => l.path === '/pozycjonowanie-chelm').sections[0].items.map(i => `- ${i.title}: ${i.text}`).join('\n')}
+- Model współpracy: jednorazowa optymalizacja lub miesięczna opieka; wycena indywidualna po bezpłatnym audycie. Bez gwarancji konkretnych pozycji.
 
 ## Realizacje
 

@@ -56,6 +56,8 @@ export const formatPrice = (value: number) => new Intl.NumberFormat('pl-PL').for
 // Te same dane trafiają do sekcji FAQ i do JSON-LD (FAQPage) – muszą być zgodne.
 export const faq = [
   {q: 'Ile kosztuje strona internetowa w ZuForce?', a: 'Pakiety zaczynają się od 699 zł netto (START – jedna strona), 1 199 zł netto (FIRMA – do 4 podstron) i 1 799 zł netto (PLUS – do 6 podstron z indywidualnym projektem). To ceny „od”: ostateczną wycenę ustalamy po rozmowie o zakresie.'},
+  {q: 'Ile trwa wykonanie strony?', a: 'Zwykle do tygodnia od otrzymania materiałów (tekstów, zdjęć i logo). Przy rozbudowanych projektach termin ustalamy indywidualnie.'},
+  {q: 'Czy zajmujecie się też pozycjonowaniem?', a: 'Tak. Każda strona ma w cenie techniczne podstawy SEO, a dla firm, które chcą aktywnie zdobywać wyższe pozycje, oferujemy pozycjonowanie lokalne: optymalizację, Profil Firmy w Google, treści, linki i raporty — jednorazowo lub co miesiąc.'},
   {q: 'Czy domena i hosting są wliczone w cenę?', a: 'Nie. Domena, hosting, dodatkowe integracje i późniejsza opieka są wyceniane osobno. Pomagamy wybrać i kupić domenę oraz hosting, a potem przeprowadzamy publikację.'},
   {q: 'Czy pracujecie tylko z firmami z Chełma?', a: 'Nie. Projektujemy w Chełmie i chętnie spotykamy się z firmami z Chełma i okolic, ale pracujemy też zdalnie z klientami z całej Polski.'},
   {q: 'Ile rund poprawek obejmuje projekt?', a: 'Pakiet START obejmuje jedną rundę poprawek, FIRMA – dwie, a PLUS – trzy.'},

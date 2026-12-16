@@ -13,7 +13,8 @@ export default function SiteFooter() {
       </div>
       <nav className="site-footer-col" aria-label="Oferta">
         <h2>Oferta</h2>
-        <a href="/#uslugi">Usługi</a>
+        <a href="/strony-internetowe-chelm">Strony internetowe Chełm</a>
+        <a href="/pozycjonowanie-chelm">Pozycjonowanie Chełm</a>
         <a href="/#realizacje">Realizacje</a>
         <a href="/#pakiety">Pakiety i ceny</a>
         <a href="/dla-salonow-beauty/">Strony dla salonów beauty</a>

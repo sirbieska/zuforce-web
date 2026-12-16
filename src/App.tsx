@@ -7,6 +7,7 @@ import LaptopPreview from './LaptopPreview';
 import SiteFooter from './SiteFooter';
 import './legal.css';
 import {company, faq, formatPrice, mailto, packages} from './company';
+import {landings} from './landings';
 import {lazy, useCallback, useLayoutEffect, Suspense, useRef, useState} from 'react';
 import {motion, useReducedMotion, useScroll, useSpring, useTransform} from 'framer-motion';
 import {ArrowUpRight, ArrowRight, Code2, Gauge, Smartphone, Layers3, Menu, X, Check, Phone, Mail} from 'lucide-react';
@@ -16,6 +17,7 @@ const BeautyLanding = lazy(() => import('./BeautyLanding'));
 const Brief = lazy(() => import('./Brief'));
 const AuditPage = lazy(() => import('./AuditPage'));
 const PrivacyPolicy = lazy(() => import('./PrivacyPolicy'));
+const LandingPage = lazy(() => import('./LandingPage'));
 
 const normalize = (path: string) => (path.replace(/\/+$/, '') || '/');
 
@@ -93,6 +95,8 @@ function App({path}:{path?:string}){
  if(route === '/audyt') return <Suspense fallback={pageFallback}><AuditPage/></Suspense>;
  if(route === '/dla-salonow-beauty') return <Suspense fallback={pageFallback}><BeautyLanding/></Suspense>;
  if(route === '/polityka-prywatnosci') return <Suspense fallback={pageFallback}><PrivacyPolicy/></Suspense>;
+ const landing = landings.find(l => l.path === route);
+ if(landing) return <Suspense fallback={pageFallback}><LandingPage page={landing}/></Suspense>;
  return <Home/>;
 }
 
@@ -106,7 +110,7 @@ function Home(){
  const stage = reducedMotion ? 'ready' : phase;
  const [menu,setMenu]=useState(false);
  return <div className="site vice-studio">{stage === 'intro' && <LogoIntro onFinish={startTravel}/>}
-<header className="header"><div className="container nav"><a href="#top" aria-label="ZuForce — strona główna"><img src="/logo.svg" className="logo" alt="ZuForce" width={1000} height={250}/></a><nav className={menu?'navlinks open':'navlinks'} aria-label="Menu główne"><a onClick={()=>setMenu(false)} href="#uslugi">Usługi</a><a onClick={()=>setMenu(false)} href="#studio-w-akcji">Studio w akcji</a><a onClick={()=>setMenu(false)} href="/audyt">Darmowy audyt</a><a onClick={()=>setMenu(false)} href="#realizacje">Realizacje</a><a onClick={()=>setMenu(false)} href="#proces">Proces</a><a onClick={()=>setMenu(false)} href="#pakiety">Pakiety</a><a onClick={()=>setMenu(false)} href="#o-mnie">O mnie</a><a onClick={()=>setMenu(false)} href="#faq">FAQ</a><a onClick={()=>setMenu(false)} href="/brief">Brief</a></nav><a className="nav-phone" href={company.phoneHref} aria-label={'Zadzwoń do ZuForce pod numer '+company.phone}><Phone size={17}/> <span>{company.phone}</span></a><a className="nav-cta nav-email" href={mailto('Zapytanie o stronę WWW')} aria-label="Napisz e-mail do ZuForce" title="Napisz e-mail"><Mail size={20}/></a><button className="mobile-menu" aria-label={menu?'Zamknij menu':'Otwórz menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
+<header className="header"><div className="container nav"><a href="#top" aria-label="ZuForce — strona główna"><img src="/logo.svg" className="logo" alt="ZuForce" width={1000} height={250}/></a><nav className={menu?'navlinks open':'navlinks'} aria-label="Menu główne"><a onClick={()=>setMenu(false)} href="#uslugi">Usługi</a><a onClick={()=>setMenu(false)} href="/pozycjonowanie-chelm">Pozycjonowanie</a><a onClick={()=>setMenu(false)} href="#studio-w-akcji">Studio w akcji</a><a onClick={()=>setMenu(false)} href="/audyt">Darmowy audyt</a><a onClick={()=>setMenu(false)} href="#realizacje">Realizacje</a><a onClick={()=>setMenu(false)} href="#proces">Proces</a><a onClick={()=>setMenu(false)} href="#pakiety">Pakiety</a><a onClick={()=>setMenu(false)} href="#o-mnie">O mnie</a><a onClick={()=>setMenu(false)} href="#faq">FAQ</a><a onClick={()=>setMenu(false)} href="/brief">Brief</a></nav><a className="nav-phone" href={company.phoneHref} aria-label={'Zadzwoń do ZuForce pod numer '+company.phone}><Phone size={17}/> <span>{company.phone}</span></a><a className="nav-cta nav-email" href={mailto('Zapytanie o stronę WWW')} aria-label="Napisz e-mail do ZuForce" title="Napisz e-mail"><Mail size={20}/></a><button className="mobile-menu" aria-label={menu?'Zamknij menu':'Otwórz menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
 <Suspense fallback={null}><HomeMotion/></Suspense><ScrollProgress/><main id="top"><section className="studio-hero" data-stage={stage} aria-labelledby="studio-headline">
   <div className="brand-runway" aria-hidden="true">
     <div className="brand-traveller" onAnimationEnd={event => {
@@ -136,7 +140,7 @@ function Home(){
 
 </section>
 <SignatureValueSection/>
-<section id="uslugi" className="section services"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">CO ROBIMY</div><h2>Wszystko, czego potrzebuje<br/><span className="gradient-text">Twoja obecność online.</span></h2></div><p>Tworzymy strony internetowe dla firm z Chełma, okolic i całej Polski. Bez gotowych szablonów — rozwiązania dopasowane do Twojej marki.</p></Reveal><div className="services-grid">{services.map((s,i)=><Reveal key={s.n} delay={i*.08}><article className="service-card"><div className="service-top"><span>{s.n} / 04</span><s.icon size={27} strokeWidth={1.5}/></div><h3>{s.title}</h3><p>{s.desc}</p><div className="card-line"/></article></Reveal>)}</div></div></section>
+<section id="uslugi" className="section services"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">CO ROBIMY</div><h2>Wszystko, czego potrzebuje<br/><span className="gradient-text">Twoja obecność online.</span></h2></div><p>Tworzymy strony internetowe dla firm z Chełma, okolic i całej Polski. Bez gotowych szablonów — rozwiązania dopasowane do Twojej marki. Zobacz też <a className="inline-link" href="/strony-internetowe-chelm">strony WWW w Chełmie</a> i <a className="inline-link" href="/pozycjonowanie-chelm">pozycjonowanie</a>.</p></Reveal><div className="services-grid">{services.map((s,i)=><Reveal key={s.n} delay={i*.08}><article className="service-card"><div className="service-top"><span>{s.n} / 04</span><s.icon size={27} strokeWidth={1.5}/></div><h3>{s.title}</h3><p>{s.desc}</p><div className="card-line"/></article></Reveal>)}</div></div></section>
 <section className="beauty-home-callout" aria-labelledby="beauty-home-title"><div className="container beauty-home-callout-layout"><div className="beauty-home-copy"><span className="beauty-home-kicker"><span aria-hidden="true">✦</span> NOWA OFERTA / DLA BRANŻY BEAUTY</span><h2 id="beauty-home-title">Twój salon zasługuje<br/>na <em>wyjątkową stronę.</em></h2><p>Strony WWW dla fryzjerów, studiów brwi i rzęs oraz salonów kosmetycznych. Zobacz nasze realizacje i przekonaj się, jak możemy pokazać charakter Twojej marki.</p><a href="/dla-salonow-beauty/" className="beauty-home-link">Poznaj ofertę dla salonów <ArrowUpRight size={18} aria-hidden="true"/></a></div><div className="beauty-home-art" aria-hidden="true"><div className="beauty-home-art-glow"/><div className="beauty-home-art-card beauty-home-art-studio"><small>ZUFORCE / PROJECT 01</small><strong>STUDIO K</strong><span>Fryzjer</span></div><div className="beauty-home-art-card beauty-home-art-ib"><small>ZUFORCE / PROJECT 02</small><strong>IB BROWS</strong><span>&amp; Lashes ✦</span></div><div className="beauty-home-art-caption">STUDIO · BEAUTY · WWW</div></div></div></section>
 <MotionShowcase/><WebsitePlayground/><ScrollJourney/><section id="realizacje" className="section showcase"><div className="container"><Reveal className="section-top"><div><div className="section-kicker">WYBRANE REALIZACJE</div><h2>Strony i aplikacje<br/><span className="gradient-text">uszyte na miarę.</span></h2></div><p>Odkryj aplikacje do treningu i nauki oraz strony dwóch salonów z Chełma. Wybierz ekran i zobacz, jak działają nasze projekty.</p></Reveal>
 <AppPortfolio/>
