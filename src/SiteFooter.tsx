@@ -13,18 +13,18 @@ export default function SiteFooter() {
       </div>
       <nav className="site-footer-col" aria-label="Oferta">
         <h2>Oferta</h2>
-        <a href="/strony-internetowe-chelm">Strony internetowe Chełm</a>
-        <a href="/pozycjonowanie-chelm">Pozycjonowanie Chełm</a>
+        <a href="/strony-internetowe-chelm/">Strony internetowe Chełm</a>
+        <a href="/pozycjonowanie-chelm/">Pozycjonowanie Chełm</a>
         <a href="/#realizacje">Realizacje</a>
         <a href="/#pakiety">Pakiety i ceny</a>
         <a href="/dla-salonow-beauty/">Strony dla salonów beauty</a>
-        <a href="/audyt">Darmowy audyt strony</a>
+        <a href="/audyt/">Darmowy audyt strony</a>
       </nav>
       <nav className="site-footer-col" aria-label="Informacje">
         <h2>Informacje</h2>
         <a href="/#faq">Najczęstsze pytania</a>
-        <a href="/brief">Brief projektowy</a>
-        <a href="/polityka-prywatnosci">Polityka prywatności</a>
+        <a href="/brief/">Brief projektowy</a>
+        <a href="/polityka-prywatnosci/">Polityka prywatności</a>
       </nav>
       <address className="site-footer-col">
         <h2>Kontakt</h2>

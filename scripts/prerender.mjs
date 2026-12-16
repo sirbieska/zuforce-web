@@ -37,6 +37,8 @@ const routes = [
   },
 ];
 
+// Netlify przekierowuje /adres → /adres/ (301), więc kanoniczne adresy kończą się ukośnikiem.
+const pageUrl = r => r.path === '/' ? '/' : r.path + '/';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
@@ -100,26 +102,26 @@ function structuredData(route) {
   }
   const breadcrumb = name => ({'@type': 'BreadcrumbList', itemListElement: [
     {'@type': 'ListItem', position: 1, name: 'ZuForce', item: site + '/'},
-    {'@type': 'ListItem', position: 2, name, item: site + route.path},
+    {'@type': 'ListItem', position: 2, name, item: site + pageUrl(route)},
   ]});
-  const faqPage = items => ({'@type': 'FAQPage', '@id': site + route.path + '#faq', mainEntity: items.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))});
+  const faqPage = items => ({'@type': 'FAQPage', '@id': site + pageUrl(route) + '#faq', mainEntity: items.map(f => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))});
   if (route.landing) {
     const l = route.landing;
     return jsonLd({'@context': 'https://schema.org', '@graph': [
-      {'@type': 'Service', '@id': site + l.path + '#usluga', name: l.h1 + ' ' + l.h1Accent.replace('.', ''), serviceType: l.serviceType, description: l.description,
-        url: site + l.path, provider: {'@id': site + '/#firma'}, areaServed: [{'@type': 'City', name: 'Chełm'}, {'@type': 'AdministrativeArea', name: 'województwo lubelskie'}]},
-      {'@type': 'WebPage', url: site + l.path, name: l.title, description: l.description, isPartOf: {'@id': site + '/#strona'}, inLanguage: 'pl-PL', breadcrumb: breadcrumb(l.h1 + ' ' + l.h1Accent.replace('.', ''))},
+      {'@type': 'Service', '@id': site + l.path + '/#usluga', name: l.h1 + ' ' + l.h1Accent.replace('.', ''), serviceType: l.serviceType, description: l.description,
+        url: site + l.path + '/', provider: {'@id': site + '/#firma'}, areaServed: [{'@type': 'City', name: 'Chełm'}, {'@type': 'AdministrativeArea', name: 'województwo lubelskie'}]},
+      {'@type': 'WebPage', url: site + l.path + '/', name: l.title, description: l.description, isPartOf: {'@id': site + '/#strona'}, inLanguage: 'pl-PL', breadcrumb: breadcrumb(l.h1 + ' ' + l.h1Accent.replace('.', ''))},
       faqPage(l.faq), website, business,
     ]});
   }
   if (route.path === '/audyt') return jsonLd({'@context': 'https://schema.org', '@graph': [faqPage(auditFaq)]});
   if (route.meta) {
     return jsonLd({'@context': 'https://schema.org', '@graph': [{
-      '@type': 'WebPage', url: site + route.path, name: route.meta.title, description: route.meta.description,
+      '@type': 'WebPage', url: site + pageUrl(route), name: route.meta.title, description: route.meta.description,
       isPartOf: {'@id': site + '/#strona'}, inLanguage: 'pl-PL',
       breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
         {'@type': 'ListItem', position: 1, name: 'ZuForce', item: site + '/'},
-        {'@type': 'ListItem', position: 2, name: route.meta.title.split(' | ')[0].split(' — ')[0], item: site + route.path},
+        {'@type': 'ListItem', position: 2, name: route.meta.title.split(' | ')[0].split(' — ')[0], item: site + pageUrl(route)},
       ]},
     }, website, business]});
   }
@@ -132,7 +134,7 @@ for (const route of routes) {
   let html = templates.get(route.template);
   if (!html.includes('<div id="root"></div>')) throw new Error(`Brak <div id="root"></div> w ${route.template}`);
   const body = await render(route.path);
-  html = setMeta(html, route.url ?? route.path, route.meta)
+  html = setMeta(html, pageUrl(route), route.meta)
     .replace('<!--app-jsonld-->', structuredData(route))
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   if (route.path !== '/') html = html.replace('<!--app-jsonld-->', '');
@@ -144,7 +146,7 @@ for (const route of routes) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(r => `  <url><loc>${site}${r.url ?? (r.path === '/' ? '/' : r.path)}</loc><lastmod>${today}</lastmod><priority>${r.priority}</priority></url>`).join('\n')}
+${routes.map(r => `  <url><loc>${site}${pageUrl(r)}</loc><lastmod>${today}</lastmod><priority>${r.priority}</priority></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(join(dist, 'sitemap.xml'), sitemap);
@@ -163,11 +165,11 @@ ${packages.map(p => `- Pakiet ${p.name} — od ${fmt(p.price)} zł: ${p.lead}. $
 ## Najważniejsze strony
 
 - [Strona główna](${site}/): usługi, realizacje, proces, pakiety, FAQ i kontakt.
-${landings.map(l => `- [${l.h1} ${l.h1Accent.replace('.', '')}](${site}${l.path}): ${l.description}`).join('\n')}
+${landings.map(l => `- [${l.h1} ${l.h1Accent.replace('.', '')}](${site}${l.path}/): ${l.description}`).join('\n')}
 - [Strony dla salonów beauty](${site}/dla-salonow-beauty/): oferta i realizacje dla branży beauty.
-- [Darmowy audyt strony](${site}/audyt): ocena szybkości, dostępności, technologii i SEO (Google Lighthouse) z orientacyjnym kosztem poprawek.
-- [Brief projektowy](${site}/brief): formularz zapytania o nową stronę (5–10 minut, bez zobowiązań).
-- [Polityka prywatności](${site}/polityka-prywatnosci)
+- [Darmowy audyt strony](${site}/audyt/): ocena szybkości, dostępności, technologii i SEO (Google Lighthouse) z orientacyjnym kosztem poprawek.
+- [Brief projektowy](${site}/brief/): formularz zapytania o nową stronę (5–10 minut, bez zobowiązań).
+- [Polityka prywatności](${site}/polityka-prywatnosci/)
 
 ## Pozycjonowanie (SEO lokalne)
 

@@ -15,9 +15,9 @@ export default function LandingPage({page}: {page: Landing}) {
     <header className="brief-header"><div className="container brief-header-inner">
       <a href="/" aria-label="ZuForce — strona główna"><img src="/logo.svg" alt="ZuForce" width={1000} height={250}/></a>
       <nav className="landing-nav" aria-label="Menu">
-        <a href="/strony-internetowe-chelm">Strony WWW</a>
-        <a href="/pozycjonowanie-chelm">Pozycjonowanie</a>
-        <a href="/audyt">Darmowy audyt</a>
+        <a href="/strony-internetowe-chelm/">Strony WWW</a>
+        <a href="/pozycjonowanie-chelm/">Pozycjonowanie</a>
+        <a href="/audyt/">Darmowy audyt</a>
         <a className="landing-nav-phone" href={company.phoneHref}><Phone size={15} aria-hidden="true"/> {company.phone}</a>
       </nav>
     </div></header>
@@ -30,7 +30,7 @@ export default function LandingPage({page}: {page: Landing}) {
           <h1>{page.h1}<br/><span className="gradient-text">{page.h1Accent}</span></h1>
           <p className="landing-lead">{page.lead}</p>
           <div className="landing-actions">
-            <a className="btn primary" href="/brief">Wyceń projekt <ArrowUpRight size={18} aria-hidden="true"/></a>
+            <a className="btn primary" href="/brief/">Wyceń projekt <ArrowUpRight size={18} aria-hidden="true"/></a>
             <a className="btn secondary" href={company.phoneHref}><Phone size={17} aria-hidden="true"/> {company.phone}</a>
           </div>
           <ul className="landing-highlights">
@@ -97,8 +97,8 @@ export default function LandingPage({page}: {page: Landing}) {
           <h2>{page.cta.title}</h2>
           <p>{page.cta.text}</p>
           <div className="landing-actions">
-            <a className="btn primary" href="/brief">Wypełnij brief (5–10 min) <ArrowUpRight size={18} aria-hidden="true"/></a>
-            <a className="btn secondary" href="/audyt">Darmowy audyt strony</a>
+            <a className="btn primary" href="/brief/">Wypełnij brief (5–10 min) <ArrowUpRight size={18} aria-hidden="true"/></a>
+            <a className="btn secondary" href="/audyt/">Darmowy audyt strony</a>
             <a className="btn secondary" href={mailto(page.cta.subject)}>Napisz e-mail</a>
           </div>
         </div>

@@ -62,5 +62,5 @@ export const faq = [
   {q: 'Czy pracujecie tylko z firmami z Chełma?', a: 'Nie. Projektujemy w Chełmie i chętnie spotykamy się z firmami z Chełma i okolic, ale pracujemy też zdalnie z klientami z całej Polski.'},
   {q: 'Ile rund poprawek obejmuje projekt?', a: 'Pakiet START obejmuje jedną rundę poprawek, FIRMA – dwie, a PLUS – trzy.'},
   {q: 'Jak zacząć współpracę?', a: 'Najprościej wypełnić brief projektowy (5–10 minut), zadzwonić lub napisać e-mail. Wysłanie briefu nie oznacza zamówienia ani obowiązku zapłaty.'},
-  {q: 'Mam już stronę. Czy możecie ją ocenić?', a: 'Tak. Darmowy audyt na zuforce.pl/audyt sprawdza szybkość, dostępność, technologię i widoczność w Google (Google Lighthouse) i pokazuje orientacyjny koszt poprawek.'},
+  {q: 'Mam już stronę. Czy możecie ją ocenić?', a: 'Tak. Darmowy audyt na zuforce.pl/audyt/ sprawdza szybkość, dostępność, technologię i widoczność w Google (Google Lighthouse) i pokazuje orientacyjny koszt poprawek.'},
 ] as const;

@@ -68,7 +68,7 @@ export default function Brief(){
      <Field title="Kto będzie akceptował projekt i przekazywał materiały?">{text('decyzje','Np. właściciel firmy, manager')}</Field>
      <Field title="Dodatkowe pomysły, oczekiwania i ważne informacje">{text('uwagi','Opisz wszystko, co warto wiedzieć o Twojej wymarzonej stronie...',false,5)}</Field>
     </div>
-    <div className="brief-submit-area"><label className="brief-consent"><input type="checkbox" required/> <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania. Podane dane zostaną wykorzystane wyłącznie do obsługi zgłoszenia, zgodnie z <a href="/polityka-prywatnosci" target="_blank" rel="noopener">polityką prywatności</a>. *</span></label>
+    <div className="brief-submit-area"><label className="brief-consent"><input type="checkbox" required/> <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania. Podane dane zostaną wykorzystane wyłącznie do obsługi zgłoszenia, zgodnie z <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">polityką prywatności</a>. *</span></label>
      {status==='ok'?<div className="brief-success" role="status"><CheckCircle2 size={24}/> Dziękujemy! Brief został wysłany. Odezwiemy się po zapoznaniu się z odpowiedziami.</div>:<><button className="btn primary brief-submit" type="submit" disabled={sending}>{sending?'Wysyłanie...':'Wyślij brief projektowy'} <Send size={18}/></button>{status==='error'&&<p className="brief-error" role="alert">Nie udało się wysłać briefu. Spróbuj ponownie lub napisz na <a href={'mailto:'+company.email}>{company.email}</a>.</p>}</>}
      <p className="brief-footnote">Wysłanie briefu nie oznacza zamówienia usługi ani obowiązku zapłaty.</p>
     </div>
