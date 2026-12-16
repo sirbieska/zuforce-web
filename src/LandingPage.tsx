@@ -2,6 +2,7 @@ import {ArrowLeft, ArrowUpRight, Check, Phone} from 'lucide-react';
 import {company, formatPrice, mailto, packages} from './company';
 import type {Landing} from './landings';
 import SiteFooter from './SiteFooter';
+import SiteHeader from './SiteHeader';
 import './legal.css';
 import './landing.css';
 
@@ -12,15 +13,7 @@ const work = [
 
 export default function LandingPage({page}: {page: Landing}) {
   return <div className="landing-page">
-    <header className="brief-header"><div className="container brief-header-inner">
-      <a href="/" aria-label="ZuForce — strona główna"><img src="/logo.svg" alt="ZuForce" width={1000} height={250}/></a>
-      <nav className="landing-nav" aria-label="Menu">
-        <a href="/strony-internetowe-chelm/">Strony WWW</a>
-        <a href="/pozycjonowanie-chelm/">Pozycjonowanie</a>
-        <a href="/audyt/">Darmowy audyt</a>
-        <a className="landing-nav-phone" href={company.phoneHref}><Phone size={15} aria-hidden="true"/> {company.phone}</a>
-      </nav>
-    </div></header>
+    <SiteHeader current={page.path + '/'}/>
 
     <main id="top">
       <section className="landing-hero">

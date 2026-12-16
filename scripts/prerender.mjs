@@ -11,7 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
-const {render, company, faq, packages, missingLegalFields, landings, auditFaq} = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const {render, company, faq, packages, missingLegalFields, landings, auditFaq, cases, posts, author} = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
 const site = company.url;
 const today = new Date().toISOString().slice(0, 10);
@@ -21,6 +21,16 @@ const routes = [
   {path: '/dla-salonow-beauty', template: 'dla-salonow-beauty/index.html', out: 'dla-salonow-beauty/index.html', url: '/dla-salonow-beauty/', priority: '0.9'},
   {path: '/audyt', template: 'audyt/index.html', out: 'audyt/index.html', priority: '0.8'},
   ...landings.map(l => ({path: l.path, template: 'index.html', out: l.path.slice(1) + '/index.html', priority: '0.9', meta: {title: l.title, description: l.description}, landing: l})),
+  {
+    path: '/realizacje', template: 'index.html', out: 'realizacje/index.html', priority: '0.8', kind: 'cases',
+    meta: {title: 'Realizacje — strony WWW i aplikacje z Chełma | ZuForce', description: 'Strony internetowe salonów z Chełma (Studio K Fryzjer, IB Brows & Lashes) i autorskie aplikacje webowe ZuForce Fit i ZuForce Nauka. Zobacz, jak powstały.'},
+  },
+  ...cases.map(c => ({path: '/realizacje/' + c.slug, template: 'index.html', out: `realizacje/${c.slug}/index.html`, priority: '0.7', meta: {title: c.title, description: c.description}, caseStudy: c})),
+  {
+    path: '/blog', template: 'index.html', out: 'blog/index.html', priority: '0.7', kind: 'blog',
+    meta: {title: 'Blog — poradniki o stronach WWW i Google dla firm | ZuForce', description: 'Praktyczne poradniki dla małych firm: ile kosztuje strona internetowa, jak założyć Profil Firmy w Google i jak być widocznym w wyszukiwarce.'},
+  },
+  ...posts.map(p => ({path: '/blog/' + p.slug, template: 'index.html', out: `blog/${p.slug}/index.html`, priority: '0.7', lastmod: p.updated, meta: {title: p.title, description: p.description}, post: p})),
   {
     path: '/brief', template: 'index.html', out: 'brief/index.html', priority: '0.7',
     meta: {
@@ -114,6 +124,37 @@ function structuredData(route) {
       faqPage(l.faq), website, business,
     ]});
   }
+  if (route.post) {
+    const p = route.post;
+    return jsonLd({'@context': 'https://schema.org', '@graph': [
+      {'@type': 'BlogPosting', '@id': site + pageUrl(route) + '#artykul', headline: p.h1, description: p.description, datePublished: p.published, dateModified: p.updated,
+        inLanguage: 'pl-PL', mainEntityOfPage: site + pageUrl(route), image: site + '/og-image.png',
+        author: {'@type': 'Person', name: author.name, url: site + '/'}, publisher: {'@id': site + '/#firma'}},
+      {'@type': 'WebPage', url: site + pageUrl(route), name: p.title, isPartOf: {'@id': site + '/#strona'}, breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
+        {'@type': 'ListItem', position: 1, name: 'ZuForce', item: site + '/'},
+        {'@type': 'ListItem', position: 2, name: 'Blog', item: site + '/blog/'},
+        {'@type': 'ListItem', position: 3, name: p.h1, item: site + pageUrl(route)},
+      ]}},
+      website, business,
+    ]});
+  }
+  if (route.caseStudy) {
+    const c = route.caseStudy;
+    return jsonLd({'@context': 'https://schema.org', '@graph': [
+      {'@type': 'CreativeWork', '@id': site + pageUrl(route) + '#realizacja', name: `${c.name} ${c.nameAccent} — strona internetowa`, description: c.description,
+        url: site + pageUrl(route), image: c.screenshot, creator: {'@id': site + '/#firma'}, about: {'@type': 'LocalBusiness', name: `${c.name} ${c.nameAccent}`, url: c.url, address: {'@type': 'PostalAddress', addressLocality: c.place, addressCountry: 'PL'}}},
+      {'@type': 'WebPage', url: site + pageUrl(route), name: c.title, isPartOf: {'@id': site + '/#strona'}, breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
+        {'@type': 'ListItem', position: 1, name: 'ZuForce', item: site + '/'},
+        {'@type': 'ListItem', position: 2, name: 'Realizacje', item: site + '/realizacje/'},
+        {'@type': 'ListItem', position: 3, name: `${c.name} ${c.nameAccent}`, item: site + pageUrl(route)},
+      ]}},
+      website, business,
+    ]});
+  }
+  if (route.kind === 'blog') return jsonLd({'@context': 'https://schema.org', '@graph': [{'@type': 'Blog', url: site + '/blog/', name: 'Blog ZuForce', inLanguage: 'pl-PL', publisher: {'@id': site + '/#firma'},
+    blogPost: posts.map(p => ({'@type': 'BlogPosting', headline: p.h1, url: `${site}/blog/${p.slug}/`, datePublished: p.published}))}, website, business]});
+  if (route.kind === 'cases') return jsonLd({'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', url: site + '/realizacje/', name: route.meta.title, description: route.meta.description,
+    hasPart: cases.map(c => ({'@type': 'CreativeWork', name: `${c.name} ${c.nameAccent}`, url: `${site}/realizacje/${c.slug}/`}))}, website, business]});
   if (route.path === '/audyt') return jsonLd({'@context': 'https://schema.org', '@graph': [faqPage(auditFaq)]});
   if (route.meta) {
     return jsonLd({'@context': 'https://schema.org', '@graph': [{
@@ -146,7 +187,7 @@ for (const route of routes) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(r => `  <url><loc>${site}${pageUrl(r)}</loc><lastmod>${today}</lastmod><priority>${r.priority}</priority></url>`).join('\n')}
+${routes.map(r => `  <url><loc>${site}${pageUrl(r)}</loc><lastmod>${r.lastmod ?? today}</lastmod><priority>${r.priority}</priority></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(join(dist, 'sitemap.xml'), sitemap);
@@ -176,12 +217,16 @@ ${landings.map(l => `- [${l.h1} ${l.h1Accent.replace('.', '')}](${site}${l.path}
 ${landings.find(l => l.path === '/pozycjonowanie-chelm').sections[0].items.map(i => `- ${i.title}: ${i.text}`).join('\n')}
 - Model współpracy: jednorazowa optymalizacja lub miesięczna opieka; wycena indywidualna po bezpłatnym audycie. Bez gwarancji konkretnych pozycji.
 
-## Realizacje
+## Realizacje (opisy: ${site}/realizacje/)
 
-- Studio K Fryzjer, Chełm — https://studiokfryzjer.pl/
-- IB Brows & Lashes, Chełm — https://ib-brows-lashes.netlify.app/
+- Studio K Fryzjer, Chełm — https://studiokfryzjer.pl/ (opis: ${site}/realizacje/studio-k-fryzjer/)
+- IB Brows & Lashes, Chełm — https://ib-brows-lashes.netlify.app/ (opis: ${site}/realizacje/ib-brows-lashes/)
 - ZuForce Fit — osobisty dziennik treningowy (aplikacja webowa).
 - ZuForce Nauka — gry edukacyjne dla klasy (aplikacja webowa).
+
+## Blog — poradniki
+
+${posts.map(p => `- [${p.h1}](${site}/blog/${p.slug}/): ${p.description}`).join('\n')}
 
 ## Najczęstsze pytania
 

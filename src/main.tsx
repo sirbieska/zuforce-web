@@ -9,8 +9,6 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
 import App from './App';
 import './styles.css';
-import '@fontsource/barlow-condensed/800-italic.css';
-import './vice.css';
 
 const root = document.getElementById('root')!;
 const app = <React.StrictMode><App/></React.StrictMode>;
@@ -18,3 +16,4 @@ const app = <React.StrictMode><App/></React.StrictMode>;
 // tylko „ożywia” gotowy HTML. W trybie dev (vite) root jest pusty i renderujemy od zera.
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
+import './theme.css';
