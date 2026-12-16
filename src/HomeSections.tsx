@@ -1,4 +1,4 @@
-import {useState, type FormEvent} from 'react';
+import {useEffect, useState, type FormEvent} from 'react';
 import {ArrowRight, ArrowUpRight, CheckCircle2, Send, Star} from 'lucide-react';
 import {cases} from './cases';
 import {company} from './company';
@@ -93,6 +93,7 @@ const appShots = [
   {src: '/portfolio-apps/school-english.jpg', alt: 'ZuForce Nauka — próbny test z angielskiego', label: 'Nauka · angielski przed sprawdzianem'},
   {src: '/portfolio-apps/school-hub.jpg', alt: 'ZuForce Nauka — panel ucznia i ranking klasy', label: 'Nauka · rekordy i ranking klasy'},
   {src: '/portfolio-apps/school-login.jpg', alt: 'ZuForce Nauka — ekran logowania', label: 'Nauka · konto ucznia'},
+  {src: '/portfolio-apps/mikolajki-kolo.jpg', alt: 'Mikołajkowe koło — losowanie prezentów dla klasy', label: 'Mikołajkowe koło · zagraj za darmo'},
   {src: '/portfolio-apps/fit-food.jpg', alt: 'ZuForce Fit — dziennik posiłków', label: 'Fit · dziennik posiłków'},
   {src: '/portfolio-apps/fit-weight.jpg', alt: 'ZuForce Fit — wykres postępów', label: 'Fit · AI analizuje postępy'},
 ];
@@ -134,4 +135,22 @@ export function ContactForm() {
     <button className="zf-btn zf-btn-primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Wysyłanie…' : 'Wyślij wiadomość'} <Send size={16} aria-hidden="true"/></button>
     {status === 'error' && <p className="zf-form-error" role="alert">Nie udało się wysłać. Napisz na <a href={'mailto:' + company.email}>{company.email}</a> lub zadzwoń: <a href={company.phoneHref}>{company.phone}</a>.</p>}
   </form>;
+}
+
+// Licznik odwiedzin strony głównej (patrz netlify/functions/licznik.mjs).
+export function VisitCounter() {
+  const [visits, setVisits] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    fetch('/api/licznik?strona=zuforce', {method: 'POST', credentials: 'omit'})
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => typeof d.visits === 'number' ? setVisits(d.visits) : setFailed(true))
+      .catch(() => setFailed(true));
+  }, []);
+  if (failed) return null;
+  return <p className="zf-visits" role="status" aria-live="polite">
+    <span className="zf-visits-dot" aria-hidden="true"/>
+    <strong>{visits === null ? '…' : new Intl.NumberFormat('pl-PL').format(visits)}</strong>
+    <span>odwiedzin strony ZuForce</span>
+  </p>;
 }

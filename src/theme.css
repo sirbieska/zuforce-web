@@ -367,3 +367,10 @@ body{background:var(--zf-bg)}
 .zf-figure-pair img{aspect-ratio:1030/625;max-height:none}
 @media(max-width:560px){.zf-figure-pair>div{grid-template-columns:1fr}}
 .zf-gallery figure{flex-basis:min(70%,340px)}
+
+/* Licznik odwiedzin w hero */
+.zf-visits{display:flex;width:fit-content;align-items:center;gap:10px;margin:26px 0 0;padding:10px 16px;border-radius:999px;background:#0d2140cc;border:1px solid #2f7bff66;box-shadow:0 10px 30px -12px #2f7bff88;font-size:14px;color:#c4d3e8}
+.zf-visits strong{font:700 20px/1 'Space Grotesk',sans-serif;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.zf-visits-dot{width:9px;height:9px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 4px #22d3ee26,0 0 12px #22d3ee;animation:zf-visits-pulse 2s ease-in-out infinite}
+@keyframes zf-visits-pulse{50%{box-shadow:0 0 0 7px #22d3ee14,0 0 16px #22d3ee}}
+@media(prefers-reduced-motion:reduce){.zf-visits-dot{animation:none}}
