@@ -14,8 +14,8 @@ const projects = [
   },
   {
     id: 'zuforce-nauka', name: 'ZuForce Nauka', category: 'Gry edukacyjne dla klasy',
-    intro: 'Jedna klasa, wspólny materiał i krótkie rundy przed sprawdzianem. Uczeń może przećwiczyć słówka, poprawić czas mnożenia albo zagrać w quiz łączący angielski, mnożenie i dzielenie.',
-    more: 'Zakres gier dobieramy do materiału Twojej klasy. Masz listę słówek lub lekturę na sprawdzian? Na tej bazie możemy przygotować grę na czas albo dodać agenta AI, który ułoży pytania, przeprowadzi próbny test i wskaże zagadnienia do powtórki.',
+    intro: 'Sześć autorskich gier: wyścigi z mnożenia i dzielenia, Zbieracz punktów, angielski, Polski na 6! i quiz z lektury. Dzieci rywalizują, grają o nagrody i zdobywają wiedzę — korzystają już dwie klasy trzecie.',
+    more: 'Każdy etap ocenia postępy dziecka i dodaje coraz trudniejsze poziomy pytań, które automatycznie generuje AI — zintegrowaliśmy Claude i ChatGPT. Projekt rozwijamy przez lata, aby objąć klasy 3–8 szkoły podstawowej.',
     slides: [
       ['school-game', 'Wyścig', 'Dziesięć działań na czas', 'Zegar startuje wraz z pierwszym działaniem. Po pomyłce pojawia się podpowiedź, a czas biegnie dalej. Wynik możesz porównać z rekordami klasy.'],
       ['school-english', 'Angielski', 'Próba przed sprawdzianem z Unit 2', 'Dwadzieścia zadań z materiału danego działu. Uczeń tłumaczy słowa w obie strony, uzupełnia luki, odpowiada Yes lub No i może posłuchać wymowy.'],

@@ -55,6 +55,8 @@ export default function PrivacyPolicy() {
         <p>Narzędzie na stronie /audyt przesyła wpisany adres strony WWW do usługi Google PageSpeed Insights, aby wykonać pomiar. Nie zapisujemy wyników audytu ani adresu po naszej stronie. Aby chronić usługę przed nadużyciami, nasz dostawca hostingu (Netlify) ogranicza liczbę zapytań z jednego adresu IP (art. 6 ust. 1 lit. f RODO – bezpieczeństwo usługi).</p>
         <h3>Realizacja umowy i rozliczenia</h3>
         <p>Jeśli zawrzemy umowę, przetwarzamy dane potrzebne do jej wykonania (art. 6 ust. 1 lit. b RODO) oraz do wystawienia faktur i prowadzenia księgowości (art. 6 ust. 1 lit. c RODO – obowiązek prawny).</p>
+        <h3>Licznik odwiedzin</h3>
+        <p>Na stronie głównej i w Strefie Nauki pokazujemy publiczny licznik odwiedzin. Aby jedna osoba nie była liczona wielokrotnie w ciągu dnia, serwer tworzy jednorazowy skrót (SHA-256) z daty, adresu IP, typu przeglądarki i tajnego klucza. Zapisujemy wyłącznie ten skrót — nie zapisujemy adresu IP ani nie umieszczamy niczego w Twojej przeglądarce. Skrót zmienia się każdego dnia, więc nie pozwala śledzić Cię między dniami ani zidentyfikować (art. 6 ust. 1 lit. f RODO – nasz prawnie uzasadniony interes w prowadzeniu statystyki odwiedzin).</p>
         <h3>Logi serwera</h3>
         <p>Jak każda strona internetowa, serwer hostingu automatycznie zapisuje techniczne informacje o odwiedzinach, m.in. adres IP, datę i godzinę, adres odwiedzanej podstrony i typ przeglądarki. Służą one bezpieczeństwu i poprawnemu działaniu strony (art. 6 ust. 1 lit. f RODO).</p>
       </section>

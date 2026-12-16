@@ -1,7 +1,7 @@
 import './studio-hero.css';
 import LogoIntro from './LogoIntro';
 import SplitText from './components/SplitText';
-import {AppGallery, BeforeAfter, ContactForm, ResultsBand, Reviews, ThreeSteps} from './HomeSections';
+import {AppGallery, BeforeAfter, ContactForm, ResultsBand, Reviews, ThreeSteps, VisitCounter} from './HomeSections';
 import SiteHeader from './SiteHeader';
 import {cases} from './cases';
 import {posts} from './blog';
@@ -30,7 +30,7 @@ const services=[{icon:Code2,n:'01',title:'Strony internetowe',desc:'Autorskie st
 const workCards:{href:string,name:string,meta:string,image:string,alt:string,stat?:string}[]=[
  ...cases.map(c=>({href:`/realizacje/${c.slug}/`,name:`${c.name} ${c.nameAccent}`,meta:c.industry,image:c.screenshot,alt:`Zrzut ekranu strony ${c.name} ${c.nameAccent}`,stat:c.results?`${c.results.stats[0].value} ${c.results.stats[0].label}`:undefined})),
  {href:'/blog/zuforce-fit-dziennik-treningowy/',name:'ZuForce Fit',meta:'Aplikacja · dziennik treningowy',image:'/portfolio-apps/fit-weight.jpg',alt:'Ekran aplikacji ZuForce Fit',stat:'AI analizuje postępy i układa plan'},
- {href:'/blog/zuforce-nauka-gry-edukacyjne-dla-klasy/',name:'ZuForce Nauka',meta:'Aplikacja · gry edukacyjne',image:'/portfolio-apps/school-game.jpg',alt:'Ekran aplikacji ZuForce Nauka',stat:'2 klasy trzecie ćwiczą w grach'},
+ {href:'/blog/zuforce-nauka-gry-edukacyjne-dla-klasy/',name:'ZuForce Nauka',meta:'Aplikacja · gry edukacyjne',image:'/portfolio-apps/school-game.jpg',alt:'Ekran aplikacji ZuForce Nauka',stat:'6 gier z AI · 2 klasy trzecie'},
 ];
 function Reveal({children,className='',delay=0}:{children:React.ReactNode,className?:string,delay?:number}){const reduce=useReducedMotion();return <motion.div className={className} initial={reduce?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.14}} transition={{duration:.65,delay,ease:[.2,.7,.2,1]}}>{children}</motion.div>}
 
@@ -116,6 +116,7 @@ function Home(){
       <a className="studio-work" href="#realizacje">Zobacz realizacje</a>
     </div>
     <a className="studio-audit" href="/audyt/">Masz już stronę? Sprawdź ją bezpłatnie</a>
+    <VisitCounter/>
   </div>
 
 </section>

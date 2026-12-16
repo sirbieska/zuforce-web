@@ -9,7 +9,8 @@ import './legal.css';
 
 const apps = [
   {name: 'ZuForce Fit', text: 'Dziennik treningowy z AI: analiza postępów i posiłków, nowe cele, plan żywieniowy i treningowy oraz agent AI jako osobisty trener.', image: '/portfolio-apps/fit-weight.jpg', href: '#zuforce-fit'},
-  {name: 'ZuForce Nauka', text: 'Gry edukacyjne dla klasy: mnożenie na czas, angielski i ranking klasy.', image: '/portfolio-apps/school-game.jpg', href: '#zuforce-nauka'},
+  {name: 'ZuForce Nauka', text: 'Sześć gier edukacyjnych z AI (Claude i ChatGPT): dzieci rywalizują, grają o nagrody i zdobywają wiedzę. Korzystają już dwie klasy trzecie.', image: '/portfolio-apps/school-game.jpg', href: '#zuforce-nauka'},
+  {name: 'Mikołajkowe koło', text: 'Darmowe losowanie mikołajek: koło fortuny w klasie albo pokój online z prywatnymi PIN-ami. Nikt nie wylosuje siebie.', image: '/portfolio-apps/mikolajki-kolo.jpg', href: '/blog/mikolajkowe-kolo-losowanie-prezentow-dla-klasy/'},
 ];
 
 export function CasesIndex() {
