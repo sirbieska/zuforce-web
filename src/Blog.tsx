@@ -48,6 +48,7 @@ function renderBlock(block: Block, i: number) {
     case 'ol': return <ol key={i}>{block.items.map(t => <li key={t}>{t}</li>)}</ol>;
     case 'tip': return <aside key={i} className="zf-tip"><strong>{block.title}</strong><p>{block.text}</p></aside>;
     case 'img': return <figure key={i} className="zf-figure"><img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy"/>{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
+    case 'pair': return <figure key={i} className="zf-figure zf-figure-pair"><div>{block.images.map(im => <img key={im.src} src={im.src} alt={im.alt} width={1030} height={625} loading="lazy"/>)}</div>{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
     case 'cta': return <aside key={i} className="zf-inline-cta"><p>{block.text}</p><a className="zf-btn zf-btn-primary" href={block.href}>{block.label} <ArrowUpRight size={16} aria-hidden="true"/></a></aside>;
   }
 }

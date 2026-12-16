@@ -5,7 +5,7 @@ const projects = [
   {
     id: 'zuforce-fit', name: 'ZuForce Fit', category: 'Osobisty dziennik treningowy',
     intro: 'Zaczęliśmy od planu jednej osoby. Z jej treningów, ulubionych posiłków i sposobu mierzenia postępów powstała aplikacja, którą można dalej rozwijać na własnych zasadach.',
-    more: 'Na tym samym fundamencie możemy zbudować Twój zestaw ćwiczeń, dowolną liczbę serii i powtórzeń, a także agenta AI do proponowania treningów. Możesz zamówić analizę nawyków żywieniowych, powiadomienia o ustalonym bilansie kalorii i cykliczną wysyłkę raportów.',
+    more: 'Aplikacja łączy się z AI: na bieżąco analizuje postępy i jedzenie, wyznacza nowe cele oraz proponuje nowy plan żywieniowy i treningowy. Agent AI jest osobistym motywatorem i trenerem. Na tym samym fundamencie zbudujemy aplikację dla Twoich podopiecznych.',
     slides: [
       ['fit-weight', 'Postępy', 'Waga i obwody na wykresie', 'Wybierz zakres czasu i porównaj pomiary pasa, uda i bicepsa. Podsumowanie postępów możesz pobrać jako raport.'],
       ['fit-training', 'Trening', 'Każda seria ma swój zapis', 'Zaplanuj dzień w kalendarzu, a podczas ćwiczeń wpisuj ciężar i faktyczną liczbę powtórzeń. Notatka pomoże Ci przygotować kolejny trening.'],

@@ -8,7 +8,7 @@ import CtaBand from './CtaBand';
 import './legal.css';
 
 const apps = [
-  {name: 'ZuForce Fit', text: 'Osobisty dziennik treningowy: plany, serie, posiłki i wykresy postępów.', image: '/portfolio-apps/fit-weight.jpg', href: '#zuforce-fit'},
+  {name: 'ZuForce Fit', text: 'Dziennik treningowy z AI: analiza postępów i posiłków, nowe cele, plan żywieniowy i treningowy oraz agent AI jako osobisty trener.', image: '/portfolio-apps/fit-weight.jpg', href: '#zuforce-fit'},
   {name: 'ZuForce Nauka', text: 'Gry edukacyjne dla klasy: mnożenie na czas, angielski i ranking klasy.', image: '/portfolio-apps/school-game.jpg', href: '#zuforce-nauka'},
 ];
 
