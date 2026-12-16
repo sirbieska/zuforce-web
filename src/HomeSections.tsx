@@ -93,9 +93,8 @@ const appShots = [
   {src: '/portfolio-apps/school-english.jpg', alt: 'ZuForce Nauka — próbny test z angielskiego', label: 'Nauka · angielski przed sprawdzianem'},
   {src: '/portfolio-apps/school-hub.jpg', alt: 'ZuForce Nauka — panel ucznia i ranking klasy', label: 'Nauka · rekordy i ranking klasy'},
   {src: '/portfolio-apps/school-login.jpg', alt: 'ZuForce Nauka — ekran logowania', label: 'Nauka · konto ucznia'},
-  {src: '/portfolio-apps/fit-training.jpg', alt: 'ZuForce Fit — zapis treningu', label: 'Fit · trening seria po serii'},
   {src: '/portfolio-apps/fit-food.jpg', alt: 'ZuForce Fit — dziennik posiłków', label: 'Fit · dziennik posiłków'},
-  {src: '/portfolio-apps/fit-weight.jpg', alt: 'ZuForce Fit — wykres postępów', label: 'Fit · postępy na wykresie'},
+  {src: '/portfolio-apps/fit-weight.jpg', alt: 'ZuForce Fit — wykres postępów', label: 'Fit · AI analizuje postępy'},
 ];
 
 export function AppGallery() {

@@ -262,7 +262,7 @@ body{background:var(--zf-bg)}
 .studio-line:last-child{text-shadow:none!important}
 
 /* Logo w hero: obrót wokół własnej osi, poświata i pierścienie */
-.studio-hero[data-stage="ready"] .brand-emblem{animation:zf-logo-spin 7s linear infinite!important;filter:drop-shadow(0 0 22px #2f7bffcc) drop-shadow(0 0 60px #22d3ee55)}
+.studio-hero[data-stage="ready"] .brand-emblem{animation:zf-logo-spin 7s linear infinite!important;filter:none}
 @keyframes zf-logo-spin{from{transform:perspective(1100px) rotateY(0deg)}to{transform:perspective(1100px) rotateY(360deg)}}
 .studio-hero[data-stage="ready"] .brand-traveller::before,.studio-hero[data-stage="ready"] .brand-traveller::after{content:'';position:absolute;left:19%;top:50%;translate:-50% -50%;aspect-ratio:1;border-radius:50%;pointer-events:none}
 .studio-hero[data-stage="ready"] .brand-traveller::before{width:46%;background:radial-gradient(circle,#2f7bff59 0%,#22d3ee1f 45%,transparent 70%);animation:zf-logo-pulse 3.5s ease-in-out infinite}
@@ -360,3 +360,10 @@ body{background:var(--zf-bg)}
 @media(prefers-reduced-motion:reduce){
   .studio-hero[data-stage="ready"] .brand-emblem,.studio-hero[data-stage="ready"] .brand-traveller::before,.studio-hero[data-stage="ready"] .brand-traveller::after{animation:none!important}
 }
+
+/* Zrzuty ekranu w artykułach: mniejsze, para obok siebie */
+.zf-figure img{max-height:420px;object-fit:cover;object-position:top}
+.zf-figure-pair>div{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.zf-figure-pair img{aspect-ratio:1030/625;max-height:none}
+@media(max-width:560px){.zf-figure-pair>div{grid-template-columns:1fr}}
+.zf-gallery figure{flex-basis:min(70%,340px)}

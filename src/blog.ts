@@ -8,7 +8,8 @@ export type Block =
   | {type: 'ul' | 'ol'; items: string[]}
   | {type: 'tip'; title: string; text: string}
   | {type: 'cta'; text: string; href: string; label: string}
-  | {type: 'img'; src: string; alt: string; caption?: string; width: number; height: number};
+  | {type: 'img'; src: string; alt: string; caption?: string; width: number; height: number}
+  | {type: 'pair'; images: {src: string; alt: string}[]; caption?: string};
 
 export type Post = {
   slug: string;
@@ -67,43 +68,53 @@ export const posts: Post[] = [
   },
   {
     slug: 'zuforce-fit-dziennik-treningowy',
-    title: 'ZuForce Fit — jak budujemy osobisty dziennik treningowy i żywieniowy | ZuForce',
-    h1: 'ZuForce Fit: osobisty dziennik treningowy, który nabiera kształtów',
-    description: 'Kulisy budowy ZuForce Fit: plany treningowe z kalendarzem, zapis serii i powtórzeń, demonstracje ćwiczeń, dziennik posiłków z makro i raporty postępów — w prywatnej aplikacji webowej.',
-    excerpt: 'Plany treningowe w kalendarzu, zapis każdej serii, demonstracje ćwiczeń, dziennik posiłków i raporty postępów. Pokazujemy, jak rośnie ZuForce Fit.',
+    title: 'ZuForce Fit — aplikacja treningowa z agentem AI, który analizuje postępy | ZuForce',
+    h1: 'ZuForce Fit: dziennik treningowy z osobistym trenerem AI',
+    description: 'ZuForce Fit łączy się z AI: na bieżąco analizuje postępy i posiłki, wyznacza nowe cele, proponuje plan żywieniowy i treningowy, a agent AI jest Twoim osobistym motywatorem i trenerem.',
+    excerpt: 'Treningi, posiłki i postępy w jednym miejscu — a do tego AI, które analizuje Twoje wyniki, wyznacza nowe cele i układa plan. Agent AI jest Twoim osobistym trenerem i motywatorem.',
     published: '2026-12-17',
     updated: '2026-12-17',
     readingMinutes: 4,
     tag: 'Realizacje',
-    cover: '/portfolio-apps/fit-training.jpg',
+    cover: '/portfolio-apps/fit-weight.jpg',
     body: [
-      {type: 'p', text: 'ZuForce Fit zaczął się od planu treningowego jednej osoby i prostej potrzeby: mieć treningi, posiłki i postępy w jednym miejscu, na telefonie, bez reklam i bez oddawania danych do dużej aplikacji. Z tygodnia na tydzień aplikacja nabiera kształtów.'},
-      {type: 'img', src: '/portfolio-apps/fit-training.jpg', alt: 'Ekran treningu w ZuForce Fit', caption: 'Każda seria ma swój zapis: ciężar, powtórzenia i notatka (dane demonstracyjne).', width: 1030, height: 625},
+      {type: 'p', text: 'ZuForce Fit zaczął się od planu treningowego jednej osoby i prostej potrzeby: mieć treningi, posiłki i postępy w jednym miejscu, na telefonie i bez reklam. Dziś to coś więcej niż dziennik — aplikacja łączy się z AI i z tygodnia na tydzień nabiera kształtów.'},
+      {type: 'tip', title: 'W skrócie', text: 'AI na bieżąco analizuje postępy i jedzenie, wyznacza nowe cele oraz proponuje nowy plan żywieniowy i treningowy. Agent AI jest Twoim osobistym motywatorem i trenerem.'},
+      {type: 'pair', images: [
+        {src: '/portfolio-apps/fit-weight.jpg', alt: 'Wykres postępów w ZuForce Fit'},
+        {src: '/portfolio-apps/fit-food.jpg', alt: 'Dziennik posiłków w ZuForce Fit'},
+      ], caption: 'Postępy na wykresie i dziennik posiłków (dane demonstracyjne).'},
+      {type: 'h2', text: 'AI, które pracuje razem z Tobą'},
+      {type: 'ul', items: [
+        'Na bieżąco analizuje postępy: pomiary, treningi i ich regularność.',
+        'Analizuje jedzenie — kalorie i makroskładniki z dziennika posiłków.',
+        'Wyznacza nowe cele, gdy poprzednie są już w zasięgu.',
+        'Proponuje nowy plan żywieniowy i treningowy dopasowany do Twoich wyników.',
+      ]},
+      {type: 'h2', text: 'Agent AI: osobisty motywator i trener'},
+      {type: 'p', text: 'W aplikacji działa agent AI, z którym rozmawiasz jak z trenerem. Podpowie, co zmienić w planie, przypomni o celu, kiedy brakuje motywacji, i wyjaśni, skąd biorą się wyniki. To jak trener personalny w kieszeni — dostępny o każdej porze.'},
       {type: 'h2', text: 'Trening krok po kroku'},
       {type: 'ul', items: [
-        'Plany treningowe całego ciała (FBW A/B) z trzema seriami, ćwiczeniami na ramiona, aerobami i deską na czas.',
-        'Kalendarz, w którym widać zaplanowane i wykonane treningi dzień po dniu.',
-        'Podczas ćwiczeń wpisujesz ciężar i faktyczną liczbę powtórzeń; aplikacja podpowiada wyniki z poprzedniego treningu.',
+        'Plany treningowe całego ciała z seriami, aerobami i ćwiczeniami na czas.',
+        'Kalendarz z zaplanowanymi i wykonanymi treningami dzień po dniu.',
+        'Zapis ciężaru i powtórzeń w każdej serii, z podpowiedzią wyników z poprzedniego treningu.',
         'Demonstracje ćwiczeń na telefonie — widać, jak poprawnie wykonać ruch.',
-        'Wspólna historia treningów siłowych i cardio — wpisy cardio można poprawiać.',
+        'Wspólna historia treningów siłowych i cardio.',
       ]},
-      {type: 'h2', text: 'Posiłki bez liczenia od zera'},
-      {type: 'p', text: 'Dziennik posiłków zapisuje kalorie i makroskładniki. Dania, które często wracają na talerz, dodasz ponownie jednym kliknięciem z szybkiej listy, zbudowanej z Twojej historii.'},
-      {type: 'img', src: '/portfolio-apps/fit-food.jpg', alt: 'Dziennik posiłków w ZuForce Fit', caption: 'Dziennik posiłków z szybką listą ulubionych dań (dane demonstracyjne).', width: 1030, height: 625},
-      {type: 'h2', text: 'Postępy na wykresie i w raporcie'},
-      {type: 'p', text: 'Pomiary wagi i obwodów trafiają na wykres z wyborem zakresu czasu. Podsumowanie postępów można pobrać jako prywatny raport, a aplikacja pomaga je przeanalizować.'},
-      {type: 'img', src: '/portfolio-apps/fit-weight.jpg', alt: 'Wykres postępów w ZuForce Fit', caption: 'Wykres pomiarów z wyborem zakresu czasu (dane demonstracyjne).', width: 1030, height: 625},
-      {type: 'h2', text: 'Prywatność wbudowana w projekt'},
+      {type: 'h2', text: 'Posiłki i postępy'},
+      {type: 'p', text: 'Dziennik posiłków zapisuje kalorie i makroskładniki, a ulubione dania dodasz jednym kliknięciem z szybkiej listy. Pomiary trafiają na wykres z wyborem zakresu czasu, a podsumowanie postępów można pobrać jako prywatny raport.'},
+      {type: 'h2', text: 'Prywatność'},
       {type: 'ul', items: [
         'Logowanie e-mailem i hasłem, bez publicznej rejestracji.',
-        'Dane w prywatnej bazie danych, a reguły bezpieczeństwa (Row Level Security) pozwalają każdemu widzieć wyłącznie własne wpisy.',
-        'Żadnych reklam i żadnego udostępniania danych na zewnątrz.',
+        'Reguły bezpieczeństwa bazy (Row Level Security) pozwalają każdemu widzieć wyłącznie własne wpisy.',
+        'Bez reklam.',
       ]},
       {type: 'h2', text: 'Co może powstać dla Ciebie?'},
-      {type: 'p', text: 'Na tym samym fundamencie możemy zbudować Twój zestaw ćwiczeń, dowolną liczbę serii i powtórzeń, a także agenta AI, który proponuje treningi, analizuje nawyki żywieniowe albo cyklicznie wysyła raporty — dla trenera personalnego, klubu albo siłowni.'},
-      {type: 'cta', text: 'Trener lub klub z pomysłem na aplikację dla podopiecznych?', href: '/brief/', label: 'Porozmawiajmy o projekcie'},
+      {type: 'p', text: 'Na tym samym fundamencie zbudujemy aplikację dla trenera personalnego, klubu albo siłowni: z Twoimi planami, Twoimi ćwiczeniami i agentem AI, który prowadzi podopiecznych między treningami.'},
+      {type: 'cta', text: 'Trener lub klub z pomysłem na aplikację z AI?', href: '/brief/', label: 'Porozmawiajmy o projekcie'},
     ],
   },
+
   {
     slug: 'ile-kosztuje-strona-internetowa',
     title: 'Ile kosztuje strona internetowa w 2027? Ceny i co wpływa na koszt | ZuForce',
