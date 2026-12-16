@@ -23,7 +23,7 @@ const routes = [
   ...landings.map(l => ({path: l.path, template: 'index.html', out: l.path.slice(1) + '/index.html', priority: '0.9', meta: {title: l.title, description: l.description}, landing: l})),
   {
     path: '/realizacje', template: 'index.html', out: 'realizacje/index.html', priority: '0.8', kind: 'cases',
-    meta: {title: 'Realizacje — strony WWW i aplikacje z Chełma | ZuForce', description: 'Strony internetowe salonów z Chełma (Studio K Fryzjer, IB Brows & Lashes) i autorskie aplikacje webowe ZuForce Fit i ZuForce Nauka. Zobacz, jak powstały.'},
+    meta: {title: 'Realizacje — strony WWW i aplikacje webowe z wynikami w Google | ZuForce', description: 'Strony internetowe salonów z Chełma (Studio K Fryzjer, IB Brows & Lashes) i autorskie aplikacje webowe ZuForce Fit i ZuForce Nauka. Zobacz, jak powstały.'},
   },
   ...cases.map(c => ({path: '/realizacje/' + c.slug, template: 'index.html', out: `realizacje/${c.slug}/index.html`, priority: '0.7', meta: {title: c.title, description: c.description}, caseStudy: c})),
   {
@@ -34,8 +34,8 @@ const routes = [
   {
     path: '/brief', template: 'index.html', out: 'brief/index.html', priority: '0.7',
     meta: {
-      title: 'Brief projektowy — zapytaj o stronę WWW | ZuForce Chełm',
-      description: 'Opowiedz o swojej firmie i wymarzonej stronie internetowej. Brief zajmuje 5–10 minut i nie zobowiązuje do zamówienia. ZuForce — strony WWW w Chełmie i całej Polsce.',
+      title: 'Brief projektowy — zapytaj o stronę WWW | ZuForce',
+      description: 'Opowiedz o swojej firmie i wymarzonej stronie internetowej. Brief zajmuje 5–10 minut i nie zobowiązuje do zamówienia. ZuForce — strony WWW dla firm z całej Polski i świata.',
     },
   },
   {
@@ -74,7 +74,7 @@ const business = {
   url: site + '/',
   logo: site + '/logo.svg',
   image: site + '/og-image.png',
-  description: 'Projektowanie i tworzenie nowoczesnych stron internetowych dla firm z Chełma i okolic oraz zdalnie w całej Polsce.',
+  description: 'Projektowanie i tworzenie nowoczesnych stron internetowych i aplikacji webowych dla firm z całej Polski i zagranicy. Siedziba w Chełmie.',
   telephone: company.phone.replace(/\s/g, ''),
   email: company.email,
   ...(company.nip && {taxID: company.nip, vatID: company.vatPayer ? 'PL' + company.nip : undefined}),
@@ -86,7 +86,7 @@ const business = {
     addressRegion: company.region,
     addressCountry: company.country,
   },
-  areaServed: [{'@type': 'City', name: 'Chełm'}, {'@type': 'AdministrativeArea', name: 'województwo lubelskie'}, {'@type': 'Country', name: 'Polska'}],
+  areaServed: [{'@type': 'Country', name: 'Polska'}, 'Cały świat (zdalnie)'],
   priceRange: `od ${packages[0].price} zł netto`,
   knowsAbout: ['Tworzenie stron internetowych', 'Projektowanie stron WWW', 'Strony dla salonów beauty', 'Responsive Web Design', 'React', 'Techniczne SEO', 'Aplikacje webowe'],
   hasOfferCatalog: {
@@ -193,9 +193,9 @@ ${routes.map(r => `  <url><loc>${site}${pageUrl(r)}</loc><lastmod>${r.lastmod ??
 await writeFile(join(dist, 'sitemap.xml'), sitemap);
 
 const fmt = n => new Intl.NumberFormat('pl-PL').format(n).replace(/\u00a0/g, ' ');
-const llms = `# ZuForce — strony internetowe Chełm
+const llms = `# ZuForce — strony internetowe i aplikacje webowe
 
-> ZuForce projektuje i tworzy nowoczesne strony internetowe oraz aplikacje webowe dla małych i średnich firm z Chełma, województwa lubelskiego i zdalnie z całej Polski. Autorski kod (React), responsywny design, techniczne SEO i pomoc od projektu po publikację.
+> ZuForce projektuje i tworzy nowoczesne strony internetowe oraz aplikacje webowe dla firm z całej Polski i zagranicy (siedziba: Chełm). Strony klientów osiągają średnio 3,6. pozycję w Google (Studio K Fryzjer, dane z Search Console, paź–gru 2026), a z aplikacji edukacyjnej ZuForce Nauka korzystają dwie klasy trzecie. Autorski kod (React), responsywny design, techniczne SEO i pomoc od projektu po publikację.
 
 ## Oferta i ceny (netto, ceny „od”)
 
@@ -220,7 +220,7 @@ ${landings.find(l => l.path === '/pozycjonowanie-chelm').sections[0].items.map(i
 ## Realizacje (opisy: ${site}/realizacje/)
 
 - Studio K Fryzjer, Chełm — https://studiokfryzjer.pl/ (opis: ${site}/realizacje/studio-k-fryzjer/)
-- IB Brows & Lashes, Chełm — https://ib-brows-lashes.netlify.app/ (opis: ${site}/realizacje/ib-brows-lashes/)
+- IB Brows & Lashes, Chełm — https://ibbrowschelm.pl/ (opis: ${site}/realizacje/ib-brows-lashes/)
 - ZuForce Fit — osobisty dziennik treningowy (aplikacja webowa).
 - ZuForce Nauka — gry edukacyjne dla klasy (aplikacja webowa).
 
@@ -236,7 +236,7 @@ ${faq.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 - Telefon: ${company.phone}
 - E-mail: ${company.email}
-- Lokalizacja: ${company.city}, ${company.region}; obsługa zdalna w całej Polsce
+- Siedziba: ${company.city}, ${company.region}; obsługa zdalna w całej Polsce i na świecie
 ${company.legalName ? `- Firma: ${company.legalName}${company.nip ? `, NIP ${company.nip}` : ''}\n` : ''}`;
 await writeFile(join(dist, 'llms.txt'), llms);
 

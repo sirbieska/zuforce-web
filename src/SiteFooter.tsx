@@ -10,7 +10,7 @@ export default function SiteFooter() {
     <div className="container site-footer-grid">
       <div className="site-footer-brand">
         <a href="/" aria-label="ZuForce — strona główna"><img src="/logo.svg" alt="ZuForce" width={1000} height={250} loading="lazy"/></a>
-        <p>Nowoczesne strony internetowe dla firm z Chełma, okolic i całej Polski.</p>
+        <p>Nowoczesne strony internetowe i aplikacje webowe dla firm z całej Polski i świata.</p>
       </div>
       <nav className="site-footer-col" aria-label="Oferta">
         <h2>Oferta</h2>

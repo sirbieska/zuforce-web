@@ -8,7 +8,7 @@ import './landing.css';
 
 const work = [
   {name: 'Studio K Fryzjer', place: 'Chełm', url: 'https://studiokfryzjer.pl/', text: 'Nowoczesna strona salonu fryzjerskiego: elegancka prezentacja marki i wygodna nawigacja na każdym ekranie.'},
-  {name: 'IB Brows & Lashes', place: 'Chełm', url: 'https://ib-brows-lashes.netlify.app/', text: 'Strona salonu stylizacji brwi i rzęs ze szkoleniami, rezerwacją Booksy i porównaniami przed/po.'},
+  {name: 'IB Brows & Lashes', place: 'Chełm', url: 'https://ibbrowschelm.pl/', text: 'Strona salonu stylizacji brwi i rzęs ze szkoleniami, rezerwacją Booksy i porównaniami przed/po.'},
 ];
 
 export default function LandingPage({page}: {page: Landing}) {

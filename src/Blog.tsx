@@ -23,7 +23,8 @@ export function BlogIndex() {
       <section className="zf-section">
         <div className="container">
           <div className="zf-grid zf-grid-2">
-            {posts.map(p => <a className="zf-card zf-post-card" key={p.slug} href={`/blog/${p.slug}/`}>
+            {posts.map(p => <a className="zf-card zf-post-card zf-case-card" key={p.slug} href={`/blog/${p.slug}/`}>
+              {p.cover && <div className="zf-case-thumb"><img src={p.cover} alt="" width={1030} height={625} loading="lazy"/></div>}
               <span className="zf-card-meta">{p.tag} · <Clock size={13} aria-hidden="true"/> {p.readingMinutes} min</span>
               <h2>{p.h1}</h2>
               <p>{p.excerpt}</p>
@@ -46,6 +47,7 @@ function renderBlock(block: Block, i: number) {
     case 'ul': return <ul key={i}>{block.items.map(t => <li key={t}>{t}</li>)}</ul>;
     case 'ol': return <ol key={i}>{block.items.map(t => <li key={t}>{t}</li>)}</ol>;
     case 'tip': return <aside key={i} className="zf-tip"><strong>{block.title}</strong><p>{block.text}</p></aside>;
+    case 'img': return <figure key={i} className="zf-figure"><img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy"/>{block.caption && <figcaption>{block.caption}</figcaption>}</figure>;
     case 'cta': return <aside key={i} className="zf-inline-cta"><p>{block.text}</p><a className="zf-btn zf-btn-primary" href={block.href}>{block.label} <ArrowUpRight size={16} aria-hidden="true"/></a></aside>;
   }
 }
