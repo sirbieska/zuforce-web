@@ -103,7 +103,7 @@ export default function PrivacyPolicy() {
 
       <section id="zmiany">
         <h2>7. Zmiany polityki</h2>
-        <p>Możemy aktualizować tę politykę, gdy zmienią się usługi lub przepisy. Aktualna wersja jest zawsze dostępna pod adresem <a href="/polityka-prywatnosci">zuforce.pl/polityka-prywatnosci</a>.</p>
+        <p>Możemy aktualizować tę politykę, gdy zmienią się usługi lub przepisy. Aktualna wersja jest zawsze dostępna pod adresem <a href="/polityka-prywatnosci/">zuforce.pl/polityka-prywatnosci/</a>.</p>
       </section>
     </main>
     <SiteFooter/>

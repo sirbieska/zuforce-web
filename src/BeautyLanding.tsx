@@ -168,7 +168,7 @@ function LeadForm() {
         </div>
         <label className="beauty-form-consent">
           <input type="checkbox" name="zgoda" required/>
-          <span>Wyrażam zgodę na kontakt w celu odpowiedzi na moje zapytanie. Dane wykorzystamy do obsługi zgłoszenia, zgodnie z <a href="/polityka-prywatnosci" target="_blank" rel="noopener">polityką prywatności</a>. *</span>
+          <span>Wyrażam zgodę na kontakt w celu odpowiedzi na moje zapytanie. Dane wykorzystamy do obsługi zgłoszenia, zgodnie z <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">polityką prywatności</a>. *</span>
         </label>
         <button className="beauty-submit" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'Wysyłamy zapytanie…' : 'Poproś o indywidualną propozycję'}
@@ -198,7 +198,7 @@ export default function BeautyLanding() {
           <a href="#korzysci" onClick={() => setMobileMenu(false)}>Dla Twojego salonu</a>
           <a href="#realizacje-beauty" onClick={() => setMobileMenu(false)}>Realizacje</a>
           <a href="#proces-beauty" onClick={() => setMobileMenu(false)}>Jak pracujemy</a>
-          <a href="/audyt" onClick={() => setMobileMenu(false)}>Darmowy audyt</a>
+          <a href="/audyt/" onClick={() => setMobileMenu(false)}>Darmowy audyt</a>
         </nav>
         <a className="beauty-header-cta" href="#kontakt-beauty">Porozmawiajmy <ArrowUpRight size={16}/></a>
         <button type="button" className="beauty-menu-toggle" onClick={() => setMobileMenu(value => !value)}
@@ -218,7 +218,7 @@ export default function BeautyLanding() {
             <p>Tworzysz miejsce, do którego klientki chcą wracać. My pomagamy pokazać jego charakter w internecie — estetycznie, wygodnie na telefonie i z prostą drogą do kontaktu lub rezerwacji.</p>
             <div className="beauty-hero-actions">
               <a href="#kontakt-beauty" className="beauty-btn beauty-btn-primary">Zobaczmy, co możemy stworzyć <ArrowUpRight size={18}/></a>
-              <a href="/audyt" className="beauty-btn beauty-btn-ghost">Sprawdź swoją stronę <ArrowRight size={18}/></a>
+              <a href="/audyt/" className="beauty-btn beauty-btn-ghost">Sprawdź swoją stronę <ArrowRight size={18}/></a>
             </div>
             <div className="beauty-hero-footnotes">
               <span><Check size={15}/> Chełm i cała Polska</span>
@@ -310,7 +310,7 @@ export default function BeautyLanding() {
             <span className="beauty-eyebrow">JUŻ MASZ STRONĘ WWW?</span>
             <h2>Sprawdź, co można<br/><em>zrobić lepiej.</em></h2>
             <p>Wpisz adres witryny do bezpłatnego audytu ZuForce. Poznaj pomiary szybkości, dostępności i SEO oraz orientacyjne koszty technicznych poprawek.</p>
-            <a href="/audyt" className="beauty-btn beauty-btn-light">Uruchom darmowy audyt <ArrowUpRight size={19}/></a>
+            <a href="/audyt/" className="beauty-btn beauty-btn-light">Uruchom darmowy audyt <ArrowUpRight size={19}/></a>
             <small>Raport techniczny oparty na Google Lighthouse. Nie zastępuje indywidualnej oceny wyglądu i wizerunku salonu.</small>
           </div>
         </div>
@@ -379,7 +379,7 @@ export default function BeautyLanding() {
       </div>
       <div className="beauty-container beauty-footer-bottom">
         <span>© {new Date().getFullYear()} ZuForce · Chełm / cała Polska</span>
-        <div><a href="/">Strona główna</a><a href="/audyt">Audyt WWW</a><a href="/brief">Brief</a><a href="mailto:sirbieska@gmail.com">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a></div>
+        <div><a href="/">Strona główna</a><a href="/audyt/">Audyt WWW</a><a href="/brief/">Brief</a><a href="mailto:sirbieska@gmail.com">Kontakt</a><a href="/polityka-prywatnosci/">Polityka prywatności</a></div>
       </div>
     </footer>
     <a className="beauty-floating-back" href="/" title="Wróć na stronę ZuForce" aria-label="Wróć na stronę główną ZuForce">

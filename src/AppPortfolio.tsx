@@ -61,6 +61,6 @@ export default function AppPortfolio() {
   return <>{projects.map(project => <ProjectGallery key={project.id} project={project}/>)}<aside className="app-invite">
     <h3>Twój pomysł. Nasza realizacja.</h3>
     <p>Jakiej aplikacji brakuje Ci na co dzień? Opowiedz, co chcesz robić po swojemu. W ZuForce możemy zacząć od jednej potrzebnej funkcji i rozbudowywać ją razem z Tobą.</p>
-    <a className="studio-contact" href="/brief">Opowiedz o swojej aplikacji</a>
+    <a className="studio-contact" href="/brief/">Opowiedz o swojej aplikacji</a>
   </aside></>;
 }

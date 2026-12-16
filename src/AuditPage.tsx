@@ -179,8 +179,8 @@ export default function AuditPage() {
   const prices = report ? bounds(report.findings, pricing) : null;
   const score = report?.overall ?? null;
   const briefUrl = report && !report.demo
-    ? '/brief?audyt=' + encodeURIComponent(report.url) + '&wynik=' + encodeURIComponent(String(report.overall ?? ''))
-    : '/brief';
+    ? '/brief/?audyt=' + encodeURIComponent(report.url) + '&wynik=' + encodeURIComponent(String(report.overall ?? ''))
+    : '/brief/';
 
   return (
     <div className="audit-page">
@@ -367,7 +367,7 @@ export default function AuditPage() {
       </main>
       <footer className="audit-footer"><div className="container audit-footer-inner">
         <span>© {new Date().getFullYear()} ZuForce · Strony, które robią różnicę</span>
-        <div><a href="/">Strona główna</a><a href="/brief">Brief projektowy</a><a href="mailto:sirbieska@gmail.com">Kontakt</a><a href="/polityka-prywatnosci">Polityka prywatności</a></div>
+        <div><a href="/">Strona główna</a><a href="/brief/">Brief projektowy</a><a href="mailto:sirbieska@gmail.com">Kontakt</a><a href="/polityka-prywatnosci/">Polityka prywatności</a></div>
       </div></footer>
     </div>
   );
@@ -392,7 +392,7 @@ function AuditGuide() {
       <div className="faq-list" style={{marginTop: 36, maxWidth: 860}}>
         {auditFaq.map(item => <details key={item.q} className="faq-item"><summary><h3>{item.q}</h3><span className="faq-icon" aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}
       </div>
-      <p className="landing-text">Chcesz poprawić wynik albo być wyżej w Google? Zobacz <a className="inline-link" href="/pozycjonowanie-chelm">pozycjonowanie</a> lub <a className="inline-link" href="/strony-internetowe-chelm">nowe strony internetowe</a>.</p>
+      <p className="landing-text">Chcesz poprawić wynik albo być wyżej w Google? Zobacz <a className="inline-link" href="/pozycjonowanie-chelm/">pozycjonowanie</a> lub <a className="inline-link" href="/strony-internetowe-chelm/">nowe strony internetowe</a>.</p>
     </div>
   </section>;
 }
